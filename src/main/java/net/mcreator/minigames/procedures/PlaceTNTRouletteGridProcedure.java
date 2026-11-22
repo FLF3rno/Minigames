@@ -10,6 +10,8 @@ import net.mcreator.minigames.init.MinigamesModBlocks;
 
 public class PlaceTNTRouletteGridProcedure {
 	public static void execute(LevelAccessor world) {
+		MinigamesModVariables.MapVariables.get(world).FoundTNT = 0;
+		MinigamesModVariables.MapVariables.get(world).markSyncDirty();
 		for (int index = 0; index < (int) ((MinigamesModVariables.MapVariables.get(world).TNTRouletteGridHeight * MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength)); index++) {
 			world.setBlock(BlockPos.containing(Math.floor(index / MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength), 80, index % MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength),
 					MinigamesModBlocks.ROULETTE_GRID.get().defaultBlockState(), 3);

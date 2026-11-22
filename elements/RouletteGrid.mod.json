@@ -298,7 +298,6 @@
     "isFluidTank": false,
     "fluidCapacity": 8000,
     "fluidRestrictions": [],
-    "onDestroyedByPlayer": "RouletteGridDestroyed",
     "generateFeature": false,
     "restrictionBiomes": [],
     "blocksToReplace": [

@@ -150,6 +150,7 @@ public class MinigamesModVariables {
 		clone.AlwaysShowReminder = original.AlwaysShowReminder;
 		clone.ShowSpleefBlockParticles = original.ShowSpleefBlockParticles;
 		clone.spectative = original.spectative;
+		clone.TNTRoulettePowerupProgress = original.TNTRoulettePowerupProgress;
 		if (!event.isWasDeath()) {
 		}
 		event.getEntity().setData(PLAYER_VARIABLES, clone);
@@ -339,6 +340,9 @@ public class MinigamesModVariables {
 		public double TNTRouletteGridLength = 7.0;
 		public double TNTamountTNTRoulette = 3.0;
 		public double PowerupAmountTNTRoulette = 4.0;
+		public double TNTRouletteHearts = 6.0;
+		public double FoundTNT = 0;
+		public double TNTRoulettePowerupRequiredProgress = 3.0;
 
 		public void read(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
 			nightVision = nbt.getBooleanOr("nightVision", false);
@@ -450,6 +454,9 @@ public class MinigamesModVariables {
 			TNTRouletteGridLength = nbt.getDoubleOr("TNTRouletteGridLength", 0);
 			TNTamountTNTRoulette = nbt.getDoubleOr("TNTamountTNTRoulette", 0);
 			PowerupAmountTNTRoulette = nbt.getDoubleOr("PowerupAmountTNTRoulette", 0);
+			TNTRouletteHearts = nbt.getDoubleOr("TNTRouletteHearts", 0);
+			FoundTNT = nbt.getDoubleOr("FoundTNT", 0);
+			TNTRoulettePowerupRequiredProgress = nbt.getDoubleOr("TNTRoulettePowerupRequiredProgress", 0);
 		}
 
 		public CompoundTag save(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
@@ -562,6 +569,9 @@ public class MinigamesModVariables {
 			nbt.putDouble("TNTRouletteGridLength", TNTRouletteGridLength);
 			nbt.putDouble("TNTamountTNTRoulette", TNTamountTNTRoulette);
 			nbt.putDouble("PowerupAmountTNTRoulette", PowerupAmountTNTRoulette);
+			nbt.putDouble("TNTRouletteHearts", TNTRouletteHearts);
+			nbt.putDouble("FoundTNT", FoundTNT);
+			nbt.putDouble("TNTRoulettePowerupRequiredProgress", TNTRoulettePowerupRequiredProgress);
 			return nbt;
 		}
 
@@ -672,6 +682,7 @@ public class MinigamesModVariables {
 		public boolean AlwaysShowReminder = false;
 		public boolean ShowSpleefBlockParticles = true;
 		public boolean spectative = false;
+		public double TNTRoulettePowerupProgress = 0;
 
 		@Override
 		public void serialize(ValueOutput output) {
@@ -722,6 +733,7 @@ public class MinigamesModVariables {
 			output.putBoolean("AlwaysShowReminder", AlwaysShowReminder);
 			output.putBoolean("ShowSpleefBlockParticles", ShowSpleefBlockParticles);
 			output.putBoolean("spectative", spectative);
+			output.putDouble("TNTRoulettePowerupProgress", TNTRoulettePowerupProgress);
 		}
 
 		@Override
@@ -773,6 +785,7 @@ public class MinigamesModVariables {
 			AlwaysShowReminder = input.getBooleanOr("AlwaysShowReminder", false);
 			ShowSpleefBlockParticles = input.getBooleanOr("ShowSpleefBlockParticles", false);
 			spectative = input.getBooleanOr("spectative", false);
+			TNTRoulettePowerupProgress = input.getDoubleOr("TNTRoulettePowerupProgress", 0);
 		}
 
 		public void markSyncDirty() {

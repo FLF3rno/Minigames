@@ -4,6 +4,8 @@ import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
@@ -32,6 +34,8 @@ public class StartTNTRouletteProcedure {
 					_player.getInventory().clearContent();
 				if (entityiterator instanceof ServerPlayer _player)
 					_player.setGameMode(GameType.ADVENTURE);
+				if (entityiterator instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
+					_livingEntity2.getAttribute(Attributes.MAX_HEALTH).setBaseValue(MinigamesModVariables.MapVariables.get(world).PowerupAmountTNTRoulette);
 			}
 		}
 		MinigamesModVariables.MapVariables.get(world).removeEffects = true;
@@ -41,6 +45,8 @@ public class StartTNTRouletteProcedure {
 		MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.clear();
 		if (world instanceof ServerLevel _serverLevel)
 			_serverLevel.getGameRules().set(GameRules.PVP, false, world.getServer());
+		if (world instanceof ServerLevel _serverLevel)
+			_serverLevel.getGameRules().set(GameRules.NATURAL_HEALTH_REGENERATION, false, world.getServer());
 		MinigamesModVariables.MapVariables.get(world).playingTNTRoulette = true;
 		MinigamesModVariables.MapVariables.get(world).markSyncDirty();
 		tnts = MinigamesModVariables.MapVariables.get(world).TNTamountTNTRoulette;
@@ -57,19 +63,19 @@ public class StartTNTRouletteProcedure {
 			column = Mth.nextInt(RandomSource.create(), 0, (int) (GridHeight - 1));
 			row = Mth.nextInt(RandomSource.create(), 0, (int) (GridLenght - 1));
 			currentID = row + column * GridLenght;
-			if (!((MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) currentID) instanceof String _str8 ? _str8 : "").equals("none"))) {
+			if (!((MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) currentID) instanceof String _str10 ? _str10 : "").equals("none"))) {
 				continue;
 			}
-			if (!(column == 0) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID - GridLenght)) instanceof String _str9 ? _str9 : "").equals("tnt")) {
+			if (!(column == 0) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID - GridLenght)) instanceof String _str11 ? _str11 : "").equals("tnt")) {
 				continue;
 			}
-			if (!(column == GridHeight - 1) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID + GridLenght)) instanceof String _str10 ? _str10 : "").equals("tnt")) {
+			if (!(column == GridHeight - 1) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID + GridLenght)) instanceof String _str12 ? _str12 : "").equals("tnt")) {
 				continue;
 			}
-			if (!(row == 0) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID - 1)) instanceof String _str11 ? _str11 : "").equals("tnt")) {
+			if (!(row == 0) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID - 1)) instanceof String _str13 ? _str13 : "").equals("tnt")) {
 				continue;
 			}
-			if (!(row == GridLenght - 1) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID + 1)) instanceof String _str12 ? _str12 : "").equals("tnt")) {
+			if (!(row == GridLenght - 1) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID + 1)) instanceof String _str14 ? _str14 : "").equals("tnt")) {
 				continue;
 			}
 			placed = placed + 1;
@@ -81,19 +87,19 @@ public class StartTNTRouletteProcedure {
 			column = Mth.nextInt(RandomSource.create(), 0, (int) (GridHeight - 1));
 			row = Mth.nextInt(RandomSource.create(), 0, (int) (GridLenght - 1));
 			currentID = row + column * GridLenght;
-			if (!((MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) currentID) instanceof String _str16 ? _str16 : "").equals("none"))) {
+			if (!((MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) currentID) instanceof String _str18 ? _str18 : "").equals("none"))) {
 				continue;
 			}
-			if (!(column == 0) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID - GridLenght)) instanceof String _str17 ? _str17 : "").equals("powerup")) {
+			if (!(column == 0) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID - GridLenght)) instanceof String _str19 ? _str19 : "").equals("powerup")) {
 				continue;
 			}
-			if (!(column == GridHeight - 1) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID + GridLenght)) instanceof String _str18 ? _str18 : "").equals("powerup")) {
+			if (!(column == GridHeight - 1) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID + GridLenght)) instanceof String _str20 ? _str20 : "").equals("powerup")) {
 				continue;
 			}
-			if (!(row == 0) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID - 1)) instanceof String _str19 ? _str19 : "").equals("powerup")) {
+			if (!(row == 0) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID - 1)) instanceof String _str21 ? _str21 : "").equals("powerup")) {
 				continue;
 			}
-			if (!(row == GridLenght - 1) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID + 1)) instanceof String _str20 ? _str20 : "").equals("powerup")) {
+			if (!(row == GridLenght - 1) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID + 1)) instanceof String _str22 ? _str22 : "").equals("powerup")) {
 				continue;
 			}
 			placed = placed + 1;

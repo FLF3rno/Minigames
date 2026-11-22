@@ -18575,6 +18575,10 @@
             "type": "blockstate"
           },
           {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
             "name": "x",
             "type": "number"
           },
@@ -18596,6 +18600,164 @@
         ]
       },
       "path": "~/TNT Roulette"
+    },
+    {
+      "name": "GivePowerupTNTRoulette",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "give_powerup_tnt_roulette",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "amount",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/GivePowerupTNTRouletteProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "TNTRebound",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "tnt_rebound",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/minigames/models/item/tnt_rebound.json",
+          "src/main/resources/assets/minigames/items/tnt_rebound.json",
+          "src/main/java/net/mcreator/minigames/item/TNTReboundItem.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "TNTReboundRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "tnt_rebound_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/TNTReboundRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "CrystalBall",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "crystal_ball",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/minigames/models/item/crystal_ball.json",
+          "src/main/java/net/mcreator/minigames/item/CrystalBallItem.java",
+          "src/main/resources/assets/minigames/items/crystal_ball.json"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "DisplayBlockOverlay",
+      "type": "packet",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "display_block_overlay",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/minigames/network/DisplayBlockOverlayMessage.java"
+        ]
+      },
+      "path": "~/General/Blocks"
+    },
+    {
+      "name": "DisplayBlockOverlayClient",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "display_block_overlay_client",
+      "metadata": {
+        "dependencies": [],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/DisplayBlockOverlayClientProcedure.java"
+        ]
+      },
+      "path": "~/General/Blocks"
+    },
+    {
+      "name": "CrystalBallRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "crystal_ball_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/CrystalBallRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
     }
   ],
   "variable_elements": [
@@ -19570,6 +19732,30 @@
       "type": "number",
       "scope": "map",
       "value": "4.0"
+    },
+    {
+      "name": "TNTRouletteHearts",
+      "type": "number",
+      "scope": "map",
+      "value": "6.0"
+    },
+    {
+      "name": "FoundTNT",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "TNTRoulettePowerupProgress",
+      "type": "number",
+      "scope": "player_persistent",
+      "value": "0"
+    },
+    {
+      "name": "TNTRoulettePowerupRequiredProgress",
+      "type": "number",
+      "scope": "map",
+      "value": "3.0"
     }
   ],
   "sound_elements": [
@@ -20368,6 +20554,10 @@
     ],
     "ITEMS:minecraft:pickaxes": [
       "~TNTRoulettePickaxe@CUSTOM:TNTRoulettePickaxe"
+    ],
+    "ITEMS:mod:tnt_roulette": [
+      "CUSTOM:TNTRebound",
+      "CUSTOM:CrystalBall"
     ]
   },
   "tab_element_order": {},
@@ -20858,7 +21048,29 @@
       "entity.minigames.rock_thrower_church": "Rock Thrower (Church)",
       "item.minigames.spawn_rock_thrower_church": "Spawn Rock Thrower Church",
       "item.minigames.roulette_grid": "Roulette Grid",
-      "item.minigames.tnt_roulette_pickaxe": "Pickaxe"
+      "item.minigames.tnt_roulette_pickaxe": "Pickaxe",
+      "item.minigames.tnt_rebound.description_1": "",
+      "item.minigames.tnt_rebound.description_0": "§6§lRIGHT CLICK TO USE",
+      "item.minigames.tnt_rebound": "Rebound",
+      "item.minigames.tnt_rebound.description_7": "",
+      "item.minigames.tnt_rebound.description_6": "Take 2 HP (1 Heart) of damage",
+      "item.minigames.tnt_rebound.description_9": "An opponent of your choice takes the damage instead of you",
+      "item.minigames.tnt_rebound.description_8": "§6TNT",
+      "item.minigames.tnt_rebound.description_3": "The next block mined triggers an ability based on which block it is",
+      "item.minigames.tnt_rebound.description_2": "§6Rebound",
+      "item.minigames.tnt_rebound.description_5": "§6Not a TNT",
+      "item.minigames.tnt_rebound.description_4": "",
+      "item.minigames.crystal_ball.description_5": "§6Not a TNT",
+      "item.minigames.crystal_ball.description_4": "",
+      "item.minigames.crystal_ball.description_3": "Reveal to yourself 1 §6none§f block, 1 §6TNT§f block and 1 §6poweup§f block",
+      "item.minigames.crystal_ball": "Rebound",
+      "item.minigames.crystal_ball.description_2": "§6Gaze",
+      "item.minigames.crystal_ball.description_9": "An opponent of your choice takes the damage instead of you",
+      "item.minigames.crystal_ball.description_8": "§6TNT",
+      "item.minigames.crystal_ball.description_7": "",
+      "item.minigames.crystal_ball.description_6": "Take 2 HP (1 Heart) of damage",
+      "item.minigames.crystal_ball.description_1": "",
+      "item.minigames.crystal_ball.description_0": "§6§lRIGHT CLICK TO USE"
     }
   },
   "metadata": {
@@ -21624,7 +21836,12 @@
       },
       {
         "name": "TNT Roulette",
-        "children": []
+        "children": [
+          {
+            "name": "Powerup",
+            "children": []
+          }
+        ]
       }
     ]
   },

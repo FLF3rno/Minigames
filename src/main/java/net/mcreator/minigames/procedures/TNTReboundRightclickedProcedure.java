@@ -15,19 +15,21 @@ public class TNTReboundRightclickedProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, ItemStack itemstack) {
 		if (entity == null)
 			return;
-		if (entity.getPersistentData().getBooleanOr("tntrebound", false)) {
-			if (entity instanceof ServerPlayer _player)
-				_player.sendSystemMessage(Component.literal("\u00A7cYou already have an active Rebound"), true);
-		} else {
-			entity.getPersistentData().putBoolean("tntrebound", true);
-			if (world instanceof Level _level) {
-				if (!_level.isClientSide()) {
-					_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.tnt.primed")), SoundSource.NEUTRAL, 1, 2);
-				} else {
-					_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.tnt.primed")), SoundSource.NEUTRAL, 1, 2, false);
+		if (TNTRouletteIsItYourTurnProcedure.execute(world, entity)) {
+			if (entity.getPersistentData().getBooleanOr("tntrebound", false)) {
+				if (entity instanceof ServerPlayer _player)
+					_player.sendSystemMessage(Component.literal("\u00A7cYou already have an active Rebound"), true);
+			} else {
+				entity.getPersistentData().putBoolean("tntrebound", true);
+				if (world instanceof Level _level) {
+					if (!_level.isClientSide()) {
+						_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.tnt.primed")), SoundSource.NEUTRAL, 1, 2);
+					} else {
+						_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.tnt.primed")), SoundSource.NEUTRAL, 1, 2, false);
+					}
 				}
+				itemstack.shrink(1);
 			}
-			itemstack.shrink(1);
 		}
 	}
 }

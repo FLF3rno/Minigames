@@ -78,7 +78,10 @@
     "LivingEntityRendererMixin",
     "EntityRendererMixin",
     "FirstPersonHandsAndItemsRendererMixin",
-    "LevelExtractorMixin"
+    "LevelExtractorMixin",
+    "RtsCameraMixin",
+    "DebugScreenOverlayF3Mixin",
+    "KeyboardHandlerF3Mixin"
   ],
   "injectors": {
     "defaultRequire": 1

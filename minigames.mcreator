@@ -18733,6 +18733,10 @@
       "metadata": {
         "dependencies": [
           {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
             "name": "itemstack",
             "type": "itemstack"
           },
@@ -18755,6 +18759,388 @@
         ],
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/CrystalBallRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "NextTurnTNTRoulette",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "next_turn_tnt_roulette",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/NextTurnTNTRouletteProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette"
+    },
+    {
+      "name": "Blindfold",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blindfold",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/minigames/item/BlindfoldItem.java",
+          "src/main/resources/assets/minigames/models/item/blindfold.json",
+          "src/main/resources/assets/minigames/items/blindfold.json"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "BlindfoldRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blindfold_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/BlindfoldRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "TNTRouletteIsItYourTurn",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "tnt_roulette_is_it_your_turn",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "logic",
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/TNTRouletteIsItYourTurnProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette"
+    },
+    {
+      "name": "FoamFinger",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "foam_finger",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/minigames/models/item/foam_finger.json",
+          "src/main/resources/assets/minigames/items/foam_finger.json",
+          "src/main/java/net/mcreator/minigames/item/FoamFingerItem.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "FoamFingerRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "foam_finger_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/FoamFingerRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "Landmine",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "landmine",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/minigames/item/LandmineItem.java",
+          "src/main/resources/assets/minigames/models/item/landmine.json",
+          "src/main/resources/assets/minigames/items/landmine.json"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "LandmineRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "landmine_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/LandmineRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "Jammer",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "jammer",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/minigames/item/JammerItem.java",
+          "src/main/resources/assets/minigames/items/jammer.json",
+          "src/main/resources/assets/minigames/models/item/jammer.json"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "JammerRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "jammer_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/JammerRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "MetalDetector",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "metal_detector",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/minigames/items/metal_detector.json",
+          "src/main/java/net/mcreator/minigames/item/MetalDetectorItem.java",
+          "src/main/resources/assets/minigames/models/item/metal_detector.json"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "MetalDetectorRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "metal_detector_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/MetalDetectorRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "Minesweeper",
+      "type": "tool",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "minesweeper",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/minigames/item/MinesweeperItem.java",
+          "src/main/resources/assets/minigames/items/minesweeper.json",
+          "src/main/resources/assets/minigames/models/item/minesweeper.json"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "ReturnAdjacentTNT",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "return_adjacent_tnt",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "pos",
+            "type": "vector"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "return_type": "string",
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/ReturnAdjacentTNTProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "MinesweeperMines",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "minesweeper_mines",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "blockstate",
+            "type": "blockstate"
+          },
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/MinesweeperMinesProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "MinesweeperToolAdventureRules",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "minesweeper_tool_adventure_rules",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/MinesweeperToolAdventureRulesProcedure.java"
         ]
       },
       "path": "~/TNT Roulette/Powerup"
@@ -19756,6 +20142,30 @@
       "type": "number",
       "scope": "map",
       "value": "3.0"
+    },
+    {
+      "name": "TNTRouletteTurn",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "TNTRouletteTurnOrder",
+      "type": "arraylist",
+      "scope": "map",
+      "value": "new ArrayList\u003c\u003e()"
+    },
+    {
+      "name": "extraTurn",
+      "type": "number",
+      "scope": "map",
+      "value": "0"
+    },
+    {
+      "name": "disableF3",
+      "type": "logic",
+      "scope": "player_persistent",
+      "value": "false"
     }
   ],
   "sound_elements": [
@@ -20553,11 +20963,18 @@
       "~TNTRouletteDimension@CUSTOM:StartingRoomGridBlock"
     ],
     "ITEMS:minecraft:pickaxes": [
+      "~Minesweeper@CUSTOM:Minesweeper",
       "~TNTRoulettePickaxe@CUSTOM:TNTRoulettePickaxe"
     ],
     "ITEMS:mod:tnt_roulette": [
       "CUSTOM:TNTRebound",
-      "CUSTOM:CrystalBall"
+      "CUSTOM:CrystalBall",
+      "CUSTOM:Blindfold",
+      "CUSTOM:FoamFinger",
+      "CUSTOM:Landmine",
+      "CUSTOM:Jammer",
+      "CUSTOM:MetalDetector",
+      "CUSTOM:Minesweeper"
     ]
   },
   "tab_element_order": {},
@@ -21063,14 +21480,48 @@
       "item.minigames.crystal_ball.description_5": "§6Not a TNT",
       "item.minigames.crystal_ball.description_4": "",
       "item.minigames.crystal_ball.description_3": "Reveal to yourself 1 §6none§f block, 1 §6TNT§f block and 1 §6poweup§f block",
-      "item.minigames.crystal_ball": "Rebound",
+      "item.minigames.crystal_ball": "Crystal Ball",
       "item.minigames.crystal_ball.description_2": "§6Gaze",
       "item.minigames.crystal_ball.description_9": "An opponent of your choice takes the damage instead of you",
       "item.minigames.crystal_ball.description_8": "§6TNT",
       "item.minigames.crystal_ball.description_7": "",
       "item.minigames.crystal_ball.description_6": "Take 2 HP (1 Heart) of damage",
       "item.minigames.crystal_ball.description_1": "",
-      "item.minigames.crystal_ball.description_0": "§6§lRIGHT CLICK TO USE"
+      "item.minigames.crystal_ball.description_0": "§6§lRIGHT CLICK TO USE",
+      "item.minigames.blindfold.description_0": "§6§lRIGHT CLICK TO USE",
+      "item.minigames.blindfold.description_1": "",
+      "item.minigames.blindfold": "Blindfold",
+      "item.minigames.blindfold.description_2": "§6Blinded",
+      "item.minigames.blindfold.description_3": "Skip your turn",
+      "item.minigames.blindfold.description_4": "",
+      "item.minigames.blindfold.description_5": "§6Blinded the sequel",
+      "item.minigames.blindfold.description_6": "Delete all markers on blocks",
+      "item.minigames.foam_finger.description_3": "A hovered player takes 2 turns",
+      "item.minigames.foam_finger.description_2": "§6Huge Fan",
+      "item.minigames.foam_finger": "Foam Finger",
+      "item.minigames.foam_finger.description_1": "",
+      "item.minigames.foam_finger.description_0": "§6§lRIGHT CLICK TO USE",
+      "item.minigames.landmine.description_0": "§6§lRIGHT CLICK TO USE",
+      "item.minigames.landmine.description_1": "",
+      "item.minigames.landmine.description_2": "§6Gardener",
+      "item.minigames.landmine.description_3": "Select a block to plant a TNT in",
+      "item.minigames.landmine": "Landmine",
+      "item.minigames.jammer.description_3": "Select a block which will provide false information to all players",
+      "item.minigames.jammer.description_2": "§6Misinformation",
+      "item.minigames.jammer": "Jammer",
+      "item.minigames.jammer.description_1": "",
+      "item.minigames.jammer.description_0": "§6§lRIGHT CLICK TO USE",
+      "item.minigames.metal_detector": "Metal Detector",
+      "item.minigames.metal_detector.description_3": "Check if a block is TNT",
+      "item.minigames.metal_detector.description_2": "§6Detect",
+      "item.minigames.metal_detector.description_1": "",
+      "item.minigames.metal_detector.description_0": "§6§lRIGHT CLICK TO USE",
+      "item.minigames.minesweeper.description_2": "",
+      "item.minigames.minesweeper.description_3": "§6Sweep",
+      "item.minigames.minesweeper.description_4": "If the broken block is not a TNT, it displayes the amount of adjacent TNTs",
+      "item.minigames.minesweeper": "Mine Sweeper",
+      "item.minigames.minesweeper.description_0": "§6§lMINE A BLOCK",
+      "item.minigames.minesweeper.description_1": "§d1 use"
     }
   },
   "metadata": {

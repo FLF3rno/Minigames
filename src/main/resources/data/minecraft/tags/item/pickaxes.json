@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "minigames:minesweeper",
     "minigames:tnt_roulette_pickaxe"
   ]
 }

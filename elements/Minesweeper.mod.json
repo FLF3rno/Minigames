@@ -1,0 +1,41 @@
+{
+  "_fv": 92,
+  "_type": "tool",
+  "definition": {
+    "toolType": "Pickaxe",
+    "renderType": 0,
+    "blockingRenderType": 0,
+    "texture": "tntroulette_minesweeper",
+    "customModelName": "Normal",
+    "blockingModelName": "Normal blocking",
+    "guiTexture": "",
+    "name": "Mine Sweeper",
+    "rarity": "EPIC",
+    "specialInformation": {
+      "fixedValue": [
+        "§6§lMINE A BLOCK",
+        "§d1 use",
+        "",
+        "§6Sweep",
+        "If the broken block is not a TNT, it displayes the amount of adjacent TNTs"
+      ]
+    },
+    "creativeTabs": [],
+    "efficiency": 4.0,
+    "attackSpeed": 1.0,
+    "enchantability": 2,
+    "damageVsEntity": 4.0,
+    "usageCount": 1,
+    "glowCondition": {
+      "fixedValue": false
+    },
+    "repairItems": [],
+    "immuneToFire": true,
+    "blockDropsTier": "IRON",
+    "blocksAffected": [],
+    "attributeModifiers": [],
+    "stayInGridWhenCrafting": false,
+    "damageOnCrafting": false,
+    "onItemInUseTick": "MinesweeperToolAdventureRules"
+  }
+}

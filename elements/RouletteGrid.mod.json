@@ -212,6 +212,11 @@
         "name": "CUSTOM:gridstate",
         "type": "string",
         "value": "none"
+      },
+      {
+        "name": "CUSTOM:misinformation",
+        "type": "logic",
+        "value": false
       }
     ],
     "name": "Roulette Grid",

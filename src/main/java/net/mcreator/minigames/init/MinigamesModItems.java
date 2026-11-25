@@ -189,6 +189,12 @@ public class MinigamesModItems {
 	public static final DeferredItem<Item> TNT_ROULETTE_PICKAXE;
 	public static final DeferredItem<Item> TNT_REBOUND;
 	public static final DeferredItem<Item> CRYSTAL_BALL;
+	public static final DeferredItem<Item> BLINDFOLD;
+	public static final DeferredItem<Item> FOAM_FINGER;
+	public static final DeferredItem<Item> LANDMINE;
+	public static final DeferredItem<Item> JAMMER;
+	public static final DeferredItem<Item> METAL_DETECTOR;
+	public static final DeferredItem<Item> MINESWEEPER;
 	static {
 		GAME_COMPASS = register("game_compass", GameCompassItem::new);
 		CROWN_HELMET_HELMET = register("crown_helmet_helmet", CrownHelmetItem.Helmet::new);
@@ -349,6 +355,12 @@ public class MinigamesModItems {
 		TNT_ROULETTE_PICKAXE = register("tnt_roulette_pickaxe", TNTRoulettePickaxeItem::new);
 		TNT_REBOUND = register("tnt_rebound", TNTReboundItem::new);
 		CRYSTAL_BALL = register("crystal_ball", CrystalBallItem::new);
+		BLINDFOLD = register("blindfold", BlindfoldItem::new);
+		FOAM_FINGER = register("foam_finger", FoamFingerItem::new);
+		LANDMINE = register("landmine", LandmineItem::new);
+		JAMMER = register("jammer", JammerItem::new);
+		METAL_DETECTOR = register("metal_detector", MetalDetectorItem::new);
+		MINESWEEPER = register("minesweeper", MinesweeperItem::new);
 	}
 
 	// Start of user code block custom items

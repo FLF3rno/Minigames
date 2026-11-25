@@ -151,6 +151,7 @@ public class MinigamesModVariables {
 		clone.ShowSpleefBlockParticles = original.ShowSpleefBlockParticles;
 		clone.spectative = original.spectative;
 		clone.TNTRoulettePowerupProgress = original.TNTRoulettePowerupProgress;
+		clone.disableF3 = original.disableF3;
 		if (!event.isWasDeath()) {
 		}
 		event.getEntity().setData(PLAYER_VARIABLES, clone);
@@ -343,6 +344,9 @@ public class MinigamesModVariables {
 		public double TNTRouletteHearts = 6.0;
 		public double FoundTNT = 0;
 		public double TNTRoulettePowerupRequiredProgress = 3.0;
+		public double TNTRouletteTurn = 0;
+		public ArrayList<Object> TNTRouletteTurnOrder = new ArrayList<>();
+		public double extraTurn = 0;
 
 		public void read(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
 			nightVision = nbt.getBooleanOr("nightVision", false);
@@ -457,6 +461,9 @@ public class MinigamesModVariables {
 			TNTRouletteHearts = nbt.getDoubleOr("TNTRouletteHearts", 0);
 			FoundTNT = nbt.getDoubleOr("FoundTNT", 0);
 			TNTRoulettePowerupRequiredProgress = nbt.getDoubleOr("TNTRoulettePowerupRequiredProgress", 0);
+			TNTRouletteTurn = nbt.getDoubleOr("TNTRouletteTurn", 0);
+			TNTRouletteTurnOrder = NbtArrayLists.loadGlobalMap(nbt.getListOrEmpty("TNTRouletteTurnOrder"), lookupProvider);
+			extraTurn = nbt.getDoubleOr("extraTurn", 0);
 		}
 
 		public CompoundTag save(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
@@ -572,6 +579,9 @@ public class MinigamesModVariables {
 			nbt.putDouble("TNTRouletteHearts", TNTRouletteHearts);
 			nbt.putDouble("FoundTNT", FoundTNT);
 			nbt.putDouble("TNTRoulettePowerupRequiredProgress", TNTRoulettePowerupRequiredProgress);
+			nbt.putDouble("TNTRouletteTurn", TNTRouletteTurn);
+			nbt.put("TNTRouletteTurnOrder", NbtArrayLists.saveGlobalMap(TNTRouletteTurnOrder));
+			nbt.putDouble("extraTurn", extraTurn);
 			return nbt;
 		}
 
@@ -683,6 +693,7 @@ public class MinigamesModVariables {
 		public boolean ShowSpleefBlockParticles = true;
 		public boolean spectative = false;
 		public double TNTRoulettePowerupProgress = 0;
+		public boolean disableF3 = false;
 
 		@Override
 		public void serialize(ValueOutput output) {
@@ -734,6 +745,7 @@ public class MinigamesModVariables {
 			output.putBoolean("ShowSpleefBlockParticles", ShowSpleefBlockParticles);
 			output.putBoolean("spectative", spectative);
 			output.putDouble("TNTRoulettePowerupProgress", TNTRoulettePowerupProgress);
+			output.putBoolean("disableF3", disableF3);
 		}
 
 		@Override
@@ -786,6 +798,7 @@ public class MinigamesModVariables {
 			ShowSpleefBlockParticles = input.getBooleanOr("ShowSpleefBlockParticles", false);
 			spectative = input.getBooleanOr("spectative", false);
 			TNTRoulettePowerupProgress = input.getDoubleOr("TNTRoulettePowerupProgress", 0);
+			disableF3 = input.getBooleanOr("disableF3", false);
 		}
 
 		public void markSyncDirty() {

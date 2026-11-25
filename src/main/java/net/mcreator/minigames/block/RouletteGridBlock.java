@@ -1,6 +1,7 @@
 package net.mcreator.minigames.block;
 
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -14,16 +15,17 @@ import net.minecraft.core.BlockPos;
 
 public class RouletteGridBlock extends Block {
 	public static final EnumProperty<GridstateProperty> GRIDSTATE = EnumProperty.create("gridstate", GridstateProperty.class);
+	public static final BooleanProperty MISINFORMATION = BooleanProperty.create("misinformation");
 
 	public RouletteGridBlock(BlockBehaviour.Properties properties) {
 		super(properties.strength(1f, 10f));
-		this.registerDefaultState(this.stateDefinition.any().setValue(GRIDSTATE, GridstateProperty.NONE));
+		this.registerDefaultState(this.stateDefinition.any().setValue(GRIDSTATE, GridstateProperty.NONE).setValue(MISINFORMATION, false));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		super.createBlockStateDefinition(builder);
-		builder.add(GRIDSTATE);
+		builder.add(GRIDSTATE, MISINFORMATION);
 	}
 
 	@Override
@@ -31,7 +33,7 @@ public class RouletteGridBlock extends Block {
 		BlockState state = super.getStateForPlacement(context);
 		if (state == null)
 			return null;
-		return state.setValue(GRIDSTATE, GridstateProperty.NONE);
+		return state.setValue(GRIDSTATE, GridstateProperty.NONE).setValue(MISINFORMATION, false);
 	}
 
 	@Override

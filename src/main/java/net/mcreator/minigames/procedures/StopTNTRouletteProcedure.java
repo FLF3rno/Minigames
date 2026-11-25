@@ -21,6 +21,11 @@ public class StopTNTRouletteProcedure {
 			_serverLevel.getGameRules().set(GameRules.NATURAL_HEALTH_REGENERATION, true, world.getServer());
 		if (!world.isClientSide() && world.getServer() != null) {
 			for (Entity entityiterator : new ArrayList<>(world.getServer().getPlayerList().getPlayers())) {
+				{
+					MinigamesModVariables.PlayerVariables _vars = entityiterator.getData(MinigamesModVariables.PLAYER_VARIABLES);
+					_vars.disableF3 = false;
+					_vars.markSyncDirty();
+				}
 				if (entityiterator instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
 					_livingEntity2.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);
 			}

@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
+    "minigames:minesweeper",
+    "minigames:foam_finger",
+    "minigames:jammer",
+    "minigames:metal_detector",
+    "minigames:landmine",
     "minigames:tnt_rebound",
+    "minigames:blindfold",
     "minigames:crystal_ball"
   ]
 }

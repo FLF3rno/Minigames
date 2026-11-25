@@ -1,0 +1,7 @@
+{
+  "parent": "minigames:custom/foam_finger",
+  "textures": {
+    "0": "minigames:block/foam_finger",
+    "particle": "minecraft:item/apple"
+  }
+}

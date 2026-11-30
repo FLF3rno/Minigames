@@ -85,7 +85,7 @@
       {
         "type": "image",
         "data": {
-          "image": "blank_section.png",
+          "image": "tnt_selection.png",
           "use1Xscale": false,
           "x": 6,
           "y": 21,
@@ -302,6 +302,66 @@
           "height": 30,
           "x": 281,
           "y": 74,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_tnt",
+          "text": {
+            "fixedValue": "TNT"
+          },
+          "color": {
+            "value": -12829636,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 37,
+          "y": 38,
+          "locked": false
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_roulette",
+          "text": {
+            "fixedValue": "Roulette"
+          },
+          "color": {
+            "value": -12829636,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 24,
+          "y": 47,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_tntrouletteicon",
+          "image": "tntrouletteicon.png",
+          "hoveredImage": "tntrouletteicon_selected.png",
+          "onClick": "SelectTNTRoulette",
+          "x": 27,
+          "y": 71,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_deduce_and_avoid_hidden_tnt_bloc",
+          "text": {
+            "fixedValue": "Deduce and avoid hidden TNT blocks on a grid to win"
+          },
+          "width": 39,
+          "height": 40,
+          "x": 26,
+          "y": 71,
           "locked": false
         }
       }

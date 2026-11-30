@@ -44,6 +44,7 @@
     "inventorySize": 9,
     "inventoryStackSize": 99,
     "onRightClickedInAir": "FoamFingerRightclicked",
+    "onItemInUseTick": "ShowHoveredTeammate",
     "enableRanged": false,
     "shootConstantly": false,
     "rangedItemChargesPower": false,

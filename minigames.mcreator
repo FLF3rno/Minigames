@@ -14669,7 +14669,7 @@
       "name": "ReturnHoveredTeammate",
       "type": "procedure",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "return_hovered_teammate",
       "metadata": {
         "dependencies": [
@@ -18772,6 +18772,18 @@
       "metadata": {
         "dependencies": [
           {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
             "name": "world",
             "type": "world"
           }
@@ -18812,6 +18824,18 @@
           {
             "name": "itemstack",
             "type": "itemstack"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
           },
           {
             "name": "world",
@@ -19144,6 +19168,137 @@
         ]
       },
       "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "TNTRouletteBossbar",
+      "type": "overlay",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "tnt_roulette_bossbar",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/minigames/client/screens/TNTRouletteBossbarOverlay.java"
+        ]
+      },
+      "path": "~/TNT Roulette/GUI"
+    },
+    {
+      "name": "TNTRouletteTakeDamage",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "tnt_roulette_take_damage",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/TNTRouletteTakeDamageProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette"
+    },
+    {
+      "name": "SelectTNTRoulette",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "select_tnt_roulette",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/SelectTNTRouletteProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "MinigameGUITNTRoulette",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "minigame_guitnt_roulette",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/minigames/network/MinigameGUITNTRouletteButtonMessage.java",
+          "src/main/java/net/mcreator/minigames/client/gui/MinigameGUITNTRouletteScreen.java",
+          "src/main/java/net/mcreator/minigames/world/inventory/MinigameGUITNTRouletteMenu.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Settings"
+    },
+    {
+      "name": "MinigameGUITNTRouletteThisGUIIsClosed",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "minigame_guitnt_roulette_this_gui_is_closed",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/MinigameGUITNTRouletteThisGUIIsClosedProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Settings"
+    },
+    {
+      "name": "SaveTNTRouletteSettings",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "save_tnt_roulette_settings",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/SaveTNTRouletteSettingsProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Settings"
     }
   ],
   "variable_elements": [
@@ -21521,7 +21676,40 @@
       "item.minigames.minesweeper.description_4": "If the broken block is not a TNT, it displayes the amount of adjacent TNTs",
       "item.minigames.minesweeper": "Mine Sweeper",
       "item.minigames.minesweeper.description_0": "§6§lMINE A BLOCK",
-      "item.minigames.minesweeper.description_1": "§d1 use"
+      "item.minigames.minesweeper.description_1": "§d1 use",
+      "gui.minigames.start_game.label_roulette": "Roulette",
+      "gui.minigames.start_game.label_tnt": "TNT",
+      "gui.minigames.start_game.tooltip_deduce_and_avoid_hidden_tnt_bloc": "Deduce and avoid hidden TNT blocks on a grid to win",
+      "gui.minigames.minigame_guitnt_roulette.tooltip_keep_inventory": "Keep Inventory",
+      "gui.minigames.minigame_guitnt_roulette.label_achievement_run": "TNT Roulette",
+      "gui.minigames.minigame_guitnt_roulette.tooltip_grace_period_minutes": "Grace period minutes",
+      "gui.minigames.minigame_guitnt_roulette.tooltip_night_vision": "Grid blocks",
+      "gui.minigames.minigame_guitnt_roulette.nightvision": "",
+      "gui.minigames.minigame_guitnt_roulette.minutes": "3",
+      "gui.minigames.minigame_guitnt_roulette.tooltip_last_winner_takes_15x_damage": "At timer end the crowned player has to return to the gold blocks in the castle",
+      "gui.minigames.minigame_guitnt_roulette.button_start_normal": "Start",
+      "gui.minigames.minigame_guitnt_roulette.tooltip_health_amount": "After how many blocks broken is an item given to a player",
+      "gui.minigames.minigame_guitnt_roulette.grace": "0",
+      "gui.minigames.minigame_guitnt_roulette.keepinventory": "",
+      "gui.minigames.minigame_guitnt_roulette.tooltip_crown_timer": "Crown timer",
+      "gui.minigames.minigame_guitnt_roulette.returncrown": "",
+      "gui.minigames.minigame_guitnt_roulette.tooltip_number_of_hits_any_player_can_ta": "Number of hits any player can take before dying",
+      "gui.minigames.minigame_guitnt_roulette.gridheight_suffix": "",
+      "gui.minigames.minigame_guitnt_roulette.tooltip_grids_length": "Grid\u0027s length",
+      "gui.minigames.minigame_guitnt_roulette.itemeveryblock_prefix": "",
+      "gui.minigames.minigame_guitnt_roulette.gridlength_prefix": "",
+      "gui.minigames.minigame_guitnt_roulette.powerup_suffix": "",
+      "gui.minigames.minigame_guitnt_roulette.tooltip_tnt_blocks_in_the_game": "TNT blocks in the game",
+      "gui.minigames.minigame_guitnt_roulette.gridheight_prefix": "",
+      "gui.minigames.minigame_guitnt_roulette.itemeveryblock_suffix": "",
+      "gui.minigames.minigame_guitnt_roulette.playerhp_suffix": "",
+      "gui.minigames.minigame_guitnt_roulette.tooltip_powerup_blocks_in_the_grid": "Powerup blocks in the grid",
+      "gui.minigames.minigame_guitnt_roulette.tntblocks_suffix": "",
+      "gui.minigames.minigame_guitnt_roulette.powerup_prefix": "",
+      "gui.minigames.minigame_guitnt_roulette.playerhp_prefix": "",
+      "gui.minigames.minigame_guitnt_roulette.tntblocks_prefix": "",
+      "gui.minigames.minigame_guitnt_roulette.tooltip_grids_height": "Grid\u0027s height",
+      "gui.minigames.minigame_guitnt_roulette.gridlength_suffix": ""
     }
   },
   "metadata": {
@@ -22290,6 +22478,14 @@
         "children": [
           {
             "name": "Powerup",
+            "children": []
+          },
+          {
+            "name": "GUI",
+            "children": []
+          },
+          {
+            "name": "Settings",
             "children": []
           }
         ]

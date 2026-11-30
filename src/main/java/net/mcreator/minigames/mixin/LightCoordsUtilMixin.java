@@ -9,51 +9,25 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.util.LightCoordsUtil;
 import net.mcreator.minigames.client.ClientGlowManager;
+import net.mcreator.minigames.client.IrisCompat;
 
 @Mixin(LightCoordsUtil.class)
 public class LightCoordsUtilMixin {
 
-    @Unique
-    private static Boolean shadersModPresent = null;
-
     @Inject(method = "pack(II)I", at = @At("HEAD"), cancellable = true)
     private static void onPack(int blockLight, int skyLight, CallbackInfoReturnable<Integer> cir) {
-        try {
-            if (areShadersEnabled()) {
-                return;
-            }
-
-            int minLight = ClientGlowManager.getMinLight();
-            int maxLight = ClientGlowManager.getMaxLight();
-
-            int newBlockLight = Mth.clamp(blockLight, minLight, maxLight);
-            int newSkyLight = Mth.clamp(skyLight, minLight, maxLight);
-
-            cir.setReturnValue((newBlockLight << 4) | (newSkyLight << 20));
-
-        } catch (Throwable t) {
+        int minLight = ClientGlowManager.getMinLight();
+        int maxLight = ClientGlowManager.getMaxLight();
+        if (minLight == 0 && maxLight == 15) {
+            return;
         }
-    }
+        if (IrisCompat.isShaderPackInUse()) {
+            return;
+        }
 
-    @Unique
-    private static boolean areShadersEnabled() {
-        if (shadersModPresent == null) {
-            try {
-                Class.forName("net.irisshaders.iris.api.v0.IrisApi");
-                shadersModPresent = true;
-            } catch (ClassNotFoundException e) {
-                shadersModPresent = false;
-            }
-        }
-        if (!shadersModPresent) {
-            return false;
-        }
-        try {
-            Class<?> irisApiClass = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
-            Object instance = irisApiClass.getMethod("getInstance").invoke(null);
-            return (boolean) irisApiClass.getMethod("isShaderPackInUse").invoke(instance);
-        } catch (Throwable e) {
-            return false;
-        }
+        int newBlockLight = Mth.clamp(blockLight, minLight, maxLight);
+        int newSkyLight = Mth.clamp(skyLight, minLight, maxLight);
+
+        cir.setReturnValue((newBlockLight << 4) | (newSkyLight << 20));
     }
 }

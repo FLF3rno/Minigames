@@ -18,6 +18,8 @@ import javax.annotation.Nullable;
 
 @EventBusSubscriber
 public class HealthBarColorProcedure {
+	private static final TagKey<net.minecraft.world.entity.EntityType<?>> DUNGEON_TAG = TagKey.create(Registries.ENTITY_TYPE, Identifier.parse("minigames:dungeon"));
+
 	@SubscribeEvent
 	public static void onEntityTick(EntityTickEvent.Pre event) {
 		execute(event, event.getEntity());
@@ -30,7 +32,7 @@ public class HealthBarColorProcedure {
 	private static void execute(@Nullable Event event, Entity entity) {
 		if (entity == null)
 			return;
-		if (entity.is(TagKey.create(Registries.ENTITY_TYPE, Identifier.parse("minigames:dungeon")))) {
+		if (entity.is(DUNGEON_TAG)) {
 			if (entity instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(MinigamesModMobEffects.BLESSED)) {
 				entity.getPersistentData().putString("healthbarColor", "#8CFAFA");
 			} else if (entity instanceof LivingEntity _livEnt3 && _livEnt3.hasEffect(MobEffects.WITHER)) {

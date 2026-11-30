@@ -1,0 +1,338 @@
+{
+  "_fv": 92,
+  "_type": "gui",
+  "definition": {
+    "type": 0,
+    "width": 176,
+    "height": 166,
+    "inventoryOffsetX": 0,
+    "inventoryOffsetY": 0,
+    "renderBgLayer": false,
+    "doesPauseGame": false,
+    "components": [
+      {
+        "type": "image",
+        "data": {
+          "image": "tntwindow.png",
+          "use1Xscale": false,
+          "x": 24,
+          "y": 8,
+          "locked": true
+        }
+      },
+      {
+        "type": "label",
+        "data": {
+          "name": "label_achievement_run",
+          "text": {
+            "fixedValue": "TNT Roulette"
+          },
+          "color": {
+            "value": -12829636,
+            "falpha": 0.0
+          },
+          "hasShadow": false,
+          "x": 36,
+          "y": 17,
+          "locked": false
+        }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_start_normal",
+          "text": "Start",
+          "isUndecorated": false,
+          "onClick": "MinigameGUITNTRouletteThisGUIIsClosed",
+          "width": 98,
+          "height": 20,
+          "x": 164,
+          "y": 200,
+          "locked": true
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diamond_sword.png",
+          "use1Xscale": false,
+          "x": 284,
+          "y": 73,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "crown.png",
+          "use1Xscale": false,
+          "x": 189,
+          "y": 47,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_night_vision",
+          "text": {
+            "fixedValue": "Grid blocks"
+          },
+          "width": 49,
+          "height": 45,
+          "x": 191,
+          "y": 47,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_health_amount",
+          "text": {
+            "fixedValue": "After how many blocks broken is an item given to a player"
+          },
+          "width": 53,
+          "height": 70,
+          "x": 284,
+          "y": 74,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "halfextraslot.png",
+          "use1Xscale": false,
+          "x": 30,
+          "y": 205,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_compass_16",
+          "image": "compass_16.png",
+          "hoveredImage": "selectedgamecompass.png",
+          "onClick": "GoBack",
+          "x": 32,
+          "y": 219,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "halfextraslot.png",
+          "use1Xscale": false,
+          "x": 357,
+          "y": 205,
+          "locked": false
+        }
+      },
+      {
+        "type": "imagebutton",
+        "data": {
+          "name": "imagebutton_bucket",
+          "image": "bucket.png",
+          "hoveredImage": "selectcolor.png",
+          "onClick": "OpenCustomizationScreen",
+          "x": 361,
+          "y": 219,
+          "locked": false
+        }
+      },
+      {
+        "type": "slider",
+        "data": {
+          "name": "tntblocks",
+          "min": 1.0,
+          "max": 10.0,
+          "value": 3.0,
+          "step": 1.0,
+          "prefix": "",
+          "suffix": "",
+          "width": 45,
+          "height": 20,
+          "x": 193,
+          "y": 95,
+          "locked": false
+        }
+      },
+      {
+        "type": "slider",
+        "data": {
+          "name": "powerup",
+          "min": 0.0,
+          "max": 10.0,
+          "value": 4.0,
+          "step": 1.0,
+          "prefix": "",
+          "suffix": "",
+          "width": 45,
+          "height": 20,
+          "x": 193,
+          "y": 121,
+          "locked": false
+        }
+      },
+      {
+        "type": "slider",
+        "data": {
+          "name": "gridheight",
+          "min": 0.0,
+          "max": 25.0,
+          "value": 6.0,
+          "step": 1.0,
+          "prefix": "",
+          "suffix": "",
+          "width": 50,
+          "height": 20,
+          "x": 190,
+          "y": 145,
+          "locked": false
+        }
+      },
+      {
+        "type": "slider",
+        "data": {
+          "name": "gridlength",
+          "min": 0.0,
+          "max": 25.0,
+          "value": 7.0,
+          "step": 1.0,
+          "prefix": "",
+          "suffix": "",
+          "width": 50,
+          "height": 20,
+          "x": 190,
+          "y": 169,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_tnt_blocks_in_the_game",
+          "text": {
+            "fixedValue": "TNT blocks in the game"
+          },
+          "width": 54,
+          "height": 27,
+          "x": 189,
+          "y": 93,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_powerup_blocks_in_the_grid",
+          "text": {
+            "fixedValue": "Powerup blocks in the grid"
+          },
+          "width": 56,
+          "height": 25,
+          "x": 189,
+          "y": 120,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_grids_height",
+          "text": {
+            "fixedValue": "Grid's height"
+          },
+          "width": 55,
+          "height": 21,
+          "x": 187,
+          "y": 145,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_grids_length",
+          "text": {
+            "fixedValue": "Grid's length"
+          },
+          "width": 54,
+          "height": 22,
+          "x": 188,
+          "y": 167,
+          "locked": false
+        }
+      },
+      {
+        "type": "slider",
+        "data": {
+          "name": "itemeveryblock",
+          "min": 1.0,
+          "max": 7.0,
+          "value": 2.0,
+          "step": 1.0,
+          "prefix": "",
+          "suffix": "",
+          "width": 50,
+          "height": 20,
+          "x": 284,
+          "y": 120,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "health_boost.png",
+          "use1Xscale": false,
+          "x": 92,
+          "y": 75,
+          "locked": false
+        }
+      },
+      {
+        "type": "tooltip",
+        "data": {
+          "name": "tooltip_number_of_hits_any_player_can_ta",
+          "text": {
+            "fixedValue": "Number of hits any player can take before dying"
+          },
+          "width": 61,
+          "height": 85,
+          "x": 83,
+          "y": 69,
+          "locked": false
+        }
+      },
+      {
+        "type": "slider",
+        "data": {
+          "name": "playerhp",
+          "min": 1.0,
+          "max": 10.0,
+          "value": 3.0,
+          "step": 1.0,
+          "prefix": "",
+          "suffix": "",
+          "width": 45,
+          "height": 20,
+          "x": 93,
+          "y": 126,
+          "locked": false
+        }
+      }
+    ],
+    "onOpen": "SaveTNTRouletteSettings",
+    "gridSettings": {
+      "spacingX": 9,
+      "spacingY": 9,
+      "offsetX": 0,
+      "offsetY": 0,
+      "snapOnGrid": false
+    }
+  }
+}

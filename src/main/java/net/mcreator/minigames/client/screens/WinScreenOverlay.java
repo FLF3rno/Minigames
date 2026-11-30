@@ -21,10 +21,12 @@ import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import java.util.Map;
 import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 @EventBusSubscriber(Dist.CLIENT)
 public class WinScreenOverlay {
 	private static final Map<UUID, RemotePlayer> DUMMY_PLAYERS = new HashMap<>();
+	private static final AtomicInteger NEXT_DUMMY_ID = new AtomicInteger(-10000);
 
 	@SubscribeEvent(priority = EventPriority.NORMAL)
 	public static void eventHandler(RenderGuiEvent.Pre event) {
@@ -76,6 +78,7 @@ public class WinScreenOverlay {
 					profile = new GameProfile(id, "");
 				}
 				RemotePlayer dummy = new RemotePlayer(Minecraft.getInstance().level, profile);
+				dummy.setId(NEXT_DUMMY_ID.getAndDecrement());
 				dummy.addEffect(new MobEffectInstance(MinigamesModMobEffects.CROWNED, 99999999, 0, false, false));
 				return dummy;
 			});

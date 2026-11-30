@@ -5,11 +5,13 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.Identifier;
 
 import net.mcreator.minigames.network.MinigamesModVariables;
 import net.mcreator.minigames.init.MinigamesModMobEffects;
@@ -45,9 +47,15 @@ public class StartTNTRouletteProcedure {
 				if (entityiterator instanceof ServerPlayer _player)
 					_player.setGameMode(GameType.ADVENTURE);
 				if (entityiterator instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-					_livingEntity5.getAttribute(Attributes.MAX_HEALTH).setBaseValue(MinigamesModVariables.MapVariables.get(world).PowerupAmountTNTRoulette);
+					_livingEntity5.getAttribute(Attributes.MAX_HEALTH).setBaseValue((MinigamesModVariables.MapVariables.get(world).TNTRouletteHearts * 2));
 				if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(MinigamesModMobEffects.PHANTOM, 9999999, 1, false, false));
+				if (entityiterator instanceof LivingEntity _entity) {
+					AttributeModifier modifier = new AttributeModifier(Identifier.parse("minigames:tntroulette"), (-1), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+					if (!_entity.getAttribute(Attributes.ENTITY_INTERACTION_RANGE).hasModifier(modifier.id())) {
+						_entity.getAttribute(Attributes.ENTITY_INTERACTION_RANGE).addPermanentModifier(modifier);
+					}
+				}
 			}
 		}
 		java.util.Collections.shuffle(MinigamesModVariables.MapVariables.get(world).TNTRouletteTurnOrder);

@@ -8,11 +8,32 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import net.mcreator.minigames.util.ColorUtils;
 
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
 @EventBusSubscriber(modid = MinigamesMod.MODID)
 public class NameColorFormatEvents {
+	private static final Map<UUID, String> LAST_CLIENT_COLORS = new ConcurrentHashMap<>();
+
+	@SubscribeEvent
+	public static void onPlayerTick(PlayerTickEvent.Post event) {
+		Player player = event.getEntity();
+		if (!player.level().isClientSide()) {
+			return;
+		}
+		String color = player.getData(MinigamesModVariables.PLAYER_VARIABLES).color;
+		String normalized = color == null ? "" : color;
+		String prev = LAST_CLIENT_COLORS.put(player.getUUID(), normalized);
+		if (!Objects.equals(prev, normalized)) {
+			player.refreshDisplayName();
+		}
+	}
 	@SubscribeEvent
 	public static void onNameFormat(PlayerEvent.NameFormat event) {
 		Player player = event.getEntity();

@@ -29,7 +29,7 @@ public class StartGameMenu extends AbstractContainerMenu implements MinigamesMod
 	public final Map<String, Object> menuState = new HashMap<>() {
 		@Override
 		public Object put(String key, Object value) {
-			if (!this.containsKey(key) && this.size() >= 23)
+			if (!this.containsKey(key) && this.size() >= 27)
 				return null;
 			return super.put(key, value);
 		}

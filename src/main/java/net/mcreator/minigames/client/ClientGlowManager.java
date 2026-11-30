@@ -136,11 +136,22 @@ public class ClientGlowManager {
 		return 0xFFFFFF;
 	}
 
+	private static GlowEntry getGlowEntry(Entity entity) {
+		if (GLOWING_ENTITIES.isEmpty()) {
+			return null;
+		}
+		try {
+			return GLOWING_ENTITIES.get(entity.getId());
+		} catch (IllegalStateException ignored) {
+			return null;
+		}
+	}
+
 	public static boolean isGlowing(Entity entity) {
 		if (entity == null || !entity.level().isClientSide()) {
 			return false;
 		}
-		GlowEntry entry = GLOWING_ENTITIES.get(entity.getId());
+		GlowEntry entry = getGlowEntry(entity);
 		if (entry != null) {
 			return entry.color != -2;
 		}
@@ -167,7 +178,7 @@ public class ClientGlowManager {
 		if (entity == null || !entity.level().isClientSide()) {
 			return -1;
 		}
-		GlowEntry entry = GLOWING_ENTITIES.get(entity.getId());
+		GlowEntry entry = getGlowEntry(entity);
 		if (entry != null) {
 			return entry.color == -2 ? -1 : entry.color;
 		}

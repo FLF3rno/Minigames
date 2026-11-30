@@ -96,6 +96,8 @@ public class WonVoteProcedure {
 				SpawnShopRoomProcedure.execute(world, -100, 100, -100);
 				MinigamesModVariables.MapVariables.get(world).currentRoomType = "shop";
 				MinigamesModVariables.MapVariables.get(world).markSyncDirty();
+			} else if (MinigamesModVariables.MapVariables.get(world).voteType == 12) {
+				StartTNTRouletteProcedure.execute(world);
 			}
 		} else {
 			if (entity instanceof ServerPlayer _player)

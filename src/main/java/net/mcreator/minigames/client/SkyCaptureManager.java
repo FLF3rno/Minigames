@@ -63,6 +63,7 @@ public final class SkyCaptureManager {
 	private static SnapshotTexture skyBackup;
 	private static volatile boolean hasCaptured = false;
 	private static boolean loggedFirstCapture = false;
+	private static int captureRequestedFrames = 0;
 
 	private SkyCaptureManager() {
 	}
@@ -83,7 +84,7 @@ public final class SkyCaptureManager {
 	}
 
 	public static void requestCapture() {
-		// Kept for API compatibility; capture runs on every AfterSky when shaders are disabled
+		captureRequestedFrames = 2;
 	}
 
 	/** True when the snapshot holds a valid captured sky. */
@@ -93,6 +94,10 @@ public final class SkyCaptureManager {
 
 	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public static void onAfterSky(RenderLevelStageEvent.AfterSky event) {
+		if (captureRequestedFrames <= 0) {
+			return;
+		}
+		captureRequestedFrames--;
 		if (IrisCompat.isShaderPackInUse()) {
 			hasCaptured = false;
 			return;

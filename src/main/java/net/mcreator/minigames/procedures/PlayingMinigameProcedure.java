@@ -16,6 +16,8 @@ public class PlayingMinigameProcedure {
 			playin = true;
 		} else if (MinigamesModVariables.MapVariables.get(world).playingDungeons) {
 			playin = true;
+		} else if (MinigamesModVariables.MapVariables.get(world).playingTNTRoulette) {
+			playin = true;
 		}
 		return playin;
 	}

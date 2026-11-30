@@ -26,7 +26,7 @@ public class GivePowerupTNTRouletteProcedure {
 			if (entity.getData(MinigamesModVariables.PLAYER_VARIABLES).TNTRoulettePowerupProgress >= MinigamesModVariables.MapVariables.get(world).TNTRoulettePowerupRequiredProgress) {
 				{
 					MinigamesModVariables.PlayerVariables _vars = entity.getData(MinigamesModVariables.PLAYER_VARIABLES);
-					_vars.TNTRoulettePowerupProgress = MinigamesModVariables.MapVariables.get(world).TNTRoulettePowerupRequiredProgress - entity.getData(MinigamesModVariables.PLAYER_VARIABLES).TNTRoulettePowerupProgress;
+					_vars.TNTRoulettePowerupProgress = entity.getData(MinigamesModVariables.PLAYER_VARIABLES).TNTRoulettePowerupProgress - MinigamesModVariables.MapVariables.get(world).TNTRoulettePowerupRequiredProgress;
 					_vars.markSyncDirty();
 				}
 				if (entity instanceof Player _player) {

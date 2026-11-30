@@ -40,6 +40,7 @@ public class MinigamesModMenus {
 	public static final DeferredHolder<MenuType<?>, MenuType<ChoiceBundleMenu>> CHOICE_BUNDLE = REGISTRY.register("choice_bundle", () -> IMenuTypeExtension.create(ChoiceBundleMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<ClassSelectionRoguelikeMenu>> CLASS_SELECTION_ROGUELIKE = REGISTRY.register("class_selection_roguelike", () -> IMenuTypeExtension.create(ClassSelectionRoguelikeMenu::new));
 	public static final DeferredHolder<MenuType<?>, MenuType<RoguelikeStartGameMenu>> ROGUELIKE_START_GAME = REGISTRY.register("roguelike_start_game", () -> IMenuTypeExtension.create(RoguelikeStartGameMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<MinigameGUITNTRouletteMenu>> MINIGAME_GUITNT_ROULETTE = REGISTRY.register("minigame_guitnt_roulette", () -> IMenuTypeExtension.create(MinigameGUITNTRouletteMenu::new));
 
 	public interface MenuAccessor {
 		Map<String, Object> getMenuState();

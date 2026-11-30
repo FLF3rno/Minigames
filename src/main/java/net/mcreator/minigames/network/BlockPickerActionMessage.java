@@ -75,6 +75,7 @@ public record BlockPickerActionMessage(BlockPos pos, String actionType) implemen
 						if (state.is(MinigamesModBlocks.ROULETTE_GRID.get())) {
 							level.setBlock(pos, state.setValue(RouletteGridBlock.GRIDSTATE, RouletteGridBlock.GridstateProperty.TNT), 3);
 							PacketDistributor.sendToPlayer(player, new DisplayBlockOverlayMessage(pos, "tnt"));
+							MinigamesModVariables.MapVariables.get(level).FoundTNT --;
 						}
 
 						PacketDistributor.sendToPlayer(player, new RtsCameraMessage(false));

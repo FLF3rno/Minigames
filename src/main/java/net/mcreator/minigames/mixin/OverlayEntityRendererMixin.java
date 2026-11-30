@@ -22,11 +22,18 @@ public abstract class OverlayEntityRendererMixin {
 	)
 	private void minigames(Entity entity, EntityRenderState state, float partialTicks, CallbackInfo ci) {
 		if (state instanceof GoldenRenderState goldenState) {
-			boolean isGolden = (entity instanceof LivingEntity living && living.hasEffect(MinigamesModMobEffects.GOLDEN))
-					|| GoldenStateSyncMessage.isGoldenOnClient(entity.getId());
+			boolean isGolden = entity instanceof LivingEntity living && living.hasEffect(MinigamesModMobEffects.GOLDEN);
+			boolean isObsidian = entity instanceof LivingEntity living && living.hasEffect(MinigamesModMobEffects.OBSIDIANIFICATION);
+			if (entity != null) {
+				try {
+					int entityId = entity.getId();
+					isGolden = isGolden || GoldenStateSyncMessage.isGoldenOnClient(entityId);
+					isObsidian = isObsidian || ObsidianStateSyncMessage.isObsidianOnClient(entityId);
+				} catch (IllegalStateException ignored) {
+					// UI-only/dummy entities may not have an entity ID assigned.
+				}
+			}
 			goldenState.minigames_setGolden(isGolden);
-			boolean isObsidian = (entity instanceof LivingEntity living && living.hasEffect(MinigamesModMobEffects.OBSIDIANIFICATION))
-					|| ObsidianStateSyncMessage.isObsidianOnClient(entity.getId());
 			goldenState.minigames_setObsidian(isObsidian);
 		}
 	}

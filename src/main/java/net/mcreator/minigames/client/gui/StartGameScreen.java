@@ -30,10 +30,11 @@ public class StartGameScreen extends AbstractContainerScreen<StartGameMenu> impl
 	private ImageButton imagebutton_settings;
 	private ImageButton imagebutton_crownhunt;
 	private ImageButton imagebutton_snowball;
+	private ImageButton imagebutton_tntrouletteicon;
 	private static final Identifier BACKGROUND = Identifier.parse("minigames:textures/screens/start_game.png");
 	private static final Identifier IMAGE_0 = Identifier.parse("minigames:textures/screens/diamond_section.png");
 	private static final Identifier IMAGE_1 = Identifier.parse("minigames:textures/screens/gold_section.png");
-	private static final Identifier IMAGE_2 = Identifier.parse("minigames:textures/screens/blank_section.png");
+	private static final Identifier IMAGE_2 = Identifier.parse("minigames:textures/screens/tnt_selection.png");
 	private static final Identifier IMAGE_3 = Identifier.parse("minigames:textures/screens/spleef_section.png");
 	private static final Identifier IMAGE_4 = Identifier.parse("minigames:textures/screens/blank_section.png");
 	private static final Identifier IMAGE_5 = Identifier.parse("minigames:textures/screens/selectedextraslot.png");
@@ -72,6 +73,9 @@ public class StartGameScreen extends AbstractContainerScreen<StartGameMenu> impl
 		if (mouseX > leftPos + 278 && mouseX < leftPos + 309 && mouseY > topPos + 53 && mouseY < topPos + 83) {
 			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.minigames.start_game.tooltip_mine_blocks_under_opponents_to_e"), mouseX, mouseY);
 		}
+		if (mouseX > leftPos + 23 && mouseX < leftPos + 62 && mouseY > topPos + 50 && mouseY < topPos + 90) {
+			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.minigames.start_game.tooltip_deduce_and_avoid_hidden_tnt_bloc"), mouseX, mouseY);
+		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
 	}
 
@@ -92,7 +96,7 @@ public class StartGameScreen extends AbstractContainerScreen<StartGameMenu> impl
 	@Override
 	public boolean keyPressed(KeyEvent event) {
 		int key = InputConstants.getKey(event).getValue();
-		if (key == InputConstants.KEY_ESCAPE) {
+		if (key == 256) {
 			this.minecraft.player.closeContainer();
 			return true;
 		}
@@ -106,6 +110,8 @@ public class StartGameScreen extends AbstractContainerScreen<StartGameMenu> impl
 		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_crown"), 113, 16, -12829636, false);
 		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_hunt"), 116, 25, -12829636, false);
 		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_spleef"), 278, 17, -12829636, false);
+		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_tnt"), 34, 17, -12829636, false);
+		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_roulette"), 21, 26, -12829636, false);
 	}
 
 	@Override
@@ -184,5 +190,20 @@ public class StartGameScreen extends AbstractContainerScreen<StartGameMenu> impl
 			}
 		};
 		this.addRenderableWidget(imagebutton_snowball);
+		imagebutton_tntrouletteicon = new ImageButton(this.leftPos + 24, this.topPos + 50, 38, 38,
+				new WidgetSprites(Identifier.parse("minigames:textures/screens/tntrouletteicon.png"), Identifier.parse("minigames:textures/screens/tntrouletteicon_selected.png")), e -> {
+					int x = StartGameScreen.this.x;
+					int y = StartGameScreen.this.y;
+					if (true) {
+						ClientPacketDistributor.sendToServer(new StartGameButtonMessage(5, x, y, z));
+						StartGameButtonMessage.handleButtonAction(entity, 5, x, y, z);
+					}
+				}) {
+			@Override
+			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+			}
+		};
+		this.addRenderableWidget(imagebutton_tntrouletteicon);
 	}
 }

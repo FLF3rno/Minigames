@@ -27,7 +27,7 @@ import java.util.ArrayList;
 public class StartSpleefProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {
 		if ((world.isClientSide() ? Minecraft.getInstance().getConnection().getOnlinePlayers().size() : ServerLifecycleHooks.getCurrentServer().getPlayerCount()) >= 2) {
-			MinigamesModVariables.MapVariables.get(world).spleefAlivePlayers = world.players().size();
+			MinigamesModVariables.MapVariables.get(world).spleefAlivePlayers = world.isClientSide() ? Minecraft.getInstance().getConnection().getOnlinePlayers().size() : ServerLifecycleHooks.getCurrentServer().getPlayerCount();
 			MinigamesModVariables.MapVariables.get(world).markSyncDirty();
 			if (world instanceof ServerLevel _level)
 				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),

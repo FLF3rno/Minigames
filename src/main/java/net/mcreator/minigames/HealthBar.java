@@ -39,14 +39,13 @@ public class HealthBar {
         double camZ = cameraPosition.z;
         SubmitNodeCollector collector = event.getSubmitNodeCollector();
 
-        for (LivingEntity entity : mc.level.getEntitiesOfClass(
-                LivingEntity.class,
-                mc.player.getBoundingBox().inflate(32.0)
-        )) {
+        for (net.minecraft.world.entity.Entity rawEntity : mc.level.entitiesForRendering()) {
+            if (!(rawEntity instanceof LivingEntity entity)) continue;
             if (entity == mc.player || !entity.isAlive()) continue;
 
             if (!entity.is(DUNGEON_TAG)) continue;
             if (entity.is(DUNGEON_BOSS_TAG)) continue;
+            if (entity.distanceToSqr(mc.player) > 1024.0D) continue;
 
             if (!shouldShowHealthBar(mc, entity)) continue;
 

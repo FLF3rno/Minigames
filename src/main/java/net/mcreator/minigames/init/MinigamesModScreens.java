@@ -29,6 +29,7 @@ public class MinigamesModScreens {
 		event.register(MinigamesModMenus.CHOICE_BUNDLE.get(), ChoiceBundleScreen::new);
 		event.register(MinigamesModMenus.CLASS_SELECTION_ROGUELIKE.get(), ClassSelectionRoguelikeScreen::new);
 		event.register(MinigamesModMenus.ROGUELIKE_START_GAME.get(), RoguelikeStartGameScreen::new);
+		event.register(MinigamesModMenus.MINIGAME_GUITNT_ROULETTE.get(), MinigameGUITNTRouletteScreen::new);
 	}
 
 	public interface ScreenAccessor {

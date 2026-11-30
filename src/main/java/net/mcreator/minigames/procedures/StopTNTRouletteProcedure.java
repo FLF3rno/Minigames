@@ -6,6 +6,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.Identifier;
 
 import net.mcreator.minigames.network.MinigamesModVariables;
 
@@ -21,6 +22,7 @@ public class StopTNTRouletteProcedure {
 			_serverLevel.getGameRules().set(GameRules.NATURAL_HEALTH_REGENERATION, true, world.getServer());
 		if (!world.isClientSide() && world.getServer() != null) {
 			for (Entity entityiterator : new ArrayList<>(world.getServer().getPlayerList().getPlayers())) {
+				DisableSpectativeProcedure.execute(entityiterator);
 				{
 					MinigamesModVariables.PlayerVariables _vars = entityiterator.getData(MinigamesModVariables.PLAYER_VARIABLES);
 					_vars.disableF3 = false;
@@ -28,6 +30,10 @@ public class StopTNTRouletteProcedure {
 				}
 				if (entityiterator instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
 					_livingEntity2.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);
+				if (entityiterator instanceof LivingEntity _entity) {
+					_entity.getAttribute(Attributes.ENTITY_INTERACTION_RANGE).removeModifier(Identifier.parse("minigames:tntroulette"));
+				}
+				GrantGameCompassProcedure.execute(world, entityiterator);
 			}
 		}
 	}

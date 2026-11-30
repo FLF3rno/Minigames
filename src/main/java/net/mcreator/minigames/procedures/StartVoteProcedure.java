@@ -66,6 +66,10 @@ public class StartVoteProcedure {
 				MinigamesModVariables.MapVariables.get(world).voteType = 11;
 				MinigamesModVariables.MapVariables.get(world).VotingMessage = "Wants to enter the Shop";
 				MinigamesModVariables.MapVariables.get(world).markSyncDirty();
+			} else if ((type).equals("tnt roulette")) {
+				MinigamesModVariables.MapVariables.get(world).voteType = 12;
+				MinigamesModVariables.MapVariables.get(world).VotingMessage = "Wants to start a game of TNT Roulette";
+				MinigamesModVariables.MapVariables.get(world).markSyncDirty();
 			}
 			if (!world.isClientSide() && world.getServer() != null) {
 				for (Entity entityiterator : new ArrayList<>(world.getServer().getPlayerList().getPlayers())) {

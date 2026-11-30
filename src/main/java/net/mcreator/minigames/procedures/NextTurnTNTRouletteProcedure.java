@@ -1,18 +1,22 @@
 package net.mcreator.minigames.procedures;
 
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.resources.Identifier;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.BlockPos;
 
 import net.mcreator.minigames.network.MinigamesModVariables;
 
 import java.util.ArrayList;
 
 public class NextTurnTNTRouletteProcedure {
-	public static void execute(LevelAccessor world) {
+	public static void execute(LevelAccessor world, double x, double y, double z) {
 		if (MinigamesModVariables.MapVariables.get(world).extraTurn <= 0) {
 			MinigamesModVariables.MapVariables.get(world).TNTRouletteTurn = MinigamesModVariables.MapVariables.get(world).TNTRouletteTurn + 1;
 			MinigamesModVariables.MapVariables.get(world).markSyncDirty();
@@ -38,6 +42,13 @@ public class NextTurnTNTRouletteProcedure {
 		} else {
 			MinigamesModVariables.MapVariables.get(world).extraTurn = MinigamesModVariables.MapVariables.get(world).extraTurn - 1;
 			MinigamesModVariables.MapVariables.get(world).markSyncDirty();
+		}
+		if (world instanceof Level _level) {
+			if (!_level.isClientSide()) {
+				_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("minigames:menu_switch")), SoundSource.PLAYERS, 1, 1);
+			} else {
+				_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("minigames:menu_switch")), SoundSource.PLAYERS, 1, 1, false);
+			}
 		}
 	}
 }

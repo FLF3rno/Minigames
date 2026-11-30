@@ -37,6 +37,8 @@ public class KillPlayersSpleefProcedure {
 	}
 
 	private static void execute(@Nullable Event event, LevelAccessor world) {
+		if (world.isClientSide())
+			return;
 		if (MinigamesModVariables.MapVariables.get(world).playingSpleef) {
 			for (Entity entityiterator : world.getEntities(null, new AABB((-100 + MinigamesModVariables.MapVariables.get(world).spleefMapMiddleX.x()), 0, (-100), (100 + MinigamesModVariables.MapVariables.get(world).spleefMapMiddleX.x()), 85, 100))) {
 				if (entityiterator instanceof Player _plr2 && _plr2.gameMode() == GameType.SURVIVAL) {

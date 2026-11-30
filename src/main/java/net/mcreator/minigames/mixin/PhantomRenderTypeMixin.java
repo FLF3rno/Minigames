@@ -31,8 +31,14 @@ public abstract class PhantomRenderTypeMixin<T extends LivingEntity, S extends L
 	)
 	private void minigames(T entity, S state, float partialTicks, CallbackInfo ci) {
 		if (state instanceof PhantomRenderState phantomState) {
-			boolean isPhantom = entity != null && (entity.hasEffect(MinigamesModMobEffects.PHANTOM)
-					|| PhantomStateSyncMessage.isPhantomOnClient(entity.getId()));
+			boolean isPhantom = entity != null && entity.hasEffect(MinigamesModMobEffects.PHANTOM);
+			if (entity != null) {
+				try {
+					isPhantom = isPhantom || PhantomStateSyncMessage.isPhantomOnClient(entity.getId());
+				} catch (IllegalStateException ignored) {
+					// UI-only/dummy entities may not have an entity ID assigned.
+				}
+			}
 			phantomState.minigames_setPhantom(isPhantom);
 		}
 	}

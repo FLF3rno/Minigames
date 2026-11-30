@@ -35,9 +35,18 @@ public abstract class GoldenRenderMixin<T extends LivingEntity, S extends Living
 	)
 	private void minigames_extractGolden(T entity, S state, float partialTicks, CallbackInfo ci) {
 		if (state instanceof GoldenRenderState goldenState) {
-			boolean isGolden = entity != null && (entity.hasEffect(MinigamesModMobEffects.GOLDEN) || GoldenStateSyncMessage.isGoldenOnClient(entity.getId()));
+			boolean isGolden = entity != null && entity.hasEffect(MinigamesModMobEffects.GOLDEN);
+			boolean isObsidian = entity != null && entity.hasEffect(MinigamesModMobEffects.OBSIDIANIFICATION);
+			if (entity != null) {
+				try {
+					int entityId = entity.getId();
+					isGolden = isGolden || GoldenStateSyncMessage.isGoldenOnClient(entityId);
+					isObsidian = isObsidian || ObsidianStateSyncMessage.isObsidianOnClient(entityId);
+				} catch (IllegalStateException ignored) {
+					// UI-only/dummy entities may not have an entity ID assigned.
+				}
+			}
 			goldenState.minigames_setGolden(isGolden);
-			boolean isObsidian = entity != null && (entity.hasEffect(MinigamesModMobEffects.OBSIDIANIFICATION) || ObsidianStateSyncMessage.isObsidianOnClient(entity.getId()));
 			goldenState.minigames_setObsidian(isObsidian);
 		}
 	}

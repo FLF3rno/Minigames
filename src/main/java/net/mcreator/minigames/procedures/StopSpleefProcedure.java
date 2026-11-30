@@ -16,6 +16,8 @@ import java.util.ArrayList;
 
 public class StopSpleefProcedure {
 	public static void execute(LevelAccessor world) {
+		if (world.isClientSide())
+			return;
 		String firstUuid = MinigamesModVariables.firstSpleef != null ? MinigamesModVariables.firstSpleef.getStringUUID() : "";
 		String secondUuid = MinigamesModVariables.secondSpleef != null ? MinigamesModVariables.secondSpleef.getStringUUID() : "";
 		String thirdUuid = MinigamesModVariables.thirdSpleef != null ? MinigamesModVariables.thirdSpleef.getStringUUID() : "";
@@ -70,9 +72,11 @@ public class StopSpleefProcedure {
 		});
 		if (world instanceof ServerLevel _level)
 			_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(0, 0, 0), Vec2.ZERO, _level, net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(), "clear @a");
-		for (Entity entityiterator : new ArrayList<>(world.getServer().getPlayerList().getPlayers())) {
-			GrantGameCompassProcedure.execute(world, entityiterator);
-			DisableSpectativeProcedure.execute(entityiterator);
+		if (world.getServer() != null) {
+			for (Entity entityiterator : new ArrayList<>(world.getServer().getPlayerList().getPlayers())) {
+				GrantGameCompassProcedure.execute(world, entityiterator);
+				DisableSpectativeProcedure.execute(entityiterator);
+			}
 		}
 		MinigamesModVariables.MapVariables.get(world).playingSpleef = false;
 		MinigamesModVariables.MapVariables.get(world).sky = "normal";

@@ -33,8 +33,13 @@ public class EntityTeamColorMixin {
 	@Inject(method = "isCurrentlyGlowing", at = @At("HEAD"), cancellable = true)
 	private void minigames$customIsGlowing(CallbackInfoReturnable<Boolean> cir) {
 		Entity entity = (Entity) (Object) this;
-		if (ClientGlowManager.isSuppressed(entity.getId())) {
-			cir.setReturnValue(false);
+		try {
+			if (ClientGlowManager.isSuppressed(entity.getId())) {
+				cir.setReturnValue(false);
+				return;
+			}
+		} catch (IllegalStateException ignored) {
+			// UI-only/dummy entities may not have an entity ID assigned.
 			return;
 		}
 		if (ClientGlowManager.isGlowing(entity)) {

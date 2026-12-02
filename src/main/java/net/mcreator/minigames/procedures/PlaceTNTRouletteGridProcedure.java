@@ -21,6 +21,7 @@ public class PlaceTNTRouletteGridProcedure {
 		double currentID = 0;
 		double column = 0;
 		double row = 0;
+		MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.clear();
 		MinigamesModVariables.MapVariables.get(world).FoundTNT = 0;
 		MinigamesModVariables.MapVariables.get(world).markSyncDirty();
 		tnts = MinigamesModVariables.MapVariables.get(world).TNTamountTNTRoulette;

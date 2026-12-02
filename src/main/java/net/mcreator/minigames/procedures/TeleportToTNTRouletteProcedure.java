@@ -33,9 +33,9 @@ public class TeleportToTNTRouletteProcedure {
 			for (Entity entityiterator : new ArrayList<>(world.getServer().getPlayerList().getPlayers())) {
 				if (entityiterator instanceof ServerPlayer _player && _player.level() instanceof ServerLevel _serverLevel) {
 					ResourceKey<Level> destinationType = ResourceKey.create(Registries.DIMENSION, Identifier.parse("minigames:tnt_roulette_dimension"));
-					if (_player.level().dimension() == destinationType)
-						return;
-					ServerLevel nextLevel = _serverLevel.getServer().getLevel(destinationType);
+					ServerLevel nextLevel = null;
+					if (_player.level().dimension() != destinationType) {
+					nextLevel = _serverLevel.getServer().getLevel(destinationType); }
 					if (nextLevel != null) {
 						_player.connection.send(new ClientboundGameEventPacket(ClientboundGameEventPacket.WIN_GAME, 0));
 						_player.teleportTo(nextLevel, _player.getX(), _player.getY(), _player.getZ(), Set.of(), _player.getYRot(), _player.getXRot(), true);

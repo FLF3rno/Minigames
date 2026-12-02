@@ -18710,7 +18710,7 @@
       "name": "TeleportToTNTRoulette",
       "type": "procedure",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "teleport_to_tnt_roulette",
       "metadata": {
         "dependencies": [

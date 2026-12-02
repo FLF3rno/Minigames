@@ -50,7 +50,7 @@ public class IntersectingEndRodsRenderer implements BlockEntityRenderer<Intersec
 	@Override
 	public void extractRenderState(IntersectingEndRodsBlockEntity blockEntity, CustomRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.CrumblingOverlay breakProgress) {
 		BlockEntityRenderState.extractBase(blockEntity, state, breakProgress);
-		state.blockEntity = blockEntity;
+		state.entityRenderState.blockEntity = blockEntity;
 		state.blockState = blockEntity.getBlockState();
 		int tickCount = blockEntity.getTickCount();
 		state.entityRenderState.ageInTicks = tickCount + partialTicks;
@@ -73,7 +73,6 @@ public class IntersectingEndRodsRenderer implements BlockEntityRenderer<Intersec
 			case DOWN -> poseStack.rotate(Axis.XN.rotationDegrees(-90));
 		}
 		poseStack.translate(0, -1, 0);
-		model.setupBlockEntityAnim(renderState.blockEntity, renderState.entityRenderState);
 		submitNodeCollector.submitModel(this.model, renderState.entityRenderState, poseStack, RenderTypes.entityCutout(texture), renderState.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 		poseStack.popPose();
 	}
@@ -84,9 +83,12 @@ public class IntersectingEndRodsRenderer implements BlockEntityRenderer<Intersec
 	}
 
 	public static class CustomRenderState extends BlockEntityRenderState {
-		protected final LivingEntityRenderState entityRenderState = new LivingEntityRenderState();
-		protected IntersectingEndRodsBlockEntity blockEntity;
+		protected final CustomEntityRenderState entityRenderState = new CustomEntityRenderState();
 		protected BlockState blockState;
+	}
+
+	public static class CustomEntityRenderState extends LivingEntityRenderState {
+		protected IntersectingEndRodsBlockEntity blockEntity;
 	}
 
 	private static final class CustomHierarchicalModel extends Modelintersecting_end_rod {
@@ -102,7 +104,9 @@ public class IntersectingEndRodsRenderer implements BlockEntityRenderer<Intersec
 			}
 		}
 
-		public void setupBlockEntityAnim(IntersectingEndRodsBlockEntity blockEntity, LivingEntityRenderState state) {
+		@Override
+		public void setupAnim(LivingEntityRenderState state) {
+			IntersectingEndRodsBlockEntity blockEntity = ((CustomEntityRenderState) state).blockEntity;
 			this.root().getAllParts().forEach(ModelPart::resetPose);
 			super.setupAnim(state);
 		}

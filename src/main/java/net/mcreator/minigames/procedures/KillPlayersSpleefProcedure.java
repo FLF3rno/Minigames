@@ -42,7 +42,7 @@ public class KillPlayersSpleefProcedure {
 		if (MinigamesModVariables.MapVariables.get(world).playingSpleef) {
 			for (Entity entityiterator : world.getEntities(null, new AABB((-100 + MinigamesModVariables.MapVariables.get(world).spleefMapMiddleX.x()), 0, (-100), (100 + MinigamesModVariables.MapVariables.get(world).spleefMapMiddleX.x()), 85, 100))) {
 				if (entityiterator instanceof Player _plr2 && _plr2.gameMode() == GameType.SURVIVAL) {
-					EnableSpectativeProcedure.execute(entityiterator);
+					EnableSpectativeProcedure.execute(world, entityiterator);
                     if (!entityiterator.level().isClientSide() && entityiterator.level().getServer() != null) {
 							entityiterator.level().getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, entityiterator.position(), entityiterator.getRotationVector(), entityiterator.level() instanceof ServerLevel ? (ServerLevel) entityiterator.level() : null, net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER,
 									entityiterator.level().getServer(), entityiterator), "/title @p times 10 60 10");

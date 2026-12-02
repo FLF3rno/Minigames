@@ -195,6 +195,8 @@ public class MinigamesModItems {
 	public static final DeferredItem<Item> JAMMER;
 	public static final DeferredItem<Item> METAL_DETECTOR;
 	public static final DeferredItem<Item> MINESWEEPER;
+	public static final DeferredItem<Item> REPLAY_TNT_ROULETTE;
+	public static final DeferredItem<Item> FEAST_TNT_ROULETTE;
 	static {
 		GAME_COMPASS = register("game_compass", GameCompassItem::new);
 		CROWN_HELMET_HELMET = register("crown_helmet_helmet", CrownHelmetItem.Helmet::new);
@@ -361,6 +363,8 @@ public class MinigamesModItems {
 		JAMMER = register("jammer", JammerItem::new);
 		METAL_DETECTOR = register("metal_detector", MetalDetectorItem::new);
 		MINESWEEPER = register("minesweeper", MinesweeperItem::new);
+		REPLAY_TNT_ROULETTE = register("replay_tnt_roulette", ReplayTNTRouletteItem::new);
+		FEAST_TNT_ROULETTE = register("feast_tnt_roulette", FeastTNTRouletteItem::new);
 	}
 
 	// Start of user code block custom items

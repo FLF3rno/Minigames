@@ -5772,7 +5772,12 @@
       "locked_code": false,
       "registry_name": "blank_longsword_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/BlankLongswordDescriptionProcedure.java"
@@ -5798,7 +5803,12 @@
       "locked_code": false,
       "registry_name": "blank_dagger_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/BlankDaggerDescriptionProcedure.java"
@@ -8285,7 +8295,12 @@
       "locked_code": false,
       "registry_name": "crystallized_potion_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/CrystallizedPotionDescriptionProcedure.java"
@@ -8363,7 +8378,12 @@
       "locked_code": false,
       "registry_name": "blacksmith_hammer_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/BlacksmithHammerDescriptionProcedure.java"
@@ -8388,7 +8408,7 @@
     {
       "name": "OnDamageDealt",
       "type": "procedure",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "on_damage_dealt",
       "metadata": {
@@ -8507,6 +8527,10 @@
           {
             "name": "sourceentity",
             "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
           },
           {
             "name": "x",
@@ -8634,7 +8658,12 @@
       "locked_code": false,
       "registry_name": "blessed_cursed_crossbow_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/BlessedCursedCrossbowDescriptionProcedure.java"
@@ -9563,7 +9592,12 @@
       "locked_code": false,
       "registry_name": "hammer_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/HammerDescriptionProcedure.java"
@@ -9582,6 +9616,10 @@
           {
             "name": "entity",
             "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
           },
           {
             "name": "world",
@@ -9723,12 +9761,7 @@
       "locked_code": false,
       "registry_name": "human_cannonball_description",
       "metadata": {
-        "dependencies": [
-          {
-            "name": "itemstack",
-            "type": "itemstack"
-          }
-        ],
+        "dependencies": [],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/HumanCannonballDescriptionProcedure.java"
@@ -10000,7 +10033,12 @@
       "locked_code": false,
       "registry_name": "plug_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/PlugDescriptionProcedure.java"
@@ -10078,7 +10116,12 @@
       "locked_code": false,
       "registry_name": "cluster_bomb_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/ClusterBombDescriptionProcedure.java"
@@ -10166,7 +10209,12 @@
       "locked_code": false,
       "registry_name": "reaction_time_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/ReactionTimeDescriptionProcedure.java"
@@ -11590,7 +11638,12 @@
       "locked_code": false,
       "registry_name": "silent_assassin_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/SilentAssassinDescriptionProcedure.java"
@@ -11714,7 +11767,12 @@
       "locked_code": false,
       "registry_name": "power_harvester_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/PowerHarvesterDescriptionProcedure.java"
@@ -11737,6 +11795,10 @@
           {
             "name": "sourceentity",
             "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
           },
           {
             "name": "x",
@@ -11783,7 +11845,12 @@
       "locked_code": false,
       "registry_name": "parasite_scythe_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/ParasiteScytheDescriptionProcedure.java"
@@ -12005,12 +12072,7 @@
       "locked_code": false,
       "registry_name": "slam_description",
       "metadata": {
-        "dependencies": [
-          {
-            "name": "itemstack",
-            "type": "itemstack"
-          }
-        ],
+        "dependencies": [],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/SlamDescriptionProcedure.java"
@@ -12060,7 +12122,7 @@
     {
       "name": "SlamFallOnGround",
       "type": "procedure",
-      "compiles": true,
+      "compiles": false,
       "locked_code": false,
       "registry_name": "slam_fall_on_ground",
       "metadata": {
@@ -12187,7 +12249,12 @@
       "locked_code": false,
       "registry_name": "cooldown_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/CooldownDescriptionProcedure.java"
@@ -12315,7 +12382,12 @@
       "locked_code": false,
       "registry_name": "attack_speed_gem_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/AttackSpeedGemDescriptionProcedure.java"
@@ -12334,6 +12406,10 @@
           {
             "name": "entity",
             "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
           }
         ],
         "files": [
@@ -12383,7 +12459,12 @@
       "locked_code": false,
       "registry_name": "wireless_cauldron_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/WirelessCauldronDescriptionProcedure.java"
@@ -14347,7 +14428,12 @@
       "locked_code": false,
       "registry_name": "adrenaline_blade_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/AdrenalineBladeDescriptionProcedure.java"
@@ -14366,6 +14452,10 @@
           {
             "name": "entity",
             "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
           },
           {
             "name": "world",
@@ -14518,7 +14608,12 @@
       "locked_code": false,
       "registry_name": "midas_longsword_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/MidasLongswordDescriptionProcedure.java"
@@ -14711,7 +14806,12 @@
       "locked_code": false,
       "registry_name": "detonator_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/DetonatorDescriptionProcedure.java"
@@ -14850,7 +14950,12 @@
       "locked_code": false,
       "registry_name": "golden_mango_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/GoldenMangoDescriptionProcedure.java"
@@ -14983,7 +15088,12 @@
       "locked_code": false,
       "registry_name": "big_pocket_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/BigPocketDescriptionProcedure.java"
@@ -15082,7 +15192,12 @@
       "locked_code": false,
       "registry_name": "thrusters_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/ThrustersDescriptionProcedure.java"
@@ -15112,7 +15227,12 @@
       "locked_code": false,
       "registry_name": "bat_essence_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/BatEssenceDescriptionProcedure.java"
@@ -15301,6 +15421,10 @@
             "type": "entity"
           },
           {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
             "name": "x",
             "type": "number"
           },
@@ -15443,7 +15567,12 @@
       "locked_code": false,
       "registry_name": "berserk_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/BerserkDescriptionProcedure.java"
@@ -15525,7 +15654,12 @@
       "locked_code": false,
       "registry_name": "teleporter_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/TeleporterDescriptionProcedure.java"
@@ -15764,7 +15898,12 @@
       "locked_code": false,
       "registry_name": "heart_amulet_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/HeartAmuletDescriptionProcedure.java"
@@ -16178,7 +16317,12 @@
       "locked_code": false,
       "registry_name": "sick_sickle_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/SickSickleDescriptionProcedure.java"
@@ -16197,6 +16341,10 @@
           {
             "name": "entity",
             "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
           },
           {
             "name": "world",
@@ -16460,7 +16608,12 @@
       "locked_code": false,
       "registry_name": "empty_heart_amulet_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/EmptyHeartAmuletDescriptionProcedure.java"
@@ -16525,7 +16678,12 @@
       "locked_code": false,
       "registry_name": "quickdraw_crossbow_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/QuickdrawCrossbowDescriptionProcedure.java"
@@ -16570,7 +16728,12 @@
       "locked_code": false,
       "registry_name": "soulsmith_katana_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/SoulsmithKatanaDescriptionProcedure.java"
@@ -16639,7 +16802,12 @@
       "locked_code": false,
       "registry_name": "potion_explotion_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/PotionExplotionDescriptionProcedure.java"
@@ -16708,7 +16876,12 @@
       "locked_code": false,
       "registry_name": "feast_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/FeastDescriptionProcedure.java"
@@ -16790,7 +16963,12 @@
       "locked_code": false,
       "registry_name": "obsidian_idle_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/ObsidianIdleDescriptionProcedure.java"
@@ -16859,7 +17037,12 @@
       "locked_code": false,
       "registry_name": "supportive_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/SupportiveDescriptionProcedure.java"
@@ -16920,7 +17103,12 @@
       "locked_code": false,
       "registry_name": "explorers_charm_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/ExplorersCharmDescriptionProcedure.java"
@@ -16939,6 +17127,10 @@
           {
             "name": "entity",
             "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
           },
           {
             "name": "world",
@@ -17909,7 +18101,12 @@
       "locked_code": false,
       "registry_name": "individual_price_alteration",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/IndividualPriceAlterationProcedure.java"
         ]
@@ -17962,7 +18159,16 @@
       "locked_code": false,
       "registry_name": "team_price_alteration",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/TeamPriceAlterationProcedure.java"
         ]
@@ -18233,6 +18439,10 @@
           {
             "name": "entity",
             "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
           }
         ],
         "files": [
@@ -18443,19 +18653,6 @@
       "path": "~/TNT Roulette"
     },
     {
-      "name": "TNTRoulette",
-      "type": "command",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "tnt_roulette",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/minigames/command/TNTRouletteCommand.java"
-        ]
-      },
-      "path": "~/TNT Roulette"
-    },
-    {
       "name": "RouletteGrid",
       "type": "block",
       "compiles": true,
@@ -18494,7 +18691,7 @@
       "name": "PlaceTNTRouletteGrid",
       "type": "procedure",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "place_tnt_roulette_grid",
       "metadata": {
         "dependencies": [
@@ -18772,18 +18969,6 @@
       "metadata": {
         "dependencies": [
           {
-            "name": "x",
-            "type": "number"
-          },
-          {
-            "name": "y",
-            "type": "number"
-          },
-          {
-            "name": "z",
-            "type": "number"
-          },
-          {
             "name": "world",
             "type": "world"
           }
@@ -18824,18 +19009,6 @@
           {
             "name": "itemstack",
             "type": "itemstack"
-          },
-          {
-            "name": "x",
-            "type": "number"
-          },
-          {
-            "name": "y",
-            "type": "number"
-          },
-          {
-            "name": "z",
-            "type": "number"
           },
           {
             "name": "world",
@@ -19299,6 +19472,86 @@
         ]
       },
       "path": "~/TNT Roulette/Settings"
+    },
+    {
+      "name": "ReplayTNTRoulette",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "replay_tnt_roulette",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/minigames/item/ReplayTNTRouletteItem.java",
+          "src/main/resources/assets/minigames/items/replay_tnt_roulette.json",
+          "src/main/resources/assets/minigames/models/item/replay_tnt_roulette.json"
+        ]
+      },
+      "path": "~/TNT Roulette"
+    },
+    {
+      "name": "PlayAgainTNTRoulette",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "play_again_tnt_roulette",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/PlayAgainTNTRouletteProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette"
+    },
+    {
+      "name": "FeastTNTRoulette",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "feast_tnt_roulette",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/minigames/models/item/feast_tnt_roulette.json",
+          "src/main/java/net/mcreator/minigames/item/FeastTNTRouletteItem.java",
+          "src/main/resources/assets/minigames/items/feast_tnt_roulette.json"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "FeastRightclickedTNT",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "feast_rightclicked_tnt",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/FeastRightclickedTNTProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
     }
   ],
   "variable_elements": [
@@ -20296,7 +20549,7 @@
       "name": "TNTRoulettePowerupRequiredProgress",
       "type": "number",
       "scope": "map",
-      "value": "3.0"
+      "value": "2.0"
     },
     {
       "name": "TNTRouletteTurn",
@@ -20321,6 +20574,18 @@
       "type": "logic",
       "scope": "player_persistent",
       "value": "false"
+    },
+    {
+      "name": "seeEnemyHP",
+      "type": "arraylist",
+      "scope": "player_persistent",
+      "value": "new ArrayList\u003c\u003e()"
+    },
+    {
+      "name": "seeEnemyHotbar",
+      "type": "arraylist",
+      "scope": "player_persistent",
+      "value": "new ArrayList\u003c\u003e()"
     }
   ],
   "sound_elements": [
@@ -21104,22 +21369,8 @@
       "CUSTOM:Smallification",
       "CUSTOM:ExtraItemRoom"
     ],
-    "ITEMS:minecraft:head_armor": [
-      "~CrownHelmet@CUSTOM:CrownHelmet.helmet"
-    ],
-    "BLOCKS:minecraft:mineable/pickaxe": [
-      "~RouletteGrid@CUSTOM:RouletteGrid",
-      "~TuffPedestal@CUSTOM:TuffPedestal"
-    ],
-    "BLOCKS:minecraft:needs_stone_tool": [
-      "~TuffPedestal@CUSTOM:TuffPedestal"
-    ],
     "BLOCKS:minecraft:overworld_carver_replaceables": [
       "~TNTRouletteDimension@CUSTOM:StartingRoomGridBlock"
-    ],
-    "ITEMS:minecraft:pickaxes": [
-      "~Minesweeper@CUSTOM:Minesweeper",
-      "~TNTRoulettePickaxe@CUSTOM:TNTRoulettePickaxe"
     ],
     "ITEMS:mod:tnt_roulette": [
       "CUSTOM:TNTRebound",
@@ -21129,7 +21380,90 @@
       "CUSTOM:Landmine",
       "CUSTOM:Jammer",
       "CUSTOM:MetalDetector",
-      "CUSTOM:Minesweeper"
+      "CUSTOM:Minesweeper",
+      "CUSTOM:FeastTNTRoulette"
+    ],
+    "ITEMS:minecraft:head_armor": [
+      "~CrownHelmet@CUSTOM:CrownHelmet.helmet"
+    ],
+    "BLOCKS:minecraft:blocks_motion_no_leaves": [
+      "~RouletteGrid@CUSTOM:RouletteGrid",
+      "~SpawnRockThrowerChurch@CUSTOM:SpawnRockThrowerChurch",
+      "~TeamShopPedestal@CUSTOM:TeamShopPedestal",
+      "~SingleShopPedestal@CUSTOM:SingleShopPedestal",
+      "~EmptyShopPedestal@CUSTOM:EmptyShopPedestal",
+      "~SpawnPriest@CUSTOM:SpawnPriest",
+      "~SpawnCryptLurker@CUSTOM:SpawnCryptLurker",
+      "~SpawnChurchSharpener@CUSTOM:SpawnChurchSharpener",
+      "~SpawnBookling@CUSTOM:SpawnBookling",
+      "~SpawnLaserStatue@CUSTOM:SpawnLaserStatue",
+      "~SpawnFlavioTrapdoor3@CUSTOM:SpawnFlavioTrapdoor3",
+      "~SpawnFlavioTrapdoor2@CUSTOM:SpawnFlavioTrapdoor2",
+      "~AzureFroglight@CUSTOM:AzureFroglight",
+      "~RubyFroglight@CUSTOM:RubyFroglight",
+      "~SpawnFlavioTrapdoor@CUSTOM:SpawnFlavioTrapdoor",
+      "~SpawnBlessingDispenser@CUSTOM:SpawnBlessingDispenser",
+      "~SpawnFlavio@CUSTOM:SpawnFlavio",
+      "~SpawnSculkling@CUSTOM:SpawnSculkling",
+      "~BlankPedestalP4@CUSTOM:BlankPedestalP4",
+      "~BlankPedestalP3@CUSTOM:BlankPedestalP3",
+      "~BlankPedestalP2@CUSTOM:BlankPedestalP2",
+      "~BlankPedestalP1@CUSTOM:BlankPedestalP1",
+      "~TuffPedestal@CUSTOM:TuffPedestal",
+      "~MageItemPedestal@CUSTOM:MageItemPedestal",
+      "~ThiefItemPedestal@CUSTOM:ThiefItemPedestal",
+      "~SupportItemPedestal@CUSTOM:SupportItemPedestal",
+      "~WarriorItemPedestal@CUSTOM:WarriorItemPedestal",
+      "~SpawnDemon@CUSTOM:SpawnDemon",
+      "~SpawnPreacher@CUSTOM:SpawnPreacher",
+      "~IntersectingEndRods@CUSTOM:IntersectingEndRods",
+      "~EmptyCoarseDirt@CUSTOM:EmptyCoarseDirt",
+      "~SpawnGravedigger@CUSTOM:SpawnGravedigger",
+      "~SpawnTPMarkerBlock@CUSTOM:SpawnTPMarkerBlock",
+      "~MovingBlockSpawn@CUSTOM:MovingBlockSpawn",
+      "~SpawnShieldAngel@CUSTOM:SpawnShieldAngel",
+      "~SpawnCandlehead@CUSTOM:SpawnCandlehead",
+      "~SpawnWorshipper@CUSTOM:SpawnWorshipper",
+      "~SpruceShortBoard@CUSTOM:SpruceShortBoard",
+      "~SprucePewLeft@CUSTOM:SprucePewLeft",
+      "~SprucePewRight@CUSTOM:SprucePewRight",
+      "~SprucePew@CUSTOM:SprucePew",
+      "~SpruceBoard@CUSTOM:SpruceBoard",
+      "~ChiseledQuartzWall@CUSTOM:ChiseledQuartzWall",
+      "~QuartzChains@CUSTOM:QuartzChains",
+      "~SpawnFourDoorRoom@CUSTOM:SpawnFourDoorRoom",
+      "~SpawnTwoDoorRoom@CUSTOM:SpawnTwoDoorRoom",
+      "~SpawnOneDoorRoom@CUSTOM:SpawnOneDoorRoom",
+      "~SpawnSecretRoom@CUSTOM:SpawnSecretRoom",
+      "~SpawnBossRoom@CUSTOM:SpawnBossRoom",
+      "~SpawnMinibossRoom@CUSTOM:SpawnMinibossRoom",
+      "~SpawnLootRoom@CUSTOM:SpawnLootRoom",
+      "~SpawnStartingRoom@CUSTOM:SpawnStartingRoom",
+      "~SecretRoomGridBlock@CUSTOM:SecretRoomGridBlock",
+      "~BossRoomGridBlock@CUSTOM:BossRoomGridBlock",
+      "~MinibossRoomGridBlock@CUSTOM:MinibossRoomGridBlock",
+      "~LootRoomGridBlock@CUSTOM:LootRoomGridBlock",
+      "~StartingRoomGridBlock@CUSTOM:StartingRoomGridBlock",
+      "~EndRoomGridBlock@CUSTOM:EndRoomGridBlock",
+      "~RoomGridBlock@CUSTOM:RoomGridBlock",
+      "~EmptyGridBlock@CUSTOM:EmptyGridBlock",
+      "~CastleStairs@CUSTOM:CastleStairs",
+      "~CastleBricks@CUSTOM:CastleBricks",
+      "~CrownHuntCapture@CUSTOM:CrownHuntCapture"
+    ],
+    "BLOCKS:minecraft:mineable/pickaxe": [
+      "~RouletteGrid@CUSTOM:RouletteGrid",
+      "~TuffPedestal@CUSTOM:TuffPedestal"
+    ],
+    "BLOCKS:minecraft:needs_stone_tool": [
+      "~TuffPedestal@CUSTOM:TuffPedestal"
+    ],
+    "BLOCKS:minecraft:washed_away_by_fluids": [
+      "~ItemChipper@CUSTOM:ItemChipper"
+    ],
+    "ITEMS:minecraft:pickaxes": [
+      "~Minesweeper@CUSTOM:Minesweeper",
+      "~TNTRoulettePickaxe@CUSTOM:TNTRoulettePickaxe"
     ]
   },
   "tab_element_order": {},
@@ -21625,8 +21959,8 @@
       "item.minigames.tnt_rebound.description_0": "§6§lRIGHT CLICK TO USE",
       "item.minigames.tnt_rebound": "Rebound",
       "item.minigames.tnt_rebound.description_7": "",
-      "item.minigames.tnt_rebound.description_6": "Take 2 HP (1 Heart) of damage",
-      "item.minigames.tnt_rebound.description_9": "An opponent of your choice takes the damage instead of you",
+      "item.minigames.tnt_rebound.description_6": "Take 1  of damage",
+      "item.minigames.tnt_rebound.description_9": "A random opponent takes 1  of damage instead",
       "item.minigames.tnt_rebound.description_8": "§6TNT",
       "item.minigames.tnt_rebound.description_3": "The next block mined triggers an ability based on which block it is",
       "item.minigames.tnt_rebound.description_2": "§6Rebound",
@@ -21709,7 +22043,14 @@
       "gui.minigames.minigame_guitnt_roulette.playerhp_prefix": "",
       "gui.minigames.minigame_guitnt_roulette.tntblocks_prefix": "",
       "gui.minigames.minigame_guitnt_roulette.tooltip_grids_height": "Grid\u0027s height",
-      "gui.minigames.minigame_guitnt_roulette.gridlength_suffix": ""
+      "gui.minigames.minigame_guitnt_roulette.gridlength_suffix": "",
+      "item.minigames.replay_tnt_roulette": "Play Again",
+      "item.minigames.replay_tnt_roulette.description_0": "Replay TNT Roulette with the same settings",
+      "item.minigames.feast_tnt_roulette.description_0": "§6§lRIGHT CLICK TO USE",
+      "item.minigames.feast_tnt_roulette.description_2": "§6Devour",
+      "item.minigames.feast_tnt_roulette.description_1": "",
+      "item.minigames.feast_tnt_roulette": "Feast",
+      "item.minigames.feast_tnt_roulette.description_3": "Heal 1 "
     }
   },
   "metadata": {
@@ -22511,5 +22852,5 @@
     "credits": "FL_F3rno",
     "modElementsPackage": "net.mcreator.minigames"
   },
-  "mcreatorVersion": 202600344621
+  "mcreatorVersion": 202600348716
 }

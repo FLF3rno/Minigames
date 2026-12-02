@@ -28,8 +28,6 @@ import net.mcreator.minigames.procedures.VolleybombCheckCollisionProcedure;
 import javax.annotation.Nullable;
 
 public class VolleybombEntityEntity extends Monster {
-	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(VolleybombEntityEntity.class, EntityDataSerializers.STRING);
-	public static final EntityDataAccessor<Integer> ANIM = SynchedEntityData.defineId(VolleybombEntityEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Boolean> DATA_exploding = SynchedEntityData.defineId(VolleybombEntityEntity.class, EntityDataSerializers.BOOLEAN);
 
 	public VolleybombEntityEntity(EntityType<VolleybombEntityEntity> type, Level world) {
@@ -43,17 +41,7 @@ public class VolleybombEntityEntity extends Monster {
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
-		builder.define(TEXTURE, "empty");
-		builder.define(ANIM, 0);
 		builder.define(DATA_exploding, false);
-	}
-
-	public void setTexture(String texture) {
-		this.entityData.set(TEXTURE, texture);
-	}
-
-	public String getTexture() {
-		return this.entityData.get(TEXTURE);
 	}
 
 	@Override
@@ -110,14 +98,12 @@ public class VolleybombEntityEntity extends Monster {
 	@Override
 	public void addAdditionalSaveData(ValueOutput valueOutput) {
 		super.addAdditionalSaveData(valueOutput);
-		valueOutput.putString("Texture", this.getTexture());
 		valueOutput.putBoolean("Dataexploding", this.entityData.get(DATA_exploding));
 	}
 
 	@Override
 	public void readAdditionalSaveData(ValueInput valueInput) {
 		super.readAdditionalSaveData(valueInput);
-		this.setTexture(valueInput.getStringOr("Texture", "empty"));
 		this.entityData.set(DATA_exploding, valueInput.getBooleanOr("Dataexploding", false));
 	}
 

@@ -20,11 +20,8 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.mcreator.minigames.procedures.RockThrowerUpdateProcedure;
-import net.mcreator.minigames.client.model.animations.rock_thrower_churchAnimation;
 
 public class RockThrowerChurchEntity extends Monster {
-	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(RockThrowerChurchEntity.class, EntityDataSerializers.STRING);
-	public static final EntityDataAccessor<Integer> ANIM = SynchedEntityData.defineId(RockThrowerChurchEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_ID = SynchedEntityData.defineId(RockThrowerChurchEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_attackTick = SynchedEntityData.defineId(RockThrowerChurchEntity.class, EntityDataSerializers.INT);
 	public final AnimationState animationState0 = new AnimationState();
@@ -37,35 +34,10 @@ public class RockThrowerChurchEntity extends Monster {
 	}
 
 	@Override
-	public void onSyncedDataUpdated(EntityDataAccessor<?> data) {
-		if (ANIM.equals(data)) {
-			switch (this.entityData.get(ANIM)) {
-				case -1 :
-					this.animationState0.stop();
-					break;
-				case 0 :
-					this.animationState0.start(this.tickCount);
-					break;
-			}
-		}
-		super.onSyncedDataUpdated(data);
-	}
-
-	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
-		builder.define(TEXTURE, "rock_thrower_church");
-		builder.define(ANIM, 0);
 		builder.define(DATA_ID, 0);
 		builder.define(DATA_attackTick, 0);
-	}
-
-	public void setTexture(String texture) {
-		this.entityData.set(TEXTURE, texture);
-	}
-
-	public String getTexture() {
-		return this.entityData.get(TEXTURE);
 	}
 
 	@Override
@@ -92,7 +64,6 @@ public class RockThrowerChurchEntity extends Monster {
 	@Override
 	public void addAdditionalSaveData(ValueOutput valueOutput) {
 		super.addAdditionalSaveData(valueOutput);
-		valueOutput.putString("Texture", this.getTexture());
 		valueOutput.putInt("DataID", this.entityData.get(DATA_ID));
 		valueOutput.putInt("DataattackTick", this.entityData.get(DATA_attackTick));
 	}
@@ -100,7 +71,6 @@ public class RockThrowerChurchEntity extends Monster {
 	@Override
 	public void readAdditionalSaveData(ValueInput valueInput) {
 		super.readAdditionalSaveData(valueInput);
-		this.setTexture(valueInput.getStringOr("Texture", "rock_thrower_church"));
 		this.entityData.set(DATA_ID, valueInput.getIntOr("DataID", 0));
 		this.entityData.set(DATA_attackTick, valueInput.getIntOr("DataattackTick", 0));
 	}
@@ -109,15 +79,7 @@ public class RockThrowerChurchEntity extends Monster {
 	public void tick() {
 		super.tick();
 		if (this.level().isClientSide()) {
-			if (this.animationState0.isStarted()) {
-				float elapsedSeconds = this.animationState0.getTimeInMillis(this.tickCount) / 1000.0F;
-				if (elapsedSeconds >= rock_thrower_churchAnimation.rock_throw.lengthInSeconds()) {
-					if (!rock_thrower_churchAnimation.rock_throw.looping())
-						this.animationState0.stop();
-					else
-						this.animationState0.start(this.tickCount);
-				}
-			}
+			this.animationState0.animateWhen(true, this.tickCount);
 		}
 	}
 

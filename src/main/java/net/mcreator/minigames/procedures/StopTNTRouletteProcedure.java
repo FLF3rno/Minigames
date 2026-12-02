@@ -20,6 +20,8 @@ public class StopTNTRouletteProcedure {
 			_serverLevel.getGameRules().set(GameRules.PVP, true, world.getServer());
 		if (world instanceof ServerLevel _serverLevel)
 			_serverLevel.getGameRules().set(GameRules.NATURAL_HEALTH_REGENERATION, true, world.getServer());
+		if (world instanceof ServerLevel _serverLevel)
+			_serverLevel.getGameRules().set(GameRules.ADVANCE_TIME, true, world.getServer());
 		if (!world.isClientSide() && world.getServer() != null) {
 			for (Entity entityiterator : new ArrayList<>(world.getServer().getPlayerList().getPlayers())) {
 				DisableSpectativeProcedure.execute(entityiterator);
@@ -28,8 +30,8 @@ public class StopTNTRouletteProcedure {
 					_vars.disableF3 = false;
 					_vars.markSyncDirty();
 				}
-				if (entityiterator instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-					_livingEntity2.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);
+				if (entityiterator instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
+					_livingEntity3.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);
 				if (entityiterator instanceof LivingEntity _entity) {
 					_entity.getAttribute(Attributes.ENTITY_INTERACTION_RANGE).removeModifier(Identifier.parse("minigames:tntroulette"));
 				}

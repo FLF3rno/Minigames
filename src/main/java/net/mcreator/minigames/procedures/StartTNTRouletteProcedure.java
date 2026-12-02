@@ -9,13 +9,17 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.clock.WorldClock;
+import net.minecraft.world.clock.ServerClockManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
+import net.minecraft.core.Holder;
 
 import net.mcreator.minigames.network.MinigamesModVariables;
 import net.mcreator.minigames.init.MinigamesModMobEffects;
 
+import java.util.Optional;
 import java.util.ArrayList;
 
 public class StartTNTRouletteProcedure {
@@ -67,10 +71,18 @@ public class StartTNTRouletteProcedure {
 			_serverLevel.getGameRules().set(GameRules.PVP, false, world.getServer());
 		if (world instanceof ServerLevel _serverLevel)
 			_serverLevel.getGameRules().set(GameRules.NATURAL_HEALTH_REGENERATION, false, world.getServer());
+		if (world instanceof ServerLevel _serverLevel)
+			_serverLevel.getGameRules().set(GameRules.ADVANCE_TIME, false, world.getServer());
 		MinigamesModVariables.MapVariables.get(world).playingTNTRoulette = true;
 		MinigamesModVariables.MapVariables.get(world).TNTRouletteTurn = 0;
 		MinigamesModVariables.MapVariables.get(world).markSyncDirty();
 		TeleportToTNTRouletteProcedure.execute(world);
 		GrantTNTRoulettePickaxeProcedure.execute(world);
+		if (world instanceof ServerLevel _level) {
+			ServerClockManager _clockManager = _level.getServer().clockManager();
+			Optional<Holder<WorldClock>> _clock = _level.dimensionType().defaultClock();
+			if (_clock.isPresent())
+				_clockManager.setTotalTicks(_clock.get(), 6000);
+		}
 	}
 }

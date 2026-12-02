@@ -44,7 +44,7 @@ public class PerformDashProcedure {
 				extraImpulse = extraImpulse + 1;
 				entity.setDeltaMovement(new Vec3((extraImpulse * entity.getLookAngle().x * entity.getData(MinigamesModVariables.PLAYER_VARIABLES).dashLength),
 						(extraImpulse * entity.getLookAngle().y * entity.getData(MinigamesModVariables.PLAYER_VARIABLES).dashLength), (extraImpulse * entity.getLookAngle().z * entity.getData(MinigamesModVariables.PLAYER_VARIABLES).dashLength)));
-				entity.needsSync = true;
+				entity.hurtMarked = true;
 				if (entity instanceof net.minecraft.server.level.ServerPlayer _sp) {
 					_sp.connection.send(new ClientboundSetEntityMotionPacket(_sp));
 				}

@@ -35,10 +35,10 @@
         "The next block mined triggers an ability based on which block it is",
         "",
         "§6Not a TNT",
-        "Take 2 HP (1 Heart) of damage",
+        "Take 1  of damage",
         "",
         "§6TNT",
-        "An opponent of your choice takes the damage instead of you"
+        "A random opponent takes 1  of damage instead"
       ]
     },
     "glowCondition": {

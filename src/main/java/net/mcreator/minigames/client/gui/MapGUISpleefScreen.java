@@ -47,8 +47,8 @@ public class MapGUISpleefScreen extends AbstractContainerScreen<MapGUISpleefMenu
 	private static final Identifier IMAGE_9 = Identifier.parse("minigames:textures/screens/emptymap.png");
 	private static final Identifier IMAGE_10 = Identifier.parse("minigames:textures/screens/emptymap.png");
 
-	public MapGUISpleefScreen(MapGUISpleefMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 180, 168);
+	public MapGUISpleefScreen(MapGUISpleefMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 180, 168);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -94,7 +94,7 @@ public class MapGUISpleefScreen extends AbstractContainerScreen<MapGUISpleefMenu
 	@Override
 	public boolean keyPressed(KeyEvent event) {
 		int key = InputConstants.getKey(event).getValue();
-		if (key == InputConstants.KEY_ESCAPE) {
+		if (key == 256) {
 			this.minecraft.player.closeContainer();
 			return true;
 		}

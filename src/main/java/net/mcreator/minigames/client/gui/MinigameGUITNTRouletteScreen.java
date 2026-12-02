@@ -43,8 +43,8 @@ public class MinigameGUITNTRouletteScreen extends AbstractContainerScreen<Miniga
 	private static final Identifier IMAGE_4 = Identifier.parse("minigames:textures/screens/halfextraslot.png");
 	private static final Identifier IMAGE_5 = Identifier.parse("minigames:textures/screens/health_boost.png");
 
-	public MinigameGUITNTRouletteScreen(MinigameGUITNTRouletteMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 176, 166);
+	public MinigameGUITNTRouletteScreen(MinigameGUITNTRouletteMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 176, 166);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;

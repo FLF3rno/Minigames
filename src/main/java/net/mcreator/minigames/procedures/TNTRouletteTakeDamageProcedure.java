@@ -19,7 +19,7 @@ public class TNTRouletteTakeDamageProcedure {
 			return;
 		double alive = 0;
 		if ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) <= 2) {
-			EnableSpectativeProcedure.execute(entity);
+			EnableSpectativeProcedure.execute(world, entity);
 			if (world instanceof ServerLevel _level) {
 				_level.getServer().getPlayerList().broadcastSystemMessage(Component.literal((entity.getDisplayName().getString() + " died!")).withColor(0xff3333), false);
 			}

@@ -30,22 +30,19 @@ public class SlamFallOnGroundProcedure {
 		execute(null, world, x, y, z, entity);
 	}
 
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity) {
-		if (entity == null)
-			return;
-		if (entity.getPersistentData().getBooleanOr("slam", false)) {
-			entity.getPersistentData().putBoolean("slam", false);
-			ExplodeProcedure.execute(world, x, y, z, entity, true, true, 0.1, 0, net.mcreator.minigames.procedures.GetItemAttributeProcedure.execute(new ItemStack(MinigamesModItems.SLAM.get()), "minigames:ranged_damage"), "groundbreaking");
-			{
-				final Vec3 _center = new Vec3(x, y, z);
-				for (Entity entityiterator : world
-						.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(net.mcreator.minigames.procedures.GetItemAttributeProcedure.execute(new ItemStack(MinigamesModItems.SLAM.get()), "minigames:ranged_damage") / 2d), e -> true)
-						.stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList()) {
-					if (!(entityiterator == entity)) {
-						entityiterator.setDeltaMovement(new Vec3(0, net.mcreator.minigames.procedures.GetItemAttributeProcedure.execute(new ItemStack(MinigamesModItems.SLAM.get()), "minigames:effect_potency"), 0));
-					}
-				}
-			}
-		}
-	}
+private static void execute(
+@Nullable Event event,LevelAccessor world, double x, double y, double z, Entity entity) {
+if (
+entity == null ) return ;
+if (entity.getPersistentData().getBooleanOr("slam", false)) {entity.getPersistentData().putBoolean("slam", false);
+ExplodeProcedure.execute(world,x,y,z,entity,true,true,0.1,0,net.mcreator.minigames.procedures.GetItemAttributeProcedure.execute(new ItemStack(MinigamesModItems.SLAM.get()), "minigames:ranged_damage"),"groundbreaking")
+;
+{
+final Vec3 _center = new Vec3(x, y, z);
+for (Entity entityiterator : world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(net.mcreator.minigames.procedures.GetItemAttributeProcedure.execute(new ItemStack(MinigamesModItems.SLAM.get()), "minigames:ranged_damage") / 2d), e -> true)
+.stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList()) {
+if (!(entityiterator == entity)) {entityiterator.setDeltaMovement(new Vec3(0, net.mcreator.minigames.procedures.GetItemAttributeProcedure.execute(new ItemStack(MinigamesModItems.SLAM.get()), "minigames:effect_potency"), 0));}
+}
+}}
+}
 }

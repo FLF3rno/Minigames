@@ -8,6 +8,7 @@
     "minigames:landmine",
     "minigames:tnt_rebound",
     "minigames:blindfold",
-    "minigames:crystal_ball"
+    "minigames:crystal_ball",
+    "minigames:feast_tnt_roulette"
   ]
 }

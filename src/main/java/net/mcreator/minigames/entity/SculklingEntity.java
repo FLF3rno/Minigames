@@ -36,8 +36,6 @@ import net.mcreator.minigames.procedures.DemonTickProcedure;
 import java.util.EnumSet;
 
 public class SculklingEntity extends Monster {
-	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(SculklingEntity.class, EntityDataSerializers.STRING);
-	public static final EntityDataAccessor<Integer> ANIM = SynchedEntityData.defineId(SculklingEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_ID = SynchedEntityData.defineId(SculklingEntity.class, EntityDataSerializers.INT);
 
 	public SculklingEntity(EntityType<SculklingEntity> type, Level world) {
@@ -51,17 +49,7 @@ public class SculklingEntity extends Monster {
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
-		builder.define(TEXTURE, "sculkings");
-		builder.define(ANIM, 0);
 		builder.define(DATA_ID, 0);
-	}
-
-	public void setTexture(String texture) {
-		this.entityData.set(TEXTURE, texture);
-	}
-
-	public String getTexture() {
-		return this.entityData.get(TEXTURE);
 	}
 
 	@Override
@@ -151,14 +139,12 @@ public class SculklingEntity extends Monster {
 	@Override
 	public void addAdditionalSaveData(ValueOutput valueOutput) {
 		super.addAdditionalSaveData(valueOutput);
-		valueOutput.putString("Texture", this.getTexture());
 		valueOutput.putInt("DataID", this.entityData.get(DATA_ID));
 	}
 
 	@Override
 	public void readAdditionalSaveData(ValueInput valueInput) {
 		super.readAdditionalSaveData(valueInput);
-		this.setTexture(valueInput.getStringOr("Texture", "sculkings"));
 		this.entityData.set(DATA_ID, valueInput.getIntOr("DataID", 0));
 	}
 

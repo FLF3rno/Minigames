@@ -28,8 +28,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.mcreator.minigames.procedures.PlagueMiddleTickUpdateProcedure;
 
 public class PlagueMiddleEntity extends Monster {
-	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(PlagueMiddleEntity.class, EntityDataSerializers.STRING);
-	public static final EntityDataAccessor<Integer> ANIM = SynchedEntityData.defineId(PlagueMiddleEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_duration = SynchedEntityData.defineId(PlagueMiddleEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_range = SynchedEntityData.defineId(PlagueMiddleEntity.class, EntityDataSerializers.INT);
 
@@ -44,18 +42,8 @@ public class PlagueMiddleEntity extends Monster {
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
-		builder.define(TEXTURE, "empty");
-		builder.define(ANIM, 0);
 		builder.define(DATA_duration, 1000);
 		builder.define(DATA_range, 3);
-	}
-
-	public void setTexture(String texture) {
-		this.entityData.set(TEXTURE, texture);
-	}
-
-	public String getTexture() {
-		return this.entityData.get(TEXTURE);
 	}
 
 	@Override
@@ -123,7 +111,6 @@ public class PlagueMiddleEntity extends Monster {
 	@Override
 	public void addAdditionalSaveData(ValueOutput valueOutput) {
 		super.addAdditionalSaveData(valueOutput);
-		valueOutput.putString("Texture", this.getTexture());
 		valueOutput.putInt("Dataduration", this.entityData.get(DATA_duration));
 		valueOutput.putInt("Datarange", this.entityData.get(DATA_range));
 	}
@@ -131,7 +118,6 @@ public class PlagueMiddleEntity extends Monster {
 	@Override
 	public void readAdditionalSaveData(ValueInput valueInput) {
 		super.readAdditionalSaveData(valueInput);
-		this.setTexture(valueInput.getStringOr("Texture", "empty"));
 		this.entityData.set(DATA_duration, valueInput.getIntOr("Dataduration", 0));
 		this.entityData.set(DATA_range, valueInput.getIntOr("Datarange", 0));
 	}

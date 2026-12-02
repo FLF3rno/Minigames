@@ -30,7 +30,7 @@ public class ReactionTimeItem extends Item {
 	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> componentConsumer, TooltipFlag flag) {
 		super.appendHoverText(itemstack, context, tooltipDisplay, componentConsumer, flag);
 		Entity entity = MinigamesMod.clientPlayer();
-		String hoverText = ReactionTimeDescriptionProcedure.execute(itemstack);
+		String hoverText = ReactionTimeDescriptionProcedure.execute();
 		if (hoverText != null) {
 			for (String line : hoverText.split("\n")) {
 				componentConsumer.accept(Component.literal(line));

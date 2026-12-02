@@ -152,6 +152,8 @@ public class MinigamesModVariables {
 		clone.spectative = original.spectative;
 		clone.TNTRoulettePowerupProgress = original.TNTRoulettePowerupProgress;
 		clone.disableF3 = original.disableF3;
+		clone.seeEnemyHP = original.seeEnemyHP;
+		clone.seeEnemyHotbar = original.seeEnemyHotbar;
 		if (!event.isWasDeath()) {
 		}
 		event.getEntity().setData(PLAYER_VARIABLES, clone);
@@ -343,7 +345,7 @@ public class MinigamesModVariables {
 		public double PowerupAmountTNTRoulette = 4.0;
 		public double TNTRouletteHearts = 6.0;
 		public double FoundTNT = 0;
-		public double TNTRoulettePowerupRequiredProgress = 3.0;
+		public double TNTRoulettePowerupRequiredProgress = 2.0;
 		public double TNTRouletteTurn = 0;
 		public ArrayList<Object> TNTRouletteTurnOrder = new ArrayList<>();
 		public double extraTurn = 0;
@@ -694,6 +696,8 @@ public class MinigamesModVariables {
 		public boolean spectative = false;
 		public double TNTRoulettePowerupProgress = 0;
 		public boolean disableF3 = false;
+		public ArrayList<Object> seeEnemyHP = new ArrayList<>();
+		public ArrayList<Object> seeEnemyHotbar = new ArrayList<>();
 
 		@Override
 		public void serialize(ValueOutput output) {
@@ -746,6 +750,8 @@ public class MinigamesModVariables {
 			output.putBoolean("spectative", spectative);
 			output.putDouble("TNTRoulettePowerupProgress", TNTRoulettePowerupProgress);
 			output.putBoolean("disableF3", disableF3);
+			NbtArrayLists.savePlayer(output, "seeEnemyHP", seeEnemyHP);
+			NbtArrayLists.savePlayer(output, "seeEnemyHotbar", seeEnemyHotbar);
 		}
 
 		@Override
@@ -799,6 +805,8 @@ public class MinigamesModVariables {
 			spectative = input.getBooleanOr("spectative", false);
 			TNTRoulettePowerupProgress = input.getDoubleOr("TNTRoulettePowerupProgress", 0);
 			disableF3 = input.getBooleanOr("disableF3", false);
+			seeEnemyHP = NbtArrayLists.loadPlayer(input, "seeEnemyHP");
+			seeEnemyHotbar = NbtArrayLists.loadPlayer(input, "seeEnemyHotbar");
 		}
 
 		public void markSyncDirty() {

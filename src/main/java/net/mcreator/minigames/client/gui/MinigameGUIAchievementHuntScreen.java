@@ -42,8 +42,8 @@ public class MinigameGUIAchievementHuntScreen extends AbstractContainerScreen<Mi
 	private static final Identifier IMAGE_4 = Identifier.parse("minigames:textures/screens/halfextraslot.png");
 	private static final Identifier IMAGE_5 = Identifier.parse("minigames:textures/screens/halfextraslot.png");
 
-	public MinigameGUIAchievementHuntScreen(MinigameGUIAchievementHuntMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 176, 166);
+	public MinigameGUIAchievementHuntScreen(MinigameGUIAchievementHuntMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 176, 166);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -99,7 +99,7 @@ public class MinigameGUIAchievementHuntScreen extends AbstractContainerScreen<Mi
 	@Override
 	public boolean keyPressed(KeyEvent event) {
 		int key = InputConstants.getKey(event).getValue();
-		if (key == InputConstants.KEY_ESCAPE) {
+		if (key == 256) {
 			this.minecraft.player.closeContainer();
 			return true;
 		}

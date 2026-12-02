@@ -40,7 +40,7 @@ public class AdrenalineBladeItem extends Item {
 	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> componentConsumer, TooltipFlag flag) {
 		super.appendHoverText(itemstack, context, tooltipDisplay, componentConsumer, flag);
 		Entity entity = MinigamesMod.clientPlayer();
-		String hoverText = AdrenalineBladeDescriptionProcedure.execute(itemstack);
+		String hoverText = AdrenalineBladeDescriptionProcedure.execute();
 		if (hoverText != null) {
 			for (String line : hoverText.split("\n")) {
 				componentConsumer.accept(Component.literal(line));
@@ -52,7 +52,7 @@ public class AdrenalineBladeItem extends Item {
 	public void inventoryTick(ItemStack itemstack, ServerLevel world, Entity entity, @Nullable EquipmentSlot equipmentSlot) {
 		super.inventoryTick(itemstack, world, entity, equipmentSlot);
 		if (equipmentSlot == EquipmentSlot.MAINHAND)
-			AdrenalineBladeHandTickProcedure.execute(world, entity, itemstack);
+			AdrenalineBladeHandTickProcedure.execute(world, entity);
 	}
 
 	public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {

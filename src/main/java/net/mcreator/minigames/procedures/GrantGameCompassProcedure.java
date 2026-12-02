@@ -27,6 +27,11 @@ public class GrantGameCompassProcedure {
 				setStackInSlot(_resourceHandler, 1, ItemResource.of(new ItemStack(MinigamesModItems.REPLAY_SPLEEF.get())), 1);
 			}
 		}
+		if (MinigamesModVariables.MapVariables.get(world).playingTNTRoulette) {
+			if (entity.getCapability(Capabilities.Item.ENTITY, null) instanceof ResourceHandler<ItemResource> _resourceHandler) {
+				setStackInSlot(_resourceHandler, 1, ItemResource.of(new ItemStack(MinigamesModItems.REPLAY_TNT_ROULETTE.get())), 1);
+			}
+		}
 	}
 
 	private static void setStackInSlot(ResourceHandler<ItemResource> handler, int index, ItemResource resource, int amount) {

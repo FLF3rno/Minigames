@@ -38,7 +38,7 @@ public class FoamFingerRightclickedProcedure {
 						}
 					}
 					if (world instanceof ServerLevel _level) {
-						_level.getServer().getPlayerList().broadcastSystemMessage(Component.literal((entity.getDisplayName().getString() + " takes 2 more turns!")).withColor(0x9966ff), false);
+						_level.getServer().getPlayerList().broadcastSystemMessage(Component.literal((ReturnHoveredTeammateProcedure.execute(world, entity).getDisplayName().getString() + " takes 2 more turns!")).withColor(0x9966ff), false);
 					}
 					if (!world.isClientSide() && world.getServer() != null) {
 						for (Entity entityiterator : new ArrayList<>(world.getServer().getPlayerList().getPlayers())) {

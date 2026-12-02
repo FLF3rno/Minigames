@@ -36,7 +36,7 @@ public class AttackSpeedGemItem extends Item {
 	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> componentConsumer, TooltipFlag flag) {
 		super.appendHoverText(itemstack, context, tooltipDisplay, componentConsumer, flag);
 		Entity entity = MinigamesMod.clientPlayer();
-		String hoverText = AttackSpeedGemDescriptionProcedure.execute(itemstack);
+		String hoverText = AttackSpeedGemDescriptionProcedure.execute();
 		if (hoverText != null) {
 			for (String line : hoverText.split("\n")) {
 				componentConsumer.accept(Component.literal(line));
@@ -47,7 +47,7 @@ public class AttackSpeedGemItem extends Item {
 	@Override
 	public void inventoryTick(ItemStack itemstack, ServerLevel world, Entity entity, @Nullable EquipmentSlot equipmentSlot) {
 		super.inventoryTick(itemstack, world, entity, equipmentSlot);
-		AttackSpeedGemTickProcedure.execute(entity, itemstack);
+		AttackSpeedGemTickProcedure.execute(entity);
 	}
 
 	@Override

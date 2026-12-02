@@ -74,6 +74,15 @@ public class PlayerSlotsOverlay {
             ItemStack selectedStack = entity.getInventory().getItem(getSelectedSlot(entity.getInventory()));
             boolean selectedDungeonItem = !selectedStack.isEmpty() && DungeonItemAccess.isDungeonItem(selectedStack);
 
+            if (vars.spectative && (path.equals("player_health") || path.contains("hotbar")
+                    || path.equals("experience_bar") || path.equals("experience_level")
+                    || path.contains("experience") || path.contains("exp_bar")
+                    || layerName.contains("experience") || layerName.contains("exp_bar") || layerName.contains("xp_bar")
+                    || path.equals("contextual_info_bar") || path.equals("contextual_info_bar_background"))) {
+                event.setCanceled(true);
+                return;
+            }
+
             if (dungeonInventoryOpen && (path.contains("hotbar") || path.equals("selected_item_tooltip"))) {
                 event.setCanceled(true);
             }
@@ -124,7 +133,7 @@ public class PlayerSlotsOverlay {
         Minecraft mc = Minecraft.getInstance();
         Player entity = mc.player;
         if (entity != null) {
-            if (entity.isSpectator()) {
+            if (entity.isSpectator() || entity.getData(MinigamesModVariables.PLAYER_VARIABLES).spectative) {
                 return;
             }
             if (mc.gui.hud.isHidden()) {

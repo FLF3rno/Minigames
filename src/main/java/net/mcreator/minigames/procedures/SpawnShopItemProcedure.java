@@ -16,7 +16,7 @@ public class SpawnShopItemProcedure {
 			entityToSpawn.setUnlimitedLifetime();
 			_level.addFreshEntity(entityToSpawn);
 		}
-		IndividualPriceAlterationProcedure.execute(item);
+		IndividualPriceAlterationProcedure.execute();
 		if (!world.isClientSide()) {
 			if (world instanceof ServerLevel _level) {
 				item = net.mcreator.minigames.DungeonItemAccess.applyDefaultDungeonNBT(item);

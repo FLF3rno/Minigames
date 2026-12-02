@@ -1,5 +1,6 @@
 package net.mcreator.minigames.procedures;
 
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -12,8 +13,10 @@ import net.minecraft.resources.Identifier;
 
 import net.mcreator.minigames.network.MinigamesModVariables;
 
+import java.util.ArrayList;
+
 public class EnableSpectativeProcedure {
-	public static void execute(Entity entity) {
+	public static void execute(LevelAccessor world, Entity entity) {
 		if (entity == null)
 			return;
 		if (entity instanceof Player) {
@@ -45,6 +48,19 @@ public class EnableSpectativeProcedure {
 				_player.onUpdateAbilities();
 			}
 			entity.setInvulnerableTime(10000000);
+			{
+				MinigamesModVariables.PlayerVariables _vars = entity.getData(MinigamesModVariables.PLAYER_VARIABLES);
+				_vars.showOnlyHearts = true;
+				_vars.markSyncDirty();
+			}
+			if (!world.isClientSide() && world.getServer() != null) {
+				for (Entity entityiterator : new ArrayList<>(world.getServer().getPlayerList().getPlayers())) {
+					entity.getData(MinigamesModVariables.PLAYER_VARIABLES).seeEnemyHotbar.add((entityiterator.getStringUUID()));
+					entity.getData(MinigamesModVariables.PLAYER_VARIABLES).markSyncDirty();
+					entity.getData(MinigamesModVariables.PLAYER_VARIABLES).seeEnemyHP.add((entityiterator.getStringUUID()));
+					entity.getData(MinigamesModVariables.PLAYER_VARIABLES).markSyncDirty();
+				}
+			}
 		}
 	}
 }

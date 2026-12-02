@@ -8,6 +8,8 @@
 package net.mcreator.minigames.network;
 
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.*;
@@ -30,6 +32,16 @@ public final class NbtArrayLists {
 
 	public static ArrayList<Object> loadGlobalMap(ListTag tag, HolderLookup.Provider lookup) {
 		return loadGlobal(tag, lookup);
+	}
+
+	public static ArrayList<Object> loadPlayer(ValueInput input, String name) {
+		return loadGlobal(input.read(name, CompoundTag.CODEC).map(tag -> tag.getListOrEmpty("list")).orElseGet(ListTag::new), input.lookup());
+	}
+
+	public static void savePlayer(ValueOutput output, String name, ArrayList<Object> list) {
+		CompoundTag wrapper = new CompoundTag();
+		wrapper.put("list", saveGlobal(list));
+		output.store(name, CompoundTag.CODEC, wrapper);
 	}
 
 	private static ArrayList<Object> loadGlobal(ListTag list, HolderLookup.Provider lookup) {

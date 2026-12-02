@@ -93,8 +93,8 @@ public class ApplyEffectProcedure {
 				{
 					Entity _ent = target;
 					if (!_ent.level().isClientSide() && _ent.level().getServer() != null) {
-						_ent.level().getServer().getCommands().performPrefixedCommand(
-								new CommandSourceStack(CommandSource.NULL, _ent.position(), _ent.getRotationVector(), _ent.level() instanceof ServerLevel ? (ServerLevel) _ent.level() : null, LevelBasedPermissionSet.OWNER, _ent.level().getServer(), _ent),
+						_ent.level().getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, _ent.position(), _ent.getRotationVector(), _ent.level() instanceof ServerLevel ? (ServerLevel) _ent.level() : null,
+								LevelBasedPermissionSet.OWNER, _ent.level().getServer(), _ent),
 								("effect give @s " + effect + " " + new java.text.DecimalFormat("##").format(ticks / 20) + " " + new java.text.DecimalFormat("##").format(level - 1) + " " + hide));
 					}
 				}

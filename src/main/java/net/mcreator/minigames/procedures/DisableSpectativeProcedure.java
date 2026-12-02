@@ -34,6 +34,15 @@ public class DisableSpectativeProcedure {
 				_player.onUpdateAbilities();
 			}
 			entity.setInvulnerableTime(0);
+			{
+				MinigamesModVariables.PlayerVariables _vars = entity.getData(MinigamesModVariables.PLAYER_VARIABLES);
+				_vars.showOnlyHearts = false;
+				_vars.markSyncDirty();
+			}
+			entity.getData(MinigamesModVariables.PLAYER_VARIABLES).seeEnemyHP.clear();
+			entity.getData(MinigamesModVariables.PLAYER_VARIABLES).markSyncDirty();
+			entity.getData(MinigamesModVariables.PLAYER_VARIABLES).seeEnemyHotbar.clear();
+			entity.getData(MinigamesModVariables.PLAYER_VARIABLES).markSyncDirty();
 		}
 	}
 }

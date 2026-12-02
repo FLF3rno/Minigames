@@ -3,6 +3,8 @@ package net.mcreator.minigames.network;
 import net.mcreator.minigames.MinigamesMod;
 import net.mcreator.minigames.block.RouletteGridBlock;
 import net.mcreator.minigames.init.MinigamesModBlocks;
+import net.minecraft.commands.CommandSource;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -14,6 +16,7 @@ import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.LevelBasedPermissionSet;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -75,15 +78,22 @@ public record BlockPickerActionMessage(BlockPos pos, String actionType) implemen
 						if (state.is(MinigamesModBlocks.ROULETTE_GRID.get())) {
 							level.setBlock(pos, state.setValue(RouletteGridBlock.GRIDSTATE, RouletteGridBlock.GridstateProperty.TNT), 3);
 							PacketDistributor.sendToPlayer(player, new DisplayBlockOverlayMessage(pos, "tnt"));
-							MinigamesModVariables.MapVariables.get(level).FoundTNT --;
+							RouletteGridBlock.GridstateProperty gridstate = state.getValue(RouletteGridBlock.GRIDSTATE);
+							if (gridstate != RouletteGridBlock.GridstateProperty.TNT) {
+								level.getServer().getPlayerList().broadcastSystemMessage(Component.literal("An extra TNT has been placed!").withColor(0xff0000), false);
+								MinigamesModVariables.MapVariables.get(level).FoundTNT --;
+							}
+							else {
+								level.getServer().getPlayerList().broadcastSystemMessage(Component.literal("An extra TNT has been placed over an existing TNT!").withColor(0xffa0a0), false);
+							}
 						}
 
 						PacketDistributor.sendToPlayer(player, new RtsCameraMessage(false));
 						PacketDistributor.sendToPlayer(player, new OpenBlockPickerMessage("close"));
 
-						level.getServer().getPlayerList().broadcastSystemMessage(Component.literal("An extra TNT has been placed!").withColor(0xcc66ff), false);
-						level.playSound(null, pos, BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("item.mace.smash_air")), SoundSource.NEUTRAL, 1.0f, 1.0f);
-					}
+						for (ServerPlayer serverPlayer : level.getServer().getPlayerList().getPlayers()) {
+							playSoundToPlayer(serverPlayer, serverPlayer.blockPosition(), "entity.tnt.primed", 0.5f, 2.0f);
+						}					}
 					case "jammer" -> {
 						if (state.is(MinigamesModBlocks.ROULETTE_GRID.get())) {
 							level.setBlock(pos, state.setValue(RouletteGridBlock.MISINFORMATION, true), 3);
@@ -94,7 +104,9 @@ public record BlockPickerActionMessage(BlockPos pos, String actionType) implemen
 						PacketDistributor.sendToPlayer(player, new OpenBlockPickerMessage("close"));
 
 						level.getServer().getPlayerList().broadcastSystemMessage(Component.literal("A block is now displaying misinformation").withColor(0xcc66ff), false);
-						level.playSound(null, pos, BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("item.mace.smash_air")), SoundSource.NEUTRAL, 1.0f, 1.0f);
+						for (ServerPlayer serverPlayer : level.getServer().getPlayerList().getPlayers()) {
+							playSoundToPlayer(serverPlayer, serverPlayer.blockPosition(), "item.mace.smash_air", 0.5f, 2.0f);
+						}
 					}
 					case "metal_detector" -> {
 						if (state.is(MinigamesModBlocks.ROULETTE_GRID.get())) {
@@ -102,10 +114,10 @@ public record BlockPickerActionMessage(BlockPos pos, String actionType) implemen
 							boolean misinfo = state.getValue(RouletteGridBlock.MISINFORMATION);
 							if (isTnt ^ misinfo) {
 								PacketDistributor.sendToPlayer(player, new DisplayBlockOverlayMessage(pos, "tnt"));
-								playSoundToPlayer(player, pos, "item.mace.smash_air", 1.0f, 1.0f);
+								playSoundToPlayer(player, pos, "block.note_block.bell", 0.6f, 2.0f);
 							} else {
 								PacketDistributor.sendToPlayer(player, new DisplayBlockOverlayMessage(pos, "confirmed"));
-								playSoundToPlayer(player, pos, "item.mace.smash_air", 1.0f, 1.0f);
+								playSoundToPlayer(player, pos, "block.note_block.bell", 0.6f, 0.6f);
 							}
 						}
 						PacketDistributor.sendToPlayer(player, new RtsCameraMessage(false));

@@ -34,7 +34,7 @@ public class HammerItem extends Item {
 	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> componentConsumer, TooltipFlag flag) {
 		super.appendHoverText(itemstack, context, tooltipDisplay, componentConsumer, flag);
 		Entity entity = MinigamesMod.clientPlayer();
-		String hoverText = HammerDescriptionProcedure.execute(itemstack);
+		String hoverText = HammerDescriptionProcedure.execute();
 		if (hoverText != null) {
 			for (String line : hoverText.split("\n")) {
 				componentConsumer.accept(Component.literal(line));
@@ -45,7 +45,7 @@ public class HammerItem extends Item {
 	@Override
 	public void hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
 		super.hurtEnemy(itemstack, entity, sourceentity);
-		HammerHitProcedure.execute(entity.level(), entity, itemstack);
+		HammerHitProcedure.execute(entity.level(), entity);
 	}
 
 	public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {

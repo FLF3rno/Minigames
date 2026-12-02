@@ -50,7 +50,7 @@ public class SpruceBoardRenderer implements BlockEntityRenderer<SpruceBoardBlock
 	@Override
 	public void extractRenderState(SpruceBoardBlockEntity blockEntity, CustomRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.CrumblingOverlay breakProgress) {
 		BlockEntityRenderState.extractBase(blockEntity, state, breakProgress);
-		state.blockEntity = blockEntity;
+		state.entityRenderState.blockEntity = blockEntity;
 		state.blockState = blockEntity.getBlockState();
 		int tickCount = blockEntity.getTickCount();
 		state.entityRenderState.ageInTicks = tickCount + partialTicks;
@@ -77,7 +77,6 @@ public class SpruceBoardRenderer implements BlockEntityRenderer<SpruceBoardBlock
 			case CEILING -> poseStack.rotate(Axis.XP.rotationDegrees(180));
 		};
 		poseStack.translate(0, -1, 0);
-		model.setupBlockEntityAnim(renderState.blockEntity, renderState.entityRenderState);
 		submitNodeCollector.submitModel(this.model, renderState.entityRenderState, poseStack, RenderTypes.entityCutout(texture), renderState.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 		poseStack.popPose();
 	}
@@ -88,9 +87,12 @@ public class SpruceBoardRenderer implements BlockEntityRenderer<SpruceBoardBlock
 	}
 
 	public static class CustomRenderState extends BlockEntityRenderState {
-		protected final LivingEntityRenderState entityRenderState = new LivingEntityRenderState();
-		protected SpruceBoardBlockEntity blockEntity;
+		protected final CustomEntityRenderState entityRenderState = new CustomEntityRenderState();
 		protected BlockState blockState;
+	}
+
+	public static class CustomEntityRenderState extends LivingEntityRenderState {
+		protected SpruceBoardBlockEntity blockEntity;
 	}
 
 	private static final class CustomHierarchicalModel extends Modelboard {
@@ -106,7 +108,9 @@ public class SpruceBoardRenderer implements BlockEntityRenderer<SpruceBoardBlock
 			}
 		}
 
-		public void setupBlockEntityAnim(SpruceBoardBlockEntity blockEntity, LivingEntityRenderState state) {
+		@Override
+		public void setupAnim(LivingEntityRenderState state) {
+			SpruceBoardBlockEntity blockEntity = ((CustomEntityRenderState) state).blockEntity;
 			this.root().getAllParts().forEach(ModelPart::resetPose);
 			super.setupAnim(state);
 		}

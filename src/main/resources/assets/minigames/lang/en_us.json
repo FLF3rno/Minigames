@@ -489,8 +489,8 @@
   "item.minigames.tnt_rebound.description_0": "§6§lRIGHT CLICK TO USE",
   "item.minigames.tnt_rebound": "Rebound",
   "item.minigames.tnt_rebound.description_7": "",
-  "item.minigames.tnt_rebound.description_6": "Take 2 HP (1 Heart) of damage",
-  "item.minigames.tnt_rebound.description_9": "An opponent of your choice takes the damage instead of you",
+  "item.minigames.tnt_rebound.description_6": "Take 1  of damage",
+  "item.minigames.tnt_rebound.description_9": "A random opponent takes 1  of damage instead",
   "item.minigames.tnt_rebound.description_8": "§6TNT",
   "item.minigames.tnt_rebound.description_3": "The next block mined triggers an ability based on which block it is",
   "item.minigames.tnt_rebound.description_2": "§6Rebound",
@@ -573,5 +573,12 @@
   "gui.minigames.minigame_guitnt_roulette.playerhp_prefix": "",
   "gui.minigames.minigame_guitnt_roulette.tntblocks_prefix": "",
   "gui.minigames.minigame_guitnt_roulette.tooltip_grids_height": "Grid's height",
-  "gui.minigames.minigame_guitnt_roulette.gridlength_suffix": ""
+  "gui.minigames.minigame_guitnt_roulette.gridlength_suffix": "",
+  "item.minigames.replay_tnt_roulette": "Play Again",
+  "item.minigames.replay_tnt_roulette.description_0": "Replay TNT Roulette with the same settings",
+  "item.minigames.feast_tnt_roulette.description_0": "§6§lRIGHT CLICK TO USE",
+  "item.minigames.feast_tnt_roulette.description_2": "§6Devour",
+  "item.minigames.feast_tnt_roulette.description_1": "",
+  "item.minigames.feast_tnt_roulette": "Feast",
+  "item.minigames.feast_tnt_roulette.description_3": "Heal 1 "
 }

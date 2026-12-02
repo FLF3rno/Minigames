@@ -81,7 +81,9 @@
     "LevelExtractorMixin",
     "RtsCameraMixin",
     "DebugScreenOverlayF3Mixin",
-    "KeyboardHandlerF3Mixin"
+    "KeyboardHandlerF3Mixin",
+    "AvatarRenderStateMixin",
+    "EnemyInfoRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -15,13 +15,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
 
 import net.mcreator.minigames.network.MinigamesModVariables;
 import net.mcreator.minigames.init.MinigamesModItems;
 import net.mcreator.minigames.init.MinigamesModBlocks;
+import net.mcreator.minigames.MinigamesMod;
 
 import javax.annotation.Nullable;
 
@@ -39,6 +42,7 @@ public class RouletteGridDestroyedProcedure {
 	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, BlockState blockstate, Entity entity) {
 		if (entity == null)
 			return;
+		Entity randomEnt = null;
 		if (MinigamesModVariables.MapVariables.get(world).playingTNTRoulette) {
 			if (blockstate.getBlock() == MinigamesModBlocks.ROULETTE_GRID.get()) {
 				if (TNTRouletteIsItYourTurnProcedure.execute(world, entity)) {
@@ -64,11 +68,14 @@ public class RouletteGridDestroyedProcedure {
 						if (entity.getPersistentData().getBooleanOr("tntrebound", false)) {
 							entity.getPersistentData().putBoolean("tntrebound", false);
 							TNTRouletteTakeDamageProcedure.execute(world, entity);
+							if (world instanceof ServerLevel _level) {
+								_level.getServer().getPlayerList().broadcastSystemMessage(Component.literal((entity.getDisplayName().getString() + " failed a TNT Rebound!")).withColor(0xff3333), false);
+							}
 						}
 						if ((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == MinigamesModItems.MINESWEEPER.get()) {
 							MinesweeperMinesProcedure.execute(world, x, y, z, blockstate, entity);
 						}
-					} else if ((getPropertyByName(blockstate, "gridstate") instanceof EnumProperty _getep13 ? blockstate.getValue(_getep13).toString() : "").equals("tnt")) {
+					} else if ((getPropertyByName(blockstate, "gridstate") instanceof EnumProperty _getep15 ? blockstate.getValue(_getep15).toString() : "").equals("tnt")) {
 						world.setBlock(BlockPos.containing(x, y, z), MinigamesModBlocks.ROULETTE_GRID.get().defaultBlockState(), 3);
 						{
 							String _value = "mined_tnt";
@@ -93,18 +100,22 @@ public class RouletteGridDestroyedProcedure {
 										.toList();
 								return _players.isEmpty() ? null : (Entity) _players.get(world.getRandom().nextInt(_players.size()));
 							}).apply(entity) != null) {
-								TNTRouletteTakeDamageProcedure.execute(world, ((java.util.function.Function<Entity, Entity>) _excluded -> {
+								randomEnt = ((java.util.function.Function<Entity, Entity>) _excluded -> {
 									java.util.List<? extends net.minecraft.world.entity.player.Player> _players = (world.getServer() != null ? world.getServer().getPlayerList().getPlayers() : world.players()).stream().filter(_p -> _p != _excluded)
 											.toList();
 									return _players.isEmpty() ? null : (Entity) _players.get(world.getRandom().nextInt(_players.size()));
-								}).apply(entity));
+								}).apply(entity);
+								TNTRouletteTakeDamageProcedure.execute(world, randomEnt);
+								if (world instanceof ServerLevel _level) {
+									_level.getServer().getPlayerList().broadcastSystemMessage(Component.literal((entity.getDisplayName().getString() + " rebound a TNT to " + randomEnt.getDisplayName().getString())).withColor(0x00ff00), false);
+								}
 							}
 						} else {
 							TNTRouletteTakeDamageProcedure.execute(world, entity);
 						}
 						MinigamesModVariables.MapVariables.get(world).FoundTNT = 1 + MinigamesModVariables.MapVariables.get(world).FoundTNT;
 						MinigamesModVariables.MapVariables.get(world).markSyncDirty();
-					} else if ((getPropertyByName(blockstate, "gridstate") instanceof EnumProperty _getep23 ? blockstate.getValue(_getep23).toString() : "").equals("powerup")) {
+					} else if ((getPropertyByName(blockstate, "gridstate") instanceof EnumProperty _getep28 ? blockstate.getValue(_getep28).toString() : "").equals("powerup")) {
 						world.setBlock(BlockPos.containing(x, y, z), MinigamesModBlocks.ROULETTE_GRID.get().defaultBlockState(), 3);
 						{
 							String _value = "mined_powerup";
@@ -131,10 +142,12 @@ public class RouletteGridDestroyedProcedure {
 							MinesweeperMinesProcedure.execute(world, x, y, z, blockstate, entity);
 						}
 					}
-					if (MinigamesModVariables.MapVariables.get(world).FoundTNT == MinigamesModVariables.MapVariables.get(world).TNTamountTNTRoulette) {
-						PlaceTNTRouletteGridProcedure.execute(world);
-					}
-					NextTurnTNTRouletteProcedure.execute(world, x, y, z);
+					MinigamesMod.queueServerWork(10, () -> {
+						if (MinigamesModVariables.MapVariables.get(world).FoundTNT == MinigamesModVariables.MapVariables.get(world).TNTamountTNTRoulette) {
+							PlaceTNTRouletteGridProcedure.execute(world);
+						}
+						NextTurnTNTRouletteProcedure.execute(world);
+					});
 				} else {
 					if (event instanceof ICancellableEvent _cancellable) {
 						_cancellable.setCanceled(true);

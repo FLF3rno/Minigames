@@ -25,6 +25,7 @@ import java.util.UUID;
 public class TNTRouletteBossbarOverlay {
 	private static final Identifier tnt = Identifier.parse("minecraft:textures/block/tnt_side.png");
 	private static final Identifier HEART_FULL = Identifier.withDefaultNamespace("hud/heart/full");
+	private static final Identifier HEART_EMPTY = Identifier.withDefaultNamespace("hud/heart/container");
 
 	private static final int TOP_Y = 9;
 	private static final int FACE_SIZE = 16;
@@ -126,6 +127,14 @@ public class TNTRouletteBossbarOverlay {
 					int heartsWidth = (slot.fullHearts() - 1) * HEART_STEP + HEART_SIZE;
 					int heartsStartX = cursorX + (slot.width() - heartsWidth) / 2;
 					for (int pHeart = 0; pHeart < slot.fullHearts(); pHeart++) {
+						event.getGuiGraphics().blitSprite(
+								RenderPipelines.GUI_TEXTURED,
+								HEART_EMPTY,
+								heartsStartX + pHeart * HEART_STEP,
+								HEARTS_Y,
+								HEART_SIZE,
+								HEART_SIZE
+						);
 						event.getGuiGraphics().blitSprite(
 								RenderPipelines.GUI_TEXTURED,
 								HEART_FULL,

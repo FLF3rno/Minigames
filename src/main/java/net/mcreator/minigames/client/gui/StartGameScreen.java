@@ -41,8 +41,8 @@ public class StartGameScreen extends AbstractContainerScreen<StartGameMenu> impl
 	private static final Identifier IMAGE_6 = Identifier.parse("minigames:textures/screens/halfextraslot.png");
 	private static final Identifier IMAGE_7 = Identifier.parse("minigames:textures/screens/compass_16.png");
 
-	public StartGameScreen(StartGameMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 421, 198);
+	public StartGameScreen(StartGameMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 421, 198);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;

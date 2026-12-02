@@ -9,6 +9,6 @@ public class ClockDescriptionProcedure {
 				+ ("\u00A72" + new java.text.DecimalFormat("##.#").format(net.mcreator.minigames.procedures.GetItemAttributeProcedure.execute(itemstack, "minigames:effect_length") / 20)) + "\u00A72s\u00A7f," + "\n"
 				+ "then\u00A7b speed\u00A7f up\u00A7b time\u00A7f by " + ("\u00A72" + new java.text.DecimalFormat("##.#").format(net.mcreator.minigames.procedures.GetItemAttributeProcedure.execute(itemstack, "minigames:effect_potency")))
 				+ "\u00A72%\u00A7f for " + ("\u00A72" + new java.text.DecimalFormat("##.#").format(net.mcreator.minigames.procedures.GetItemAttributeProcedure.execute(itemstack, "minigames:effect_length_2") / 20)) + "\u00A72s" + "\n"
-				+ CooldownDescriptionProcedure.execute(itemstack);
+				+ CooldownDescriptionProcedure.execute();
 	}
 }

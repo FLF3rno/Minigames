@@ -38,9 +38,11 @@ public class AchievementHunterAnimationProcedure {
 
 	private static void execute(@Nullable Event event, LevelAccessor world) {
 		Entity player = null;
-		if (world instanceof ServerLevel level) {
-			if (level != level.getServer().getLevel(Level.OVERWORLD))
-				return;
+		if (!(world instanceof ServerLevel level)) {
+			return;
+		}
+		if (level != level.getServer().getLevel(Level.OVERWORLD)) {
+			return;
 		}
 		if (MinigamesModVariables.MapVariables.get(world).playingAchievement && MinigamesModVariables.MapVariables.get(world).achievementHunterMode && MinigamesModVariables.MapVariables.get(world).hunterAnimation <= 105) {
 			if (MinigamesModVariables.MapVariables.get(world).wantsToBeHuntedAchievement.isEmpty()) {

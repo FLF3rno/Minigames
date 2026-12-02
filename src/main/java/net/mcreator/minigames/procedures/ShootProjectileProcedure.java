@@ -48,13 +48,11 @@ public class ShootProjectileProcedure {
 			}
 			if (world instanceof ServerLevel _level)
 				_level.getServer().getCommands().performPrefixedCommand(
-						new CommandSourceStack(CommandSource.NULL, new Vec3((shooter.getX()), (shooter.getY()), (shooter.getZ())), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer())
-								.withSuppressedOutput(),
+						new CommandSourceStack(CommandSource.NULL, new Vec3((shooter.getX()), (shooter.getY()), (shooter.getZ())), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						"/playsound minecraft:block.vault.close_shutter player @a ~ ~ ~ 1 0.7");
 			if (world instanceof ServerLevel _level)
 				_level.getServer().getCommands().performPrefixedCommand(
-						new CommandSourceStack(CommandSource.NULL, new Vec3((shooter.getX()), (shooter.getY()), (shooter.getZ())), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer())
-								.withSuppressedOutput(),
+						new CommandSourceStack(CommandSource.NULL, new Vec3((shooter.getX()), (shooter.getY()), (shooter.getZ())), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						"/playsound minecraft:entity.dragon_fireball.explode player @a ~ ~ ~ 1 1.4");
 		} else {
 			if ((type).equals("arrow")) {

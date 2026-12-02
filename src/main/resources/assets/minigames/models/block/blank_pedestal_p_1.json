@@ -3,6 +3,6 @@
   "textures": {
     "all": "minecraft:block/quartz_pillar",
     "particle": "minecraft:block/quartz_pillar",
-    "0": "minecraft:block/quartz_pillar"
+    "0": "minecraft:block/quartz_pillar_side"
   }
 }

@@ -29,8 +29,8 @@ public class RoguelikeStartGameScreen extends AbstractContainerScreen<RoguelikeS
 	private static final Identifier BACKGROUND = Identifier.parse("minigames:textures/screens/roguelike_start_game.png");
 	private static final Identifier IMAGE_0 = Identifier.parse("minigames:textures/screens/roguelike_menu.png");
 
-	public RoguelikeStartGameScreen(RoguelikeStartGameMenu container, Inventory inventory, Component text) {
-		super(container, inventory, text, 421, 198);
+	public RoguelikeStartGameScreen(RoguelikeStartGameMenu container, Inventory inventory, Component title) {
+		super(container, inventory, title, 421, 198);
 		this.world = container.world;
 		this.x = container.x;
 		this.y = container.y;
@@ -62,7 +62,7 @@ public class RoguelikeStartGameScreen extends AbstractContainerScreen<RoguelikeS
 	@Override
 	public boolean keyPressed(KeyEvent event) {
 		int key = InputConstants.getKey(event).getValue();
-		if (key == InputConstants.KEY_ESCAPE) {
+		if (key == 256) {
 			this.minecraft.player.closeContainer();
 			return true;
 		}

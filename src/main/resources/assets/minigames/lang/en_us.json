@@ -580,5 +580,10 @@
   "item.minigames.feast_tnt_roulette.description_2": "§6Devour",
   "item.minigames.feast_tnt_roulette.description_1": "",
   "item.minigames.feast_tnt_roulette": "Feast",
-  "item.minigames.feast_tnt_roulette.description_3": "Heal 1 "
+  "item.minigames.feast_tnt_roulette.description_3": "Heal 1 ",
+  "item.minigames.magnifying_glass.description_1": "",
+  "item.minigames.magnifying_glass.description_0": "§6§lRIGHT CLICK TO USE",
+  "item.minigames.magnifying_glass.description_3": "Reveal every player's items for a turn",
+  "item.minigames.magnifying_glass.description_2": "§6Investigate",
+  "item.minigames.magnifying_glass": "Magnifying Glass"
 }

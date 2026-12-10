@@ -21,7 +21,6 @@
     "particleTexture": "",
     "blockBase": "Stairs",
     "blockSetType": "OAK",
-    "pottedPlant": "",
     "leavesParticleChance": 0.0,
     "tintType": "No tint",
     "isItemTinted": false,

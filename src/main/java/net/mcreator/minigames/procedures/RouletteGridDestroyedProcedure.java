@@ -146,7 +146,7 @@ public class RouletteGridDestroyedProcedure {
 						if (MinigamesModVariables.MapVariables.get(world).FoundTNT == MinigamesModVariables.MapVariables.get(world).TNTamountTNTRoulette) {
 							PlaceTNTRouletteGridProcedure.execute(world);
 						}
-						NextTurnTNTRouletteProcedure.execute(world);
+						NextTurnTNTRouletteProcedure.execute(world, entity);
 					});
 				} else {
 					if (event instanceof ICancellableEvent _cancellable) {

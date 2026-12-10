@@ -37,7 +37,7 @@ public class FeastItem extends Item {
 	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> componentConsumer, TooltipFlag flag) {
 		super.appendHoverText(itemstack, context, tooltipDisplay, componentConsumer, flag);
 		Entity entity = MinigamesMod.clientPlayer();
-		String hoverText = FeastDescriptionProcedure.execute();
+		String hoverText = FeastDescriptionProcedure.execute(itemstack);
 		if (hoverText != null) {
 			for (String line : hoverText.split("\n")) {
 				componentConsumer.accept(Component.literal(line));

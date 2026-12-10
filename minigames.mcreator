@@ -8408,7 +8408,7 @@
     {
       "name": "OnDamageDealt",
       "type": "procedure",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "on_damage_dealt",
       "metadata": {
@@ -9761,7 +9761,12 @@
       "locked_code": false,
       "registry_name": "human_cannonball_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/HumanCannonballDescriptionProcedure.java"
@@ -12072,7 +12077,12 @@
       "locked_code": false,
       "registry_name": "slam_description",
       "metadata": {
-        "dependencies": [],
+        "dependencies": [
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
         "return_type": "string",
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/SlamDescriptionProcedure.java"
@@ -12122,7 +12132,7 @@
     {
       "name": "SlamFallOnGround",
       "type": "procedure",
-      "compiles": false,
+      "compiles": true,
       "locked_code": false,
       "registry_name": "slam_fall_on_ground",
       "metadata": {
@@ -18969,6 +18979,10 @@
       "metadata": {
         "dependencies": [
           {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
             "name": "world",
             "type": "world"
           }
@@ -19549,6 +19563,60 @@
         ],
         "files": [
           "src/main/java/net/mcreator/minigames/procedures/FeastRightclickedTNTProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "MagnifyingGlass",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "magnifying_glass",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/minigames/item/MagnifyingGlassItem.java",
+          "src/main/resources/assets/minigames/models/item/magnifying_glass.json",
+          "src/main/resources/assets/minigames/items/magnifying_glass.json"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "MagnifyingRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "magnifying_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/MagnifyingRightclickedProcedure.java"
         ]
       },
       "path": "~/TNT Roulette/Powerup"
@@ -21103,7 +21171,8 @@
     "ITEMS:mod:keep_on_death": [
       "CUSTOM:GameCompass",
       "CUSTOM:ReplaySpleef",
-      "CUSTOM:DungeonCompass"
+      "CUSTOM:DungeonCompass",
+      "CUSTOM:ReplayTNTRoulette"
     ],
     "ENTITIES:mod:buried": [
       "CUSTOM:Worshipper"
@@ -21170,7 +21239,8 @@
       "CUSTOM:SpleefShovel",
       "CUSTOM:ReplaySpleef",
       "CUSTOM:DungeonCompass",
-      "CUSTOM:TNTRoulettePickaxe"
+      "CUSTOM:TNTRoulettePickaxe",
+      "CUSTOM:ReplayTNTRoulette"
     ],
     "BLOCKS:mod:pedestal": [
       "CUSTOM:WarriorItemPedestal",
@@ -21381,7 +21451,8 @@
       "CUSTOM:Jammer",
       "CUSTOM:MetalDetector",
       "CUSTOM:Minesweeper",
-      "CUSTOM:FeastTNTRoulette"
+      "CUSTOM:FeastTNTRoulette",
+      "CUSTOM:MagnifyingGlass"
     ],
     "ITEMS:minecraft:head_armor": [
       "~CrownHelmet@CUSTOM:CrownHelmet.helmet"
@@ -22050,7 +22121,12 @@
       "item.minigames.feast_tnt_roulette.description_2": "§6Devour",
       "item.minigames.feast_tnt_roulette.description_1": "",
       "item.minigames.feast_tnt_roulette": "Feast",
-      "item.minigames.feast_tnt_roulette.description_3": "Heal 1 "
+      "item.minigames.feast_tnt_roulette.description_3": "Heal 1 ",
+      "item.minigames.magnifying_glass.description_1": "",
+      "item.minigames.magnifying_glass.description_0": "§6§lRIGHT CLICK TO USE",
+      "item.minigames.magnifying_glass.description_3": "Reveal every player\u0027s items for a turn",
+      "item.minigames.magnifying_glass.description_2": "§6Investigate",
+      "item.minigames.magnifying_glass": "Magnifying Glass"
     }
   },
   "metadata": {

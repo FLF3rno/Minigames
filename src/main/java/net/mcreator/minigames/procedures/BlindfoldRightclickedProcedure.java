@@ -12,7 +12,7 @@ public class BlindfoldRightclickedProcedure {
 		if (entity == null)
 			return;
 		if (TNTRouletteIsItYourTurnProcedure.execute(world, entity)) {
-			NextTurnTNTRouletteProcedure.execute(world);
+			NextTurnTNTRouletteProcedure.execute(world, entity);
 			itemstack.shrink(1);
 			if (entity instanceof Player _player)
 				_player.getCooldowns().addCooldown(itemstack, 10);

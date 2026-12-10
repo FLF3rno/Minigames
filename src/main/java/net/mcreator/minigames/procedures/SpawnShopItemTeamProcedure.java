@@ -16,7 +16,7 @@ public class SpawnShopItemTeamProcedure {
 			entityToSpawn.setUnlimitedLifetime();
 			_level.addFreshEntity(entityToSpawn);
 		}
-		TeamPriceAlterationProcedure.execute();
+		TeamPriceAlterationProcedure.execute(world, item);
 		if (!world.isClientSide()) {
 			if (world instanceof ServerLevel _level) {
 				item = net.mcreator.minigames.DungeonItemAccess.applyDefaultDungeonNBT(item);

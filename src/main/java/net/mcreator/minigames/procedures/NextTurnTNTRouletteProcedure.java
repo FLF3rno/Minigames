@@ -12,7 +12,9 @@ import net.mcreator.minigames.network.MinigamesModVariables;
 import java.util.ArrayList;
 
 public class NextTurnTNTRouletteProcedure {
-	public static void execute(LevelAccessor world) {
+	public static void execute(LevelAccessor world, Entity entity) {
+		if (entity == null)
+			return;
 		if (MinigamesModVariables.MapVariables.get(world).extraTurn <= 0) {
 			MinigamesModVariables.MapVariables.get(world).TNTRouletteTurn = MinigamesModVariables.MapVariables.get(world).TNTRouletteTurn + 1;
 			MinigamesModVariables.MapVariables.get(world).markSyncDirty();
@@ -31,6 +33,10 @@ public class NextTurnTNTRouletteProcedure {
 					if (TNTRouletteIsItYourTurnProcedure.execute(world, entityiterator)) {
 						if (entityiterator instanceof LivingEntity _entity) {
 							_entity.getAttribute(Attributes.BLOCK_INTERACTION_RANGE).removeModifier(Identifier.parse("minigames:tntroulette"));
+						}
+						if (!entity.getData(MinigamesModVariables.PLAYER_VARIABLES).seeEnemyHotbar.isEmpty()) {
+							entity.getData(MinigamesModVariables.PLAYER_VARIABLES).seeEnemyHotbar.clear();
+							entity.getData(MinigamesModVariables.PLAYER_VARIABLES).markSyncDirty();
 						}
 					}
 				}

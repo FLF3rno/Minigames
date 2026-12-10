@@ -5,6 +5,7 @@
     "minigames:game_compass",
     "minigames:spleef_shovel",
     "minigames:tnt_roulette_pickaxe",
+    "minigames:replay_tnt_roulette",
     "minigames:dungeon_compass"
   ]
 }

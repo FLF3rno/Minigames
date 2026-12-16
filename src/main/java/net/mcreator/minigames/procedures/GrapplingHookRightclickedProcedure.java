@@ -15,7 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
 import net.mcreator.minigames.entity.GrappleEntity;
 import net.mcreator.minigames.entity.GrapplingHitboxEntity;
@@ -27,19 +26,11 @@ public class GrapplingHookRightclickedProcedure {
 		GrappleEntity activeGrapple = null;
 		GrapplingHitboxEntity existingHitbox = null;
 		if (world instanceof ServerLevel level) {
-			activeGrapple = level.getEntitiesOfClass(
-					GrappleEntity.class,
-					new AABB(entity.position(), entity.position()).inflate(256)
-			).stream()
-					.filter(g -> g.isOwner(entity))
-					.findFirst().orElse(null);
+			activeGrapple = level.getEntitiesOfClass(GrappleEntity.class, new AABB(entity.position(), entity.position()).inflate(256)
+			).stream().filter(g -> g.isOwner(entity)).findFirst().orElse(null);
 
-			existingHitbox = level.getEntitiesOfClass(
-					GrapplingHitboxEntity.class,
-					new AABB(entity.position(), entity.position()).inflate(256)
-			).stream()
-					.filter(h -> entity.getStringUUID().equals(h.getEntityData().get(GrapplingHitboxEntity.DATA_owner)))
-					.findFirst().orElse(null);
+			existingHitbox = level.getEntitiesOfClass(GrapplingHitboxEntity.class, new AABB(entity.position(), entity.position()).inflate(256)
+			).stream().filter(h -> entity.getStringUUID().equals(h.getEntityData().get(GrapplingHitboxEntity.DATA_owner))).findFirst().orElse(null);
 		}
 
 		if (activeGrapple != null && !activeGrapple.hasHookedTarget()) {
@@ -61,20 +52,14 @@ public class GrapplingHookRightclickedProcedure {
 			}
 
 			if (world instanceof Level projectileLevel && !projectileLevel.isClientSide()) {
-				Entity shootFrom = entity;
-				GrappleEntity grapple = new GrappleEntity(MinigamesModEntities.GRAPPLE.get(), projectileLevel);
+                GrappleEntity grapple = new GrappleEntity(MinigamesModEntities.GRAPPLE.get(), projectileLevel);
 				Projectile toSpawn = initArrowProjectile(
 						grapple,
-						shootFrom, 0, true, false, false, AbstractArrow.Pickup.DISALLOWED
+                        entity, 0, true, false, false, AbstractArrow.Pickup.DISALLOWED
 				);
-				grapple.getEntityData().set(GrappleEntity.DATA_OWNER_UUID, shootFrom.getStringUUID());
-				grapple.setPos(shootFrom.getX(), shootFrom.getEyeY() - 0.1, shootFrom.getZ());
-				grapple.shoot(
-						shootFrom.getLookAngle().x,
-						shootFrom.getLookAngle().y,
-						shootFrom.getLookAngle().z,
-						1.95f, 0
-				);
+				grapple.getEntityData().set(GrappleEntity.DATA_OWNER_UUID, entity.getStringUUID());
+				grapple.setPos(entity.getX(), entity.getEyeY() - 0.1, entity.getZ());
+				grapple.shoot(entity.getLookAngle().x, entity.getLookAngle().y, entity.getLookAngle().z, 1.95f, 0);
 				projectileLevel.addFreshEntity(toSpawn);
 			}
 
@@ -105,12 +90,12 @@ public class GrapplingHookRightclickedProcedure {
 		if (world instanceof Level level) {
 			level.playSound(null, x, y, z, SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.PLAYERS, 1.0f, 0.4f);
 		}
-		if (world instanceof ServerLevel level) {
+		if (world instanceof ServerLevel) {
 			if (activeGrapple != null) {
 				activeGrapple.releaseHook();
 			}
 			if (existingHitbox != null) {
-				existingHitbox.earlyRelease();
+				existingHitbox.discard();
 			}
 		}
 	}

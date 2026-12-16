@@ -6,8 +6,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.bus.api.Event;
 
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.LivingEntity;
@@ -41,7 +39,6 @@ public class DestroySnowGrantSnowballSpleefProcedure {
 		double targetZ = 0;
 		double rng = 0;
 		double targetY = 0;
-		BlockState block = Blocks.AIR.defaultBlockState();
 		if (MinigamesModVariables.MapVariables.get(world).playingSpleef) {
 			targetX = x;
 			targetZ = z;

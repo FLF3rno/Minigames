@@ -70,10 +70,10 @@ public class HypnotizedOverlay {
 	private static float smoothPulse(float progress) {
 		float edgeFade = 0.22f;
 		if (progress < edgeFade) {
-			return (float) Mth.smoothstep(progress / edgeFade);
+			return Mth.smoothstep(progress / edgeFade);
 		}
 		if (progress > 1f - edgeFade) {
-			return (float) Mth.smoothstep((1f - progress) / edgeFade);
+			return Mth.smoothstep((1f - progress) / edgeFade);
 		}
 		return 1f;
 	}

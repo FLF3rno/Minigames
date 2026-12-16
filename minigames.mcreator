@@ -10276,18 +10276,6 @@
             "type": "entity"
           },
           {
-            "name": "x",
-            "type": "number"
-          },
-          {
-            "name": "y",
-            "type": "number"
-          },
-          {
-            "name": "z",
-            "type": "number"
-          },
-          {
             "name": "world",
             "type": "world"
           }
@@ -18451,6 +18439,18 @@
             "type": "entity"
           },
           {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
             "name": "world",
             "type": "world"
           }
@@ -21419,13 +21419,13 @@
       "Blocks.WEB"
     ],
     "ITEMS:minecraft:enchantable/durability": [
+      "~SnowShovel@CUSTOM:SnowShovel",
       "~SoulCurse@CUSTOM:SoulCurse",
       "~ChoiceBagThief@CUSTOM:ChoiceBagThief",
       "~ChoiceBagSupport@CUSTOM:ChoiceBagSupport",
       "~ChoiceBagWarrior@CUSTOM:ChoiceBagWarrior",
       "~Horseshoe@CUSTOM:Horseshoe",
       "~SnatchingClaw@CUSTOM:SnatchingClaw",
-      "~SnowShovel@CUSTOM:SnowShovel",
       "~SymmetricalShovel@CUSTOM:SymmetricalShovel",
       "~GrapplingHook@CUSTOM:GrapplingHook"
     ],

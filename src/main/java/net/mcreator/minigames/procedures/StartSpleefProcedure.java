@@ -8,10 +8,14 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.Vec2;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.server.permissions.LevelBasedPermissionSet;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.commands.CommandSourceStack;
@@ -29,11 +33,10 @@ public class StartSpleefProcedure {
 		if ((world.isClientSide() ? Minecraft.getInstance().getConnection().getOnlinePlayers().size() : ServerLifecycleHooks.getCurrentServer().getPlayerCount()) >= 2) {
 			MinigamesModVariables.MapVariables.get(world).spleefAlivePlayers = world.isClientSide() ? Minecraft.getInstance().getConnection().getOnlinePlayers().size() : ServerLifecycleHooks.getCurrentServer().getPlayerCount();
 			MinigamesModVariables.MapVariables.get(world).markSyncDirty();
-			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
-						"/clear @a");
 			if (!world.isClientSide() && world.getServer() != null) {
 				for (Entity entityiterator : new ArrayList<>(world.getServer().getPlayerList().getPlayers())) {
+					if (entityiterator instanceof Player _player)
+						_player.getInventory().clearContent();
 					{
 						MinigamesModVariables.PlayerVariables _vars = entityiterator.getData(MinigamesModVariables.PLAYER_VARIABLES);
 						_vars.snowballCountSpleef = 0;
@@ -42,6 +45,8 @@ public class StartSpleefProcedure {
 					if (entityiterator.getCapability(Capabilities.Item.ENTITY, null) instanceof ResourceHandler<ItemResource> _resourceHandler) {
 						setStackInSlot(_resourceHandler, 0, ItemResource.of(new ItemStack(MinigamesModItems.SPLEEF_SHOVEL.get())), 1);
 					}
+					if (entityiterator instanceof ServerPlayer _player)
+						_player.setGameMode(GameType.SURVIVAL);
 				}
 			}
 			MinigamesModVariables.MapVariables.get(world).nightVision = false;
@@ -52,21 +57,14 @@ public class StartSpleefProcedure {
 			if (world instanceof ServerLevel _level)
 				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						"execute in minigames:spleef_dimension run time set day");
-			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
-						"/gamerule locatorBar false");
-			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
-						"/gamerule doWeatherCycle false");
-			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
-						"/gamerule doMobSpawning false");
-			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
-						"/gamemode survival @a");
-			if (world instanceof ServerLevel _level)
-				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
-						"gamerule doDaylightCycle false");
+			if (world instanceof ServerLevel _serverLevel)
+				_serverLevel.getGameRules().set(GameRules.LOCATOR_BAR, false, world.getServer());
+			if (world instanceof ServerLevel _serverLevel)
+				_serverLevel.getGameRules().set(GameRules.SPAWN_MOBS, false, world.getServer());
+			if (world instanceof ServerLevel _serverLevel)
+				_serverLevel.getGameRules().set(GameRules.ADVANCE_WEATHER, false, world.getServer());
+			if (world instanceof ServerLevel _serverLevel)
+				_serverLevel.getGameRules().set(GameRules.ADVANCE_TIME, false, world.getServer());
 			MinigamesModVariables.MapVariables.get(world).layerCountdownSpleef = 0;
 			MinigamesModVariables.MapVariables.get(world).markSyncDirty();
 			PlaceRandomMapSpleefProcedure.execute(world, x, y, z);

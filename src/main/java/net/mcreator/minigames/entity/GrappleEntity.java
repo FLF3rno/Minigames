@@ -7,7 +7,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,7 +34,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.InteractionHand;
 
 import net.mcreator.minigames.init.MinigamesModEntities;
-import net.mcreator.minigames.init.MinigamesModItems;
 import net.mcreator.minigames.item.GrapplingHookItem;
 import net.mcreator.minigames.UnmovableEntityHandler;
 
@@ -132,7 +132,7 @@ public class GrappleEntity extends AbstractArrow implements ItemSupplier {
 
 	@Override
 	protected void onHitEntity(EntityHitResult hitResult) {
-		if (this.level().isClientSide()) {
+		if (this.level().isClientSide() || !hookedTargetId.isEmpty()) {
 			return;
 		}
 		Entity owner = this.getOwner();
@@ -148,7 +148,7 @@ public class GrappleEntity extends AbstractArrow implements ItemSupplier {
 
 	@Override
 	public void onHitBlock(BlockHitResult blockHitResult) {
-		if (this.level().isClientSide()) {
+		if (this.level().isClientSide() || !hookedTargetId.isEmpty()) {
 			return;
 		}
 
@@ -224,6 +224,9 @@ public class GrappleEntity extends AbstractArrow implements ItemSupplier {
 							current.z * 0.6 + pull.z
 					);
 					target.needsSync = true;
+					if (target instanceof ServerPlayer serverPlayer) {
+						serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer));
+					}
 					if (target instanceof LivingEntity le) {
 						le.fallDistance = 0f;
 					}
@@ -338,6 +341,9 @@ public class GrappleEntity extends AbstractArrow implements ItemSupplier {
 				double launchSpeed = Math.min(1.6, 0.15 + pullTicks * 0.01);
 				target.setDeltaMovement(toOwner.scale(launchSpeed));
 				target.needsSync = true;
+				if (target instanceof ServerPlayer serverPlayer) {
+					serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer));
+				}
 			}
 			if (target instanceof FallingBlockEntity fallingBlock) {
 				fallingBlock.setNoGravity(false);
@@ -371,6 +377,9 @@ public class GrappleEntity extends AbstractArrow implements ItemSupplier {
 				double launchSpeed = Math.min(1.6, 0.15 + pullTicks * 0.01);
 				target.setDeltaMovement(toOwner.scale(launchSpeed));
 				target.needsSync = true;
+				if (target instanceof ServerPlayer serverPlayer) {
+					serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer));
+				}
 			}
 			if (target instanceof FallingBlockEntity fallingBlock) {
 				fallingBlock.setNoGravity(false);
@@ -391,11 +400,6 @@ public class GrappleEntity extends AbstractArrow implements ItemSupplier {
 
 	public boolean hasHookedTarget() {
 		return this.entityData.get(DATA_HOOKED) || !hookedTargetId.isEmpty();
-	}
-
-	@Nullable
-	public Entity getHookedTargetEntity() {
-		return resolveTarget();
 	}
 
 	public boolean removeWhenFarAway(double d) {
@@ -430,7 +434,7 @@ public class GrappleEntity extends AbstractArrow implements ItemSupplier {
 	}
 
 	public static GrappleEntity shoot(Level world, LivingEntity entity, RandomSource source, float pullingPower) {
-		return shoot(world, entity, source, pullingPower * 1f, 0, 0);
+		return shoot(world, entity, source, pullingPower, 0, 0);
 	}
 
 	public static GrappleEntity shoot(Level world, LivingEntity entity, RandomSource random, float power, double damage, int knockback) {

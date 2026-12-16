@@ -16,7 +16,7 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 @EventBusSubscriber(value = Dist.CLIENT)
 public class ShieldHeartHud {
 
-    private static final Identifier SPRITE = Identifier.parse("minigames:hud/heart/shield");
+    private static final Identifier SHIELD = Identifier.parse("minigames:hud/heart/shield");
     private static final int HEART_SIZE = 9;
     private static final int HEART_STEP = 8;
 
@@ -24,7 +24,7 @@ public class ShieldHeartHud {
     public static void registerGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(
                 VanillaGuiLayers.PLAYER_HEALTH,
-                SPRITE,
+                SHIELD,
                 ShieldHeartHud::renderShieldHeart
         );
     }
@@ -48,7 +48,7 @@ public class ShieldHeartHud {
         int startShieldX = left + maxHearts * HEART_STEP + 1;
         for (int i = 0; i < player.getData(MinigamesModVariables.PLAYER_VARIABLES).shieldHearts; i++) {
             int x = startShieldX + i * HEART_STEP;
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SPRITE, x, top, HEART_SIZE, HEART_SIZE);
+            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SHIELD, x, top, HEART_SIZE, HEART_SIZE);
         }
     }
 }

@@ -1,6 +1,7 @@
 package net.mcreator.minigames.client.gui;
 
 import com.mojang.authlib.minecraft.client.MinecraftClient;
+import net.mcreator.minigames.network.MinigamesModVariables;
 import net.minecraft.client.Minecraft;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
@@ -204,15 +205,23 @@ public class MinigameGUISpleefScreen extends AbstractContainerScreen<MinigameGUI
 		if (button_start_normal == null) {
 			return;
 		}
-		boolean allowed = canStart();
-		button_start_normal.active = allowed;
-		button_start_normal.setMessage(allowed ? Component.translatable("gui.minigames.minigame_guitnt_roulette.button_start_normal") : Component.literal("Needs 2+ players!").withStyle(style -> style.withColor(0xFF5555)));
-
+        button_start_normal.active = canStart();
+		button_start_normal.setMessage(has2Players() ? pickedMap() ? Component.translatable("gui.minigames.minigame_guitnt_roulette.button_start_normal") : Component.literal("No map selected!").withStyle(style -> style.withColor(0xFF5555)) : Component.literal("Needs 2+ players!").withStyle(style -> style.withColor(0xFF5555)));
 	}
-	public static boolean canStart() {
+
+	public static boolean has2Players () {
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.getConnection() != null)
-			return mc.getConnection().getOnlinePlayers().size() >= 2;
-		return false;
+		if (mc.getConnection() == null) return false;
+		return mc.getConnection().getOnlinePlayers().size() >= 2;
+	}
+
+	public static boolean pickedMap () {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level == null) return false;
+        return MinigamesModVariables.MapVariables.get(mc.level).mapsSpleef > 0;
+    }
+
+	public static boolean canStart() {
+		return has2Players() && pickedMap();
 	}
 }

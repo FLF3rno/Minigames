@@ -41,8 +41,6 @@ public class StopSpleefProcedure {
 			_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(0, 0, 0), Vec2.ZERO, _level, net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 					"/effect give @a minecraft:weakness infinite 100 true");
 			_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(0, 0, 0), Vec2.ZERO, _level, net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
-					"/effect give @a minecraft:weakness infinite 100 true");
-			_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(0, 0, 0), Vec2.ZERO, _level, net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 					"/effect give @a minecraft:resistance infinite 9 true");
 			_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(0, 0, 0), Vec2.ZERO, _level, net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 					"/weather clear");
@@ -54,7 +52,7 @@ public class StopSpleefProcedure {
 			if (world instanceof ServerLevel _level) {
 				_level.getServer().getCommands().performPrefixedCommand(
 						new CommandSourceStack(CommandSource.NULL, new Vec3(0, 0, 0), Vec2.ZERO, _level, net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
-						"/execute in minigames:spleef_dimension run forceload add -950 -0 -925 32");
+						"/execute in minigames:spleef_dimension run forceload add -950 0 -925 32");
 			}
 			if (!firstUuid.isEmpty())
 				ChangePodiumTextureProcedure.execute(world, 1, firstUuid);
@@ -66,7 +64,7 @@ public class StopSpleefProcedure {
 				if (world instanceof ServerLevel _level) {
 					_level.getServer().getCommands().performPrefixedCommand(
 							new CommandSourceStack(CommandSource.NULL, new Vec3(0, 0, 0), Vec2.ZERO, _level, net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
-							"/execute in minigames:spleef_dimension run forceload remove -950 -0 -925 32");
+							"/execute in minigames:spleef_dimension run forceload remove -950 0 -925 32");
 				}
 			});
 		});

@@ -30,7 +30,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.CommandSource;
 
-import net.mcreator.minigames.network.MinigamesModVariables;
 import net.mcreator.minigames.init.MinigamesModParticleTypes;
 import net.mcreator.minigames.init.MinigamesModItems;
 import net.mcreator.minigames.MinigamesMod;
@@ -183,14 +182,12 @@ public class ExplodeProcedure {
 					if ((entityiterator.position()).distanceTo((new Vec3(x, y, z))) <= ExplosionSize) {
 						Dcoords = new Vec3((entityiterator.getX() - x), (entityiterator.getY() - y), (entityiterator.getZ() - z));
 						length = Math.sqrt(Dcoords.x() * Dcoords.x() + Dcoords.y() * Dcoords.y() + Dcoords.z() * Dcoords.z());
-						if (entityiterator instanceof Player || entityiterator instanceof ServerPlayer) {
-							{
-								MinigamesModVariables.PlayerVariables _vars = entityiterator.getData(MinigamesModVariables.PLAYER_VARIABLES);
-								_vars.performKnockback = new Vec3(((Dcoords.x() / length) * ExplosionKnockback), ((Dcoords.y() / length) * ExplosionKnockback + 1), ((Dcoords.z() / length) * ExplosionKnockback));
-								_vars.markSyncDirty();
-							}
-						} else {
-							entityiterator.setDeltaMovement(new Vec3(((Dcoords.x() / length) * ExplosionKnockback), ((Dcoords.y() / length) * ExplosionKnockback + 1), ((Dcoords.z() / length) * ExplosionKnockback)));
+						double lift = Math.min(0.4, Math.abs(ExplosionKnockback) * 0.25);
+						Vec3 kb = (length < 1e-4) ? new Vec3(0, lift, 0) : new Vec3((Dcoords.x() / length) * ExplosionKnockback, (Dcoords.y() / length) * ExplosionKnockback + lift, (Dcoords.z() / length) * ExplosionKnockback);
+						entityiterator.setDeltaMovement(kb);
+						entityiterator.needsSync = true;
+						if (entityiterator instanceof ServerPlayer serverPlayer) {
+							serverPlayer.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(serverPlayer));
 						}
 					}
 				}

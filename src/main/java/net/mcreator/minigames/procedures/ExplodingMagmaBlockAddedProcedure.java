@@ -36,8 +36,8 @@ public class ExplodingMagmaBlockAddedProcedure {
 			}
 		});
 		MinigamesMod.queueServerWork(7, () -> {
+			ExplodeProcedure.execute(world, x + 0.5, y + 0.5, z + 0.5, findEntityInWorldRange(world, Player.class, x, y, z, 40), false, true, 0, 0.4, 1.6, "normal");
 			world.setBlock(BlockPos.containing(x, y, z), Blocks.AIR.defaultBlockState(), 3);
-			ExplodeProcedure.execute(world, x, y, z, findEntityInWorldRange(world, Player.class, x, y, z, 40), false, true, 0, 0.1, 0.75, "normal");
 		});
 	}
 

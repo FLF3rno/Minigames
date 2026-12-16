@@ -7880,29 +7880,6 @@
       "path": "~/Dungeon/Items"
     },
     {
-      "name": "DoExplosionKnockback",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": true,
-      "registry_name": "do_explosion_knockback",
-      "metadata": {
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          },
-          {
-            "name": "world",
-            "type": "world"
-          }
-        ],
-        "files": [
-          "src/main/java/net/mcreator/minigames/procedures/DoExplosionKnockbackProcedure.java"
-        ]
-      },
-      "path": "~/Dungeon/Events/Explode"
-    },
-    {
       "name": "PlagueStarter",
       "type": "item",
       "compiles": true,

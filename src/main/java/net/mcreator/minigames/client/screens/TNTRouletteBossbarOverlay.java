@@ -25,6 +25,7 @@ import java.util.UUID;
 public class TNTRouletteBossbarOverlay {
 	private static final Identifier tnt = Identifier.parse("minecraft:textures/block/tnt_side.png");
 	private static final Identifier HEART_FULL = Identifier.withDefaultNamespace("hud/heart/full");
+	private static final Identifier SHIELD = Identifier.withDefaultNamespace("hud/heart/shield");
 	private static final Identifier HEART_EMPTY = Identifier.withDefaultNamespace("hud/heart/container");
 
 	private static final int TOP_Y = 9;
@@ -57,7 +58,7 @@ public class TNTRouletteBossbarOverlay {
 
 		var turnOrder = mapVars.TNTRouletteTurnOrder;
 		int turnIndex = (int) mapVars.TNTRouletteTurn;
-		String playerName = "Unknown";
+		String playerName = "john ";
 		if (turnOrder != null && turnIndex >= 0 && turnIndex < turnOrder.size()) {
 			if (turnOrder.get(turnIndex) instanceof String uuidStr && !uuidStr.isEmpty()) {
 				try {
@@ -124,25 +125,16 @@ public class TNTRouletteBossbarOverlay {
 				PlayerFaceExtractor.extractRenderState(event.getGuiGraphics(), slot.skin(), faceX, TOP_Y, FACE_SIZE);
 
 				if (slot.fullHearts() > 0) {
-					int heartsWidth = (slot.fullHearts() - 1) * HEART_STEP + HEART_SIZE;
+					int fullHPamount = (int) entity.getData(MinigamesModVariables.PLAYER_VARIABLES).shieldHearts + slot.fullHearts();
+					int heartsWidth = (fullHPamount - 1) * HEART_STEP + HEART_SIZE;
 					int heartsStartX = cursorX + (slot.width() - heartsWidth) / 2;
-					for (int pHeart = 0; pHeart < slot.fullHearts(); pHeart++) {
-						event.getGuiGraphics().blitSprite(
-								RenderPipelines.GUI_TEXTURED,
-								HEART_EMPTY,
-								heartsStartX + pHeart * HEART_STEP,
-								HEARTS_Y,
-								HEART_SIZE,
-								HEART_SIZE
-						);
-						event.getGuiGraphics().blitSprite(
-								RenderPipelines.GUI_TEXTURED,
-								HEART_FULL,
-								heartsStartX + pHeart * HEART_STEP,
-								HEARTS_Y,
-								HEART_SIZE,
-								HEART_SIZE
-						);
+					for (int pHeart = 0; pHeart < fullHPamount; pHeart++) {
+						if (pHeart <= fullHPamount - entity.getData(MinigamesModVariables.PLAYER_VARIABLES).shieldHearts) {
+							event.getGuiGraphics().blitSprite(RenderPipelines.GUI_TEXTURED, HEART_EMPTY, heartsStartX + pHeart * HEART_STEP, HEARTS_Y, HEART_SIZE, HEART_SIZE);
+							event.getGuiGraphics().blitSprite(RenderPipelines.GUI_TEXTURED, HEART_FULL, heartsStartX + pHeart * HEART_STEP, HEARTS_Y, HEART_SIZE, HEART_SIZE);
+						} else {
+							event.getGuiGraphics().blitSprite(RenderPipelines.GUI_TEXTURED, SHIELD, heartsStartX + pHeart * HEART_STEP, HEARTS_Y, HEART_SIZE, HEART_SIZE);
+						}
 					}
 				}
 

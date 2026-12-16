@@ -56,23 +56,16 @@ public class StartTNTRouletteProcedure {
 				{
 					MinigamesModVariables.PlayerVariables _vars = entityiterator.getData(MinigamesModVariables.PLAYER_VARIABLES);
 					_vars.disableF3 = true;
-					_vars.showOnlyHearts = true;
 					_vars.markSyncDirty();
 				}
 				MinigamesModVariables.MapVariables.get(world).TNTRouletteTurnOrder.add((entityiterator.getStringUUID()));
 				MinigamesModVariables.MapVariables.get(world).markSyncDirty();
-				AddEveryPlayerToSeeHPProcedure.execute(world, entityiterator);
 				if (entityiterator instanceof Player _player)
 					_player.getInventory().clearContent();
 				if (entityiterator instanceof ServerPlayer _player)
 					_player.setGameMode(GameType.ADVENTURE);
 				if (entityiterator instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
 					_livingEntity9.getAttribute(Attributes.MAX_HEALTH).setBaseValue((MinigamesModVariables.MapVariables.get(world).TNTRouletteHearts * 2));
-				{
-					MinigamesModVariables.PlayerVariables _vars = entityiterator.getData(MinigamesModVariables.PLAYER_VARIABLES);
-					_vars.playerSlots = 1;
-					_vars.markSyncDirty();
-				}
 				if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(MobEffects.SATURATION, 6666, 5, false, false));
 				if (entityiterator instanceof LivingEntity _entity) {

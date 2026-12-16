@@ -154,6 +154,7 @@ public class MinigamesModVariables {
 		clone.disableF3 = original.disableF3;
 		clone.seeEnemyHP = original.seeEnemyHP;
 		clone.seeEnemyHotbar = original.seeEnemyHotbar;
+		clone.shieldHearts = original.shieldHearts;
 		if (!event.isWasDeath()) {
 		}
 		event.getEntity().setData(PLAYER_VARIABLES, clone);
@@ -695,6 +696,7 @@ public class MinigamesModVariables {
 		public boolean disableF3 = false;
 		public ArrayList<Object> seeEnemyHP = new ArrayList<>();
 		public ArrayList<Object> seeEnemyHotbar = new ArrayList<>();
+		public double shieldHearts = 0;
 
 		@Override
 		public void serialize(ValueOutput output) {
@@ -749,6 +751,7 @@ public class MinigamesModVariables {
 			output.putBoolean("disableF3", disableF3);
 			NbtArrayLists.savePlayer(output, "seeEnemyHP", seeEnemyHP);
 			NbtArrayLists.savePlayer(output, "seeEnemyHotbar", seeEnemyHotbar);
+			output.putDouble("shieldHearts", shieldHearts);
 		}
 
 		@Override
@@ -804,6 +807,7 @@ public class MinigamesModVariables {
 			disableF3 = input.getBooleanOr("disableF3", false);
 			seeEnemyHP = NbtArrayLists.loadPlayer(input, "seeEnemyHP");
 			seeEnemyHotbar = NbtArrayLists.loadPlayer(input, "seeEnemyHotbar");
+			shieldHearts = input.getDoubleOr("shieldHearts", 0);
 		}
 
 		public void markSyncDirty() {

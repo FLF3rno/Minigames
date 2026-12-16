@@ -36,6 +36,11 @@ public class StopTNTRouletteProcedure {
 				}
 				if (entityiterator instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
 					_livingEntity5.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);
+				{
+					MinigamesModVariables.PlayerVariables _vars = entityiterator.getData(MinigamesModVariables.PLAYER_VARIABLES);
+					_vars.shieldHearts = 0;
+					_vars.markSyncDirty();
+				}
 				if (entityiterator instanceof LivingEntity _entity) {
 					_entity.getAttribute(Attributes.ENTITY_INTERACTION_RANGE).removeModifier(Identifier.parse("minigames:tntroulette"));
 				}

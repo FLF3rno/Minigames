@@ -20787,6 +20787,12 @@
       "type": "arraylist",
       "scope": "player_persistent",
       "value": "new ArrayList\u003c\u003e()"
+    },
+    {
+      "name": "shieldHearts",
+      "type": "number",
+      "scope": "player_persistent",
+      "value": "0"
     }
   ],
   "sound_elements": [
@@ -21585,7 +21591,8 @@
       "CUSTOM:MetalDetector",
       "CUSTOM:Minesweeper",
       "CUSTOM:FeastTNTRoulette",
-      "CUSTOM:MagnifyingGlass"
+      "CUSTOM:MagnifyingGlass",
+      "CUSTOM:ShieldTNTRoulette"
     ],
     "ITEMS:minecraft:head_armor": [
       "~CrownHelmet@CUSTOM:CrownHelmet.helmet"

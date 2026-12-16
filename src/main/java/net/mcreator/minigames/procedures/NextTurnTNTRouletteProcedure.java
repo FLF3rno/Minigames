@@ -38,6 +38,13 @@ public class NextTurnTNTRouletteProcedure {
 							entity.getData(MinigamesModVariables.PLAYER_VARIABLES).seeEnemyHotbar.clear();
 							entity.getData(MinigamesModVariables.PLAYER_VARIABLES).markSyncDirty();
 						}
+						if (entity.getData(MinigamesModVariables.PLAYER_VARIABLES).shieldHearts > 0) {
+							{
+								MinigamesModVariables.PlayerVariables _vars = entity.getData(MinigamesModVariables.PLAYER_VARIABLES);
+								_vars.shieldHearts = entity.getData(MinigamesModVariables.PLAYER_VARIABLES).shieldHearts - 1;
+								_vars.markSyncDirty();
+							}
+						}
 					}
 				}
 			}

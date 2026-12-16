@@ -1,5 +1,6 @@
 package net.mcreator.minigames.network;
 
+import net.mcreator.minigames.client.gui.MinigameGUITNTRouletteScreen;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -49,8 +50,7 @@ public record MinigameGUITNTRouletteButtonMessage(int buttonID, int x, int y, in
 		// security measure to prevent arbitrary chunk generation
 		if (!world.getChunkSource().hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z)))
 			return;
-		if (buttonID == 0) {
-
+		if (buttonID == 0 && MinigameGUITNTRouletteScreen.canStart()) {
 			MinigameGUITNTRouletteThisGUIIsClosedProcedure.execute(world, entity);
 		}
 		if (buttonID == 1) {

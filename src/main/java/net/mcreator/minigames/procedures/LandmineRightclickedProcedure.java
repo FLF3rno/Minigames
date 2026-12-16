@@ -19,7 +19,7 @@ public class LandmineRightclickedProcedure {
 				PacketDistributor.sendToPlayer(serverPlayer, new OpenBlockPickerMessage("placetnt"));
 				PacketDistributor.sendToPlayer(serverPlayer, new RtsCameraMessage(true));
 			}
-			itemstack.shrink(1);
+			UsePowerupTNTRouletteProcedure.execute(entity, itemstack);
 		}
 	}
 }

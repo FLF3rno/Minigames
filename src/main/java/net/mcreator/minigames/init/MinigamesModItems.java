@@ -198,6 +198,7 @@ public class MinigamesModItems {
 	public static final DeferredItem<Item> REPLAY_TNT_ROULETTE;
 	public static final DeferredItem<Item> FEAST_TNT_ROULETTE;
 	public static final DeferredItem<Item> MAGNIFYING_GLASS;
+	public static final DeferredItem<Item> SHIELD_TNT_ROULETTE;
 	static {
 		GAME_COMPASS = register("game_compass", GameCompassItem::new);
 		CROWN_HELMET_HELMET = register("crown_helmet_helmet", CrownHelmetItem.Helmet::new);
@@ -367,6 +368,7 @@ public class MinigamesModItems {
 		REPLAY_TNT_ROULETTE = register("replay_tnt_roulette", ReplayTNTRouletteItem::new);
 		FEAST_TNT_ROULETTE = register("feast_tnt_roulette", FeastTNTRouletteItem::new);
 		MAGNIFYING_GLASS = register("magnifying_glass", MagnifyingGlassItem::new);
+		SHIELD_TNT_ROULETTE = register("shield_tnt_roulette", ShieldTNTRouletteItem::new);
 	}
 
 	// Start of user code block custom items

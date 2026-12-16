@@ -100,7 +100,7 @@ public class CrystalBallRightclickedProcedure {
 					_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("entity.villager.work_cleric")), SoundSource.NEUTRAL, 1, 2, false);
 				}
 			}
-			itemstack.shrink(1);
+			UsePowerupTNTRouletteProcedure.execute(entity, itemstack);
 		}
 	}
 

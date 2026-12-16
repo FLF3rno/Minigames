@@ -33,7 +33,6 @@ public class OnWinCrownHuntProcedure {
 			_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(0, 0, 0), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 					"/worldborder set 50000000");
 		MinigamesModVariables.MapVariables.get(world).ShowTimer = false;
-		MinigamesModVariables.MapVariables.get(world).crownHuntWinDisplay = true;
 		MinigamesModVariables.MapVariables.get(world).CrownHuntInGame = false;
 		MinigamesModVariables.MapVariables.get(world).canGrabCrown = false;
 		MinigamesModVariables.MapVariables.get(world).returnToCastle = false;

@@ -3,10 +3,10 @@ package net.mcreator.minigames.procedures;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,8 +27,8 @@ public class MagnifyingRightclickedProcedure {
 			} else {
 				if (!world.isClientSide() && world.getServer() != null) {
 					for (Entity entityiterator : new ArrayList<>(world.getServer().getPlayerList().getPlayers())) {
-						if (entityiterator == entity) {
-							entity.getData(MinigamesModVariables.PLAYER_VARIABLES).seeEnemyHotbar.add(entityiterator);
+						if (!(entityiterator == entity)) {
+							entity.getData(MinigamesModVariables.PLAYER_VARIABLES).seeEnemyHotbar.add((entityiterator.getStringUUID()));
 							entity.getData(MinigamesModVariables.PLAYER_VARIABLES).markSyncDirty();
 						}
 					}
@@ -40,9 +40,10 @@ public class MagnifyingRightclickedProcedure {
 						_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("item.spyglass.use")), SoundSource.NEUTRAL, 1, 2, false);
 					}
 				}
-				itemstack.shrink(1);
-				if (entity instanceof Player _player)
-					_player.getCooldowns().addCooldown(itemstack, 10);
+				if (world instanceof ServerLevel _level) {
+					_level.getServer().getPlayerList().broadcastSystemMessage(Component.literal((entity.getDisplayName().getString() + " can see every player's Hotbar for 1 turn!")).withColor(0x99ccff), false);
+				}
+				UsePowerupTNTRouletteProcedure.execute(entity, itemstack);
 			}
 		}
 	}

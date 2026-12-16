@@ -1,5 +1,7 @@
 package net.mcreator.minigames.client.gui;
 
+import com.mojang.authlib.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 import net.minecraft.world.level.Level;
@@ -194,6 +196,23 @@ public class MinigameGUISpleefScreen extends AbstractContainerScreen<MinigameGUI
 	@Override
 	protected void containerTick() {
 		super.containerTick();
+		refreshStartButton();
 		this.button_start_normal.visible = HideNoMapsSelectedProcedure.execute(world, entity);
+	}
+
+	private void refreshStartButton() {
+		if (button_start_normal == null) {
+			return;
+		}
+		boolean allowed = canStart();
+		button_start_normal.active = allowed;
+		button_start_normal.setMessage(allowed ? Component.translatable("gui.minigames.minigame_guitnt_roulette.button_start_normal") : Component.literal("Needs 2+ players!").withStyle(style -> style.withColor(0xFF5555)));
+
+	}
+	public static boolean canStart() {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.getConnection() != null)
+			return mc.getConnection().getOnlinePlayers().size() >= 2;
+		return false;
 	}
 }

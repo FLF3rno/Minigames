@@ -34,7 +34,7 @@ public class NextTurnTNTRouletteProcedure {
 						if (entityiterator instanceof LivingEntity _entity) {
 							_entity.getAttribute(Attributes.BLOCK_INTERACTION_RANGE).removeModifier(Identifier.parse("minigames:tntroulette"));
 						}
-						if (!entity.getData(MinigamesModVariables.PLAYER_VARIABLES).seeEnemyHotbar.isEmpty()) {
+						if (!entity.getData(MinigamesModVariables.PLAYER_VARIABLES).spectative && !entity.getData(MinigamesModVariables.PLAYER_VARIABLES).seeEnemyHotbar.isEmpty()) {
 							entity.getData(MinigamesModVariables.PLAYER_VARIABLES).seeEnemyHotbar.clear();
 							entity.getData(MinigamesModVariables.PLAYER_VARIABLES).markSyncDirty();
 						}

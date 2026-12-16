@@ -51,7 +51,7 @@ public class SpawnMapsProcedure {
 						"/execute in minigames:spleef_dimension run summon minigames:spleef_podium_player -962 102 -978 {NoAI:1b,Rotation:[-90F,0F],Dataposition:3}");
 			if (world instanceof ServerLevel _level)
 				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
-						"/execute in minigames:spleef_dimension run forceload add -950 -1000 -925 -968");
+						"/execute in minigames:spleef_dimension run forceload remove -950 -1000 -925 -968");
 			if (world instanceof ServerLevel _level)
 				_level.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, new Vec3(x, y, z), Vec2.ZERO, _level, LevelBasedPermissionSet.OWNER, Component.literal(""), _level.getServer()).withSuppressedOutput(),
 						"/execute in minigames:spleef_dimension run forceload add -100 -100 100 100");

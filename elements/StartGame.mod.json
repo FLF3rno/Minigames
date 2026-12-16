@@ -120,11 +120,11 @@
             "fixedValue": "Achievement"
           },
           "color": {
-            "value": -13027015,
+            "value": -1,
             "falpha": 0.0
           },
-          "hasShadow": false,
-          "x": 183,
+          "hasShadow": true,
+          "x": 184,
           "y": 37,
           "locked": false
         }
@@ -137,11 +137,11 @@
             "fixedValue": "Run"
           },
           "color": {
-            "value": -13027015,
+            "value": -1,
             "falpha": 0.0
           },
-          "hasShadow": false,
-          "x": 204,
+          "hasShadow": true,
+          "x": 205,
           "y": 46,
           "locked": false
         }
@@ -166,10 +166,10 @@
             "fixedValue": "Crown"
           },
           "color": {
-            "value": -12829636,
+            "value": -1,
             "falpha": 0.0
           },
-          "hasShadow": false,
+          "hasShadow": true,
           "x": 116,
           "y": 37,
           "locked": false
@@ -183,10 +183,10 @@
             "fixedValue": "Hunt"
           },
           "color": {
-            "value": -12829636,
+            "value": -1,
             "falpha": 0.0
           },
-          "hasShadow": false,
+          "hasShadow": true,
           "x": 119,
           "y": 46,
           "locked": false
@@ -270,10 +270,10 @@
             "fixedValue": "Spleef"
           },
           "color": {
-            "value": -12829636,
+            "value": -3355444,
             "falpha": 0.0
           },
-          "hasShadow": false,
+          "hasShadow": true,
           "x": 281,
           "y": 38,
           "locked": false
@@ -313,11 +313,11 @@
             "fixedValue": "TNT"
           },
           "color": {
-            "value": -12829636,
+            "value": -1,
             "falpha": 0.0
           },
-          "hasShadow": false,
-          "x": 37,
+          "hasShadow": true,
+          "x": 38,
           "y": 38,
           "locked": false
         }
@@ -330,11 +330,11 @@
             "fixedValue": "Roulette"
           },
           "color": {
-            "value": -12829636,
+            "value": -1,
             "falpha": 0.0
           },
-          "hasShadow": false,
-          "x": 24,
+          "hasShadow": true,
+          "x": 25,
           "y": 47,
           "locked": false
         }
@@ -343,11 +343,11 @@
         "type": "imagebutton",
         "data": {
           "name": "imagebutton_tntrouletteicon",
-          "image": "tntrouletteicon.png",
-          "hoveredImage": "tntrouletteicon_selected.png",
+          "image": "tnt_roulette_tnt.png",
+          "hoveredImage": "tnt_roulette_tntselected.png",
           "onClick": "SelectTNTRoulette",
-          "x": 27,
-          "y": 71,
+          "x": 22,
+          "y": 67,
           "locked": false
         }
       },
@@ -358,10 +358,10 @@
           "text": {
             "fixedValue": "Deduce and avoid hidden TNT blocks on a grid to win"
           },
-          "width": 39,
-          "height": 40,
-          "x": 26,
-          "y": 71,
+          "width": 44,
+          "height": 49,
+          "x": 24,
+          "y": 67,
           "locked": false
         }
       }

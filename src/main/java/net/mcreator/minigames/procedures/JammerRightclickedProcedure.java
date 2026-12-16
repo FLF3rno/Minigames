@@ -19,7 +19,7 @@ public class JammerRightclickedProcedure {
 				PacketDistributor.sendToPlayer(serverPlayer, new OpenBlockPickerMessage("jammer"));
 				PacketDistributor.sendToPlayer(serverPlayer, new RtsCameraMessage(true));
 			}
-			itemstack.shrink(1);
+			UsePowerupTNTRouletteProcedure.execute(entity, itemstack);
 		}
 	}
 }

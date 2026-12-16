@@ -572,7 +572,7 @@
   "gui.minigames.minigame_guitnt_roulette.powerup_prefix": "",
   "gui.minigames.minigame_guitnt_roulette.playerhp_prefix": "",
   "gui.minigames.minigame_guitnt_roulette.tntblocks_prefix": "",
-  "gui.minigames.minigame_guitnt_roulette.tooltip_grids_height": "Grid's height",
+  "gui.minigames.minigame_guitnt_roulette.tooltip_grids_height": "Grid's size",
   "gui.minigames.minigame_guitnt_roulette.gridlength_suffix": "",
   "item.minigames.replay_tnt_roulette": "Play Again",
   "item.minigames.replay_tnt_roulette.description_0": "Replay TNT Roulette with the same settings",
@@ -585,5 +585,13 @@
   "item.minigames.magnifying_glass.description_0": "§6§lRIGHT CLICK TO USE",
   "item.minigames.magnifying_glass.description_3": "Reveal every player's items for a turn",
   "item.minigames.magnifying_glass.description_2": "§6Investigate",
-  "item.minigames.magnifying_glass": "Magnifying Glass"
+  "item.minigames.magnifying_glass": "Magnifying Glass",
+  "item.minigames.shield_tnt_roulette.description_0": "§6§lRIGHT CLICK TO USE",
+  "item.minigames.shield_tnt_roulette": "Shield",
+  "item.minigames.shield_tnt_roulette.description_2": "§6Protect",
+  "item.minigames.shield_tnt_roulette.description_1": "",
+  "item.minigames.shield_tnt_roulette.description_3": "Gain 1 , which acts as a heart",
+  "item.minigames.shield_tnt_roulette.description_6": "After 1 turn, 1  disappears",
+  "item.minigames.shield_tnt_roulette.description_5": "§6Expire",
+  "item.minigames.shield_tnt_roulette.description_4": ""
 }

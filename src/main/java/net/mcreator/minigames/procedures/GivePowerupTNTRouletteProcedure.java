@@ -17,6 +17,7 @@ public class GivePowerupTNTRouletteProcedure {
 	public static void execute(LevelAccessor world, Entity entity, double amount) {
 		if (entity == null)
 			return;
+		ItemStack chosenPower = ItemStack.EMPTY;
 		if (!world.isClientSide()) {
 			{
 				MinigamesModVariables.PlayerVariables _vars = entity.getData(MinigamesModVariables.PLAYER_VARIABLES);
@@ -29,9 +30,10 @@ public class GivePowerupTNTRouletteProcedure {
 					_vars.TNTRoulettePowerupProgress = entity.getData(MinigamesModVariables.PLAYER_VARIABLES).TNTRoulettePowerupProgress - MinigamesModVariables.MapVariables.get(world).TNTRoulettePowerupRequiredProgress;
 					_vars.markSyncDirty();
 				}
+				chosenPower = new ItemStack((BuiltInRegistries.ITEM.getRandomElementOf(ItemTags.create(Identifier.parse("minigames:tnt_roulette")), RandomSource.create()).orElseGet(() -> BuiltInRegistries.ITEM.wrapAsHolder(Items.AIR)).value()))
+						.copy();
 				if (entity instanceof Player _player) {
-					ItemStack _setstack = new ItemStack(
-							(BuiltInRegistries.ITEM.getRandomElementOf(ItemTags.create(Identifier.parse("minigames:tnt_roulette")), RandomSource.create()).orElseGet(() -> BuiltInRegistries.ITEM.wrapAsHolder(Items.AIR)).value())).copy();
+					ItemStack _setstack = chosenPower.copy();
 					_setstack.setCount(1);
 					_player.getInventory().placeItemBackInInventory(_setstack, Prediction.SERVER_ONLY);
 				}

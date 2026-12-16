@@ -22,7 +22,7 @@ public class MinesweeperMinesProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, BlockState blockstate, Entity entity) {
 		if (entity == null)
 			return;
-		Vec3 pos = Vec3.ZERO;
+		Vec3 pos;
 		if (MinigamesModVariables.MapVariables.get(world).playingTNTRoulette) {
 			if (blockstate.getBlock() == MinigamesModBlocks.ROULETTE_GRID.get()) {
 				if (entity instanceof ServerPlayer livEnt) {
@@ -31,11 +31,8 @@ public class MinesweeperMinesProcedure {
 							|| (getPropertyByName(blockstate, "gridstate") instanceof EnumProperty _getep7 ? blockstate.getValue(_getep7).toString() : "").equals("mined_none")
 							|| (getPropertyByName(blockstate, "gridstate") instanceof EnumProperty _getep9 ? blockstate.getValue(_getep9).toString() : "").equals("mined_powerup")) {
 						pos = new Vec3(x, y, z);
-						if (world instanceof ServerLevel _level) {
-							livEnt.getMainHandItem().hurtAndBreak(1, _level, null, _stkprov -> {
-							});
-						}
 						PacketDistributor.sendToPlayer(livEnt, new DisplayBlockOverlayMessage(BlockPos.containing(pos), ReturnAdjacentTNTProcedure.execute(world, pos)));
+						UsePowerupTNTRouletteProcedure.execute(entity, livEnt.getMainHandItem());
 					}
 				}
 			}

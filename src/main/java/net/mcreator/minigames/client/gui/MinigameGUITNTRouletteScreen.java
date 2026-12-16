@@ -30,18 +30,20 @@ public class MinigameGUITNTRouletteScreen extends AbstractContainerScreen<Miniga
 	private Button button_start_normal;
 	private ImageButton imagebutton_compass_16;
 	private ImageButton imagebutton_bucket;
-	private ExtendedSlider tntblocks;
-	private ExtendedSlider powerup;
-	private ExtendedSlider gridheight;
-	private ExtendedSlider gridlength;
-	private ExtendedSlider itemeveryblock;
-	private ExtendedSlider playerhp;
+	private static ExtendedSlider tntblocks;
+	private static ExtendedSlider powerup;
+	private static ExtendedSlider gridheight;
+	private static ExtendedSlider itemeveryblock;
+	private static ExtendedSlider playerhp;
 	private static final Identifier IMAGE_0 = Identifier.parse("minigames:textures/screens/tntwindow.png");
-	private static final Identifier IMAGE_1 = Identifier.parse("minigames:textures/screens/diamond_sword.png");
-	private static final Identifier IMAGE_2 = Identifier.parse("minigames:textures/screens/crown.png");
+	private static final Identifier IMAGE_1 = Identifier.parse("minigames:textures/screens/tntroulette_crystal_ball.png");
+	private static final Identifier IMAGE_2 = Identifier.parse("minigames:textures/screens/tnt_roulette_grid.png");
 	private static final Identifier IMAGE_3 = Identifier.parse("minigames:textures/screens/halfextraslot.png");
 	private static final Identifier IMAGE_4 = Identifier.parse("minigames:textures/screens/halfextraslot.png");
 	private static final Identifier IMAGE_5 = Identifier.parse("minigames:textures/screens/health_boost.png");
+	private static final Identifier IMAGE_6 = Identifier.parse("minigames:textures/screens/tnt_roulette_gridblock.png");
+	private static final Identifier IMAGE_7 = Identifier.parse("minigames:textures/screens/tnt_roulette_powerup.png");
+	private static final Identifier IMAGE_8 = Identifier.parse("minigames:textures/screens/tnt_roulette_tntsmall.png");
 
 	public MinigameGUITNTRouletteScreen(MinigameGUITNTRouletteMenu container, Inventory inventory, Component title) {
 		super(container, inventory, title, 176, 166);
@@ -62,8 +64,6 @@ public class MinigameGUITNTRouletteScreen extends AbstractContainerScreen<Miniga
 				powerup.setValue(n.doubleValue());
 			else if (name.equals("gridheight"))
 				gridheight.setValue(n.doubleValue());
-			else if (name.equals("gridlength"))
-				gridlength.setValue(n.doubleValue());
 			else if (name.equals("itemeveryblock"))
 				itemeveryblock.setValue(n.doubleValue());
 			else if (name.equals("playerhp"))
@@ -74,23 +74,20 @@ public class MinigameGUITNTRouletteScreen extends AbstractContainerScreen<Miniga
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-		if (mouseX > leftPos + 65 && mouseX < leftPos + 114 && mouseY > topPos + 10 && mouseY < topPos + 55) {
+		if (mouseX > leftPos + 62 && mouseX < leftPos + 116 && mouseY > topPos + 10 && mouseY < topPos + 62) {
 			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.minigames.minigame_guitnt_roulette.tooltip_night_vision"), mouseX, mouseY);
 		}
-		if (mouseX > leftPos + 158 && mouseX < leftPos + 211 && mouseY > topPos + 37 && mouseY < topPos + 107) {
+		if (mouseX > leftPos + 154 && mouseX < leftPos + 210 && mouseY > topPos + 31 && mouseY < topPos + 109) {
 			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.minigames.minigame_guitnt_roulette.tooltip_health_amount"), mouseX, mouseY);
 		}
-		if (mouseX > leftPos + 63 && mouseX < leftPos + 117 && mouseY > topPos + 56 && mouseY < topPos + 83) {
+		if (mouseX > leftPos + 72 && mouseX < leftPos + 126 && mouseY > topPos + 66 && mouseY < topPos + 93) {
 			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.minigames.minigame_guitnt_roulette.tooltip_tnt_blocks_in_the_game"), mouseX, mouseY);
 		}
-		if (mouseX > leftPos + 63 && mouseX < leftPos + 119 && mouseY > topPos + 83 && mouseY < topPos + 108) {
+		if (mouseX > leftPos + 72 && mouseX < leftPos + 128 && mouseY > topPos + 92 && mouseY < topPos + 117) {
 			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.minigames.minigame_guitnt_roulette.tooltip_powerup_blocks_in_the_grid"), mouseX, mouseY);
 		}
-		if (mouseX > leftPos + 61 && mouseX < leftPos + 116 && mouseY > topPos + 108 && mouseY < topPos + 129) {
+		if (mouseX > leftPos + 71 && mouseX < leftPos + 126 && mouseY > topPos + 118 && mouseY < topPos + 139) {
 			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.minigames.minigame_guitnt_roulette.tooltip_grids_height"), mouseX, mouseY);
-		}
-		if (mouseX > leftPos + 62 && mouseX < leftPos + 116 && mouseY > topPos + 130 && mouseY < topPos + 152) {
-			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.minigames.minigame_guitnt_roulette.tooltip_grids_length"), mouseX, mouseY);
 		}
 		if (mouseX > leftPos + -43 && mouseX < leftPos + 18 && mouseY > topPos + 32 && mouseY < topPos + 117) {
 			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.minigames.minigame_guitnt_roulette.tooltip_number_of_hits_any_player_can_ta"), mouseX, mouseY);
@@ -102,11 +99,14 @@ public class MinigameGUITNTRouletteScreen extends AbstractContainerScreen<Miniga
 	public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_0, this.leftPos + -102, this.topPos + -29, 0, 0, 384, 384, 384, 384);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 158, this.topPos + 36, 0, 0, 48, 48, 48, 48);
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 63, this.topPos + 10, 0, 0, 48, 48, 48, 48);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_1, this.leftPos + 160, this.topPos + 35, 0, 0, 48, 48, 48, 48);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_2, this.leftPos + 64, this.topPos + 11, 0, 0, 51, 50, 51, 50);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_3, this.leftPos + -96, this.topPos + 168, 0, 0, 41, 51, 41, 51);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_4, this.leftPos + 231, this.topPos + 168, 0, 0, 41, 51, 41, 51);
 		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_5, this.leftPos + -34, this.topPos + 38, 0, 0, 46, 46, 46, 46);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_6, this.leftPos + 49, this.topPos + 120, 0, 0, 16, 16, 16, 16);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_7, this.leftPos + 54, this.topPos + 96, 0, 0, 16, 16, 16, 16);
+		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, IMAGE_8, this.leftPos + 54, this.topPos + 72, 0, 0, 16, 16, 16, 16);
 	}
 
 	@Override
@@ -127,24 +127,21 @@ public class MinigameGUITNTRouletteScreen extends AbstractContainerScreen<Miniga
 	@Override
 	public void init() {
 		super.init();
-		button_start_normal = Button.builder(Component.translatable("gui.minigames.minigame_guitnt_roulette.button_start_normal"), e -> {
+		Component buttonText = canStart() ? Component.translatable("gui.minigames.minigame_guitnt_roulette.button_start_normal") : Component.literal("Can't fit everything!").withStyle(style -> style.withColor(0xFF5555));;
+		button_start_normal = Button.builder(buttonText, e -> {
 			int x = MinigameGUITNTRouletteScreen.this.x;
 			int y = MinigameGUITNTRouletteScreen.this.y;
-			if (true) {
-				ClientPacketDistributor.sendToServer(new MinigameGUITNTRouletteButtonMessage(0, x, y, z));
-				MinigameGUITNTRouletteButtonMessage.handleButtonAction(entity, 0, x, y, z);
-			}
-		}).bounds(this.leftPos + 38, this.topPos + 163, 98, 20).build();
+            ClientPacketDistributor.sendToServer(new MinigameGUITNTRouletteButtonMessage(0, x, y, z));
+            MinigameGUITNTRouletteButtonMessage.handleButtonAction(entity, 0, x, y, z);
+        }).bounds(this.leftPos + 38, this.topPos + 163, 98, 20).build();
 		this.addRenderableWidget(button_start_normal);
 		imagebutton_compass_16 = new ImageButton(this.leftPos + -94, this.topPos + 182, 36, 36, new WidgetSprites(Identifier.parse("minigames:textures/screens/compass_16.png"), Identifier.parse("minigames:textures/screens/selectedgamecompass.png")),
 				e -> {
 					int x = MinigameGUITNTRouletteScreen.this.x;
 					int y = MinigameGUITNTRouletteScreen.this.y;
-					if (true) {
-						ClientPacketDistributor.sendToServer(new MinigameGUITNTRouletteButtonMessage(1, x, y, z));
-						MinigameGUITNTRouletteButtonMessage.handleButtonAction(entity, 1, x, y, z);
-					}
-				}) {
+                    ClientPacketDistributor.sendToServer(new MinigameGUITNTRouletteButtonMessage(1, x, y, z));
+                    MinigameGUITNTRouletteButtonMessage.handleButtonAction(entity, 1, x, y, z);
+                }) {
 			@Override
 			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
 				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
@@ -154,67 +151,66 @@ public class MinigameGUITNTRouletteScreen extends AbstractContainerScreen<Miniga
 		imagebutton_bucket = new ImageButton(this.leftPos + 235, this.topPos + 182, 32, 32, new WidgetSprites(Identifier.parse("minigames:textures/screens/bucket.png"), Identifier.parse("minigames:textures/screens/selectcolor.png")), e -> {
 			int x = MinigameGUITNTRouletteScreen.this.x;
 			int y = MinigameGUITNTRouletteScreen.this.y;
-			if (true) {
-				ClientPacketDistributor.sendToServer(new MinigameGUITNTRouletteButtonMessage(2, x, y, z));
-				MinigameGUITNTRouletteButtonMessage.handleButtonAction(entity, 2, x, y, z);
-			}
-		}) {
+            ClientPacketDistributor.sendToServer(new MinigameGUITNTRouletteButtonMessage(2, x, y, z));
+            MinigameGUITNTRouletteButtonMessage.handleButtonAction(entity, 2, x, y, z);
+
+        }) {
 			@Override
 			public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
 				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, sprites.get(isActive(), isHoveredOrFocused()), getX(), getY(), 0, 0, width, height, width, height);
+
 			}
+
 		};
+		refreshStartButton();
 		this.addRenderableWidget(imagebutton_bucket);
-		tntblocks = new ExtendedSlider(this.leftPos + 67, this.topPos + 58, 45, 20, Component.translatable("gui.minigames.minigame_guitnt_roulette.tntblocks_prefix"), Component.translatable("gui.minigames.minigame_guitnt_roulette.tntblocks_suffix"),
-				1, 10, 3, 1, 0, true) {
+		tntblocks = new ExtendedSlider(this.leftPos + 75, this.topPos + 70, 45, 20, Component.translatable("gui.minigames.minigame_guitnt_roulette.tntblocks_prefix"), Component.translatable("gui.minigames.minigame_guitnt_roulette.tntblocks_suffix"),
+				1, 7, 3, 1, 0, true) {
 			@Override
 			protected void applyValue() {
-				if (!menuStateUpdateActive)
+				if (!menuStateUpdateActive) {
 					menu.sendMenuStateUpdate(entity, 2, "tntblocks", this.getValue(), false);
+					refreshStartButton();
+				}
 			}
 		};
 		this.addRenderableWidget(tntblocks);
 		if (!menuStateUpdateActive)
 			menu.sendMenuStateUpdate(entity, 2, "tntblocks", tntblocks.getValue(), false);
-		powerup = new ExtendedSlider(this.leftPos + 67, this.topPos + 84, 45, 20, Component.translatable("gui.minigames.minigame_guitnt_roulette.powerup_prefix"), Component.translatable("gui.minigames.minigame_guitnt_roulette.powerup_suffix"), 0, 10,
+		powerup = new ExtendedSlider(this.leftPos + 75, this.topPos + 94, 45, 20, Component.translatable("gui.minigames.minigame_guitnt_roulette.powerup_prefix"), Component.translatable("gui.minigames.minigame_guitnt_roulette.powerup_suffix"), 0, 7,
 				4, 1, 0, true) {
 			@Override
 			protected void applyValue() {
-				if (!menuStateUpdateActive)
+				if (!menuStateUpdateActive) {
 					menu.sendMenuStateUpdate(entity, 2, "powerup", this.getValue(), false);
+					refreshStartButton();
+				}
 			}
 		};
 		this.addRenderableWidget(powerup);
 		if (!menuStateUpdateActive)
 			menu.sendMenuStateUpdate(entity, 2, "powerup", powerup.getValue(), false);
-		gridheight = new ExtendedSlider(this.leftPos + 64, this.topPos + 108, 50, 20, Component.translatable("gui.minigames.minigame_guitnt_roulette.gridheight_prefix"),
-				Component.translatable("gui.minigames.minigame_guitnt_roulette.gridheight_suffix"), 0, 25, 6, 1, 0, true) {
+		gridheight = new ExtendedSlider(this.leftPos + 72, this.topPos + 118, 50, 20, Component.translatable("gui.minigames.minigame_guitnt_roulette.gridheight_prefix"),
+				Component.translatable("gui.minigames.minigame_guitnt_roulette.gridheight_suffix"), 3, 13, 6, 1, 0, true) {
 			@Override
 			protected void applyValue() {
-				if (!menuStateUpdateActive)
+				if (!menuStateUpdateActive) {
 					menu.sendMenuStateUpdate(entity, 2, "gridheight", this.getValue(), false);
+					refreshStartButton();
+				}
 			}
 		};
 		this.addRenderableWidget(gridheight);
 		if (!menuStateUpdateActive)
 			menu.sendMenuStateUpdate(entity, 2, "gridheight", gridheight.getValue(), false);
-		gridlength = new ExtendedSlider(this.leftPos + 64, this.topPos + 132, 50, 20, Component.translatable("gui.minigames.minigame_guitnt_roulette.gridlength_prefix"),
-				Component.translatable("gui.minigames.minigame_guitnt_roulette.gridlength_suffix"), 0, 25, 7, 1, 0, true) {
-			@Override
-			protected void applyValue() {
-				if (!menuStateUpdateActive)
-					menu.sendMenuStateUpdate(entity, 2, "gridlength", this.getValue(), false);
-			}
-		};
-		this.addRenderableWidget(gridlength);
-		if (!menuStateUpdateActive)
-			menu.sendMenuStateUpdate(entity, 2, "gridlength", gridlength.getValue(), false);
-		itemeveryblock = new ExtendedSlider(this.leftPos + 158, this.topPos + 83, 50, 20, Component.translatable("gui.minigames.minigame_guitnt_roulette.itemeveryblock_prefix"),
+		itemeveryblock = new ExtendedSlider(this.leftPos + 158, this.topPos + 88, 50, 20, Component.translatable("gui.minigames.minigame_guitnt_roulette.itemeveryblock_prefix"),
 				Component.translatable("gui.minigames.minigame_guitnt_roulette.itemeveryblock_suffix"), 1, 7, 2, 1, 0, true) {
 			@Override
 			protected void applyValue() {
-				if (!menuStateUpdateActive)
+				if (!menuStateUpdateActive) {
 					menu.sendMenuStateUpdate(entity, 2, "itemeveryblock", this.getValue(), false);
+					refreshStartButton();
+				}
 			}
 		};
 		this.addRenderableWidget(itemeveryblock);
@@ -232,4 +228,28 @@ public class MinigameGUITNTRouletteScreen extends AbstractContainerScreen<Miniga
 		if (!menuStateUpdateActive)
 			menu.sendMenuStateUpdate(entity, 2, "playerhp", playerhp.getValue(), false);
 	}
+	private void refreshStartButton() {
+		if (button_start_normal == null) {
+			return;
+		}
+		boolean allowed = canStart();
+		button_start_normal.active = allowed;
+		button_start_normal.setMessage(allowed ? Component.translatable("gui.minigames.minigame_guitnt_roulette.button_start_normal") : Component.literal("Can't fit everything!").withStyle(style -> style.withColor(0xFF5555)));
+	}
+	public static boolean canStart() {
+		if (gridheight == null || powerup == null || tntblocks == null) {
+			return true;
+		}
+		int grid = (int) Math.round(gridheight.getValue());
+		int totalCells = grid * grid - 4;
+		int maxPerType = (totalCells + 1) / 2;
+		int tnt = (int) Math.round(tntblocks.getValue());
+		int pow = (int) Math.round(powerup.getValue());
+		return tnt >= 0 && pow >= 0
+				&& tnt <= maxPerType
+				&& pow <= maxPerType
+				&& (tnt + pow) <= totalCells;
+	}
+
+
 }

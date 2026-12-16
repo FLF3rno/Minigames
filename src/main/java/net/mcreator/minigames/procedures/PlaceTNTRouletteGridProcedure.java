@@ -1,5 +1,9 @@
 package net.mcreator.minigames.procedures;
 
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.LevelAccessor;
@@ -9,98 +13,108 @@ import net.minecraft.core.BlockPos;
 
 import net.mcreator.minigames.network.MinigamesModVariables;
 import net.mcreator.minigames.init.MinigamesModBlocks;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import org.joml.Vector3d;
+
+import java.util.List;
 
 public class PlaceTNTRouletteGridProcedure {
 	public static void execute(LevelAccessor world) {
-		double tnts = 0;
-		double powerup = 0;
-		double GridLenght = 0;
-		double GridHeight = 0;
-		double placed = 0;
-		double specials = 0;
-		double currentID = 0;
-		double column = 0;
-		double row = 0;
-		MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.clear();
-		MinigamesModVariables.MapVariables.get(world).FoundTNT = 0;
-		MinigamesModVariables.MapVariables.get(world).markSyncDirty();
-		tnts = MinigamesModVariables.MapVariables.get(world).TNTamountTNTRoulette;
-		powerup = MinigamesModVariables.MapVariables.get(world).PowerupAmountTNTRoulette;
-		GridHeight = MinigamesModVariables.MapVariables.get(world).TNTRouletteGridHeight;
-		GridLenght = MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength;
-		specials = tnts + powerup;
-		for (int _i1 = 0; _i1 < (int) (GridHeight * GridLenght); _i1++) {
-			MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.add("none");
-			MinigamesModVariables.MapVariables.get(world).markSyncDirty();
+        double currentID;
+		double column;
+		double row;
+
+		MinigamesModVariables.MapVariables minigamesModVariables = MinigamesModVariables.MapVariables.get(world);
+		DisplayBlockOverlayClientProcedure.overlays.clear();
+		minigamesModVariables.TNTRouletteGrid.clear();
+		minigamesModVariables.FoundTNT = 0;
+		minigamesModVariables.markSyncDirty();
+
+		double tnts = minigamesModVariables.TNTamountTNTRoulette;
+		double powerup = minigamesModVariables.PowerupAmountTNTRoulette;
+		double GridHeight = minigamesModVariables.TNTRouletteGridHeight;
+		double GridLenght = minigamesModVariables.TNTRouletteGridLength;
+		Vector3d offset = new Vector3d((GridHeight / 2 - 1.5) * -1, 0, (GridLenght / 2 - 1.5) * -1);
+        if (world instanceof ServerLevel _serverworld) {
+			StructureTemplate template = _serverworld.getStructureTemplateManager().getOrCreate(Identifier.fromNamespaceAndPath("minigames", "tnt_roulette_board"));
+            template.placeInWorld(_serverworld, new BlockPos(-8, 80, -8), new BlockPos(-8, 80, -8), new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.getRandom(), 3);
+        }
+
+		for (int i = 0; i < (int) (GridHeight * GridLenght); i++) {
+			minigamesModVariables.TNTRouletteGrid.add("none");
 		}
-		placed = 0;
+		minigamesModVariables.markSyncDirty();
+
+		double placed = 0;
 		while (tnts > placed) {
 			column = Mth.nextInt(RandomSource.create(), 0, (int) (GridHeight - 1));
 			row = Mth.nextInt(RandomSource.create(), 0, (int) (GridLenght - 1));
 			currentID = row + column * GridLenght;
-			if (!((MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) currentID) instanceof String _str3 ? _str3 : "").equals("none"))) {
+			if (hasAdjacentType(minigamesModVariables.TNTRouletteGrid, (int) row, (int) column, (int) GridHeight, (int) GridLenght, (int) currentID, "tnt")) {
 				continue;
 			}
-			if (!(column == 0) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID - GridLenght)) instanceof String _str4 ? _str4 : "").equals("tnt")) {
-				continue;
-			}
-			if (!(column == GridHeight - 1) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID + GridLenght)) instanceof String _str5 ? _str5 : "").equals("tnt")) {
-				continue;
-			}
-			if (!(row == 0) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID - 1)) instanceof String _str6 ? _str6 : "").equals("tnt")) {
-				continue;
-			}
-			if (!(row == GridLenght - 1) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID + 1)) instanceof String _str7 ? _str7 : "").equals("tnt")) {
-				continue;
-			}
+
 			placed = placed + 1;
-			MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.set((int) currentID, "tnt");
-			MinigamesModVariables.MapVariables.get(world).markSyncDirty();
+			minigamesModVariables.TNTRouletteGrid.set((int) currentID, "tnt");
 		}
+		minigamesModVariables.markSyncDirty();
+
 		placed = 0;
+		RandomSource random = RandomSource.create();
 		while (powerup > placed) {
-			column = Mth.nextInt(RandomSource.create(), 0, (int) (GridHeight - 1));
-			row = Mth.nextInt(RandomSource.create(), 0, (int) (GridLenght - 1));
+			column = Mth.nextInt(random, 0, (int) (GridHeight - 1));
+			row = Mth.nextInt(random, 0, (int) (GridLenght - 1));
 			currentID = row + column * GridLenght;
-			if (!((MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) currentID) instanceof String _str11 ? _str11 : "").equals("none"))) {
-				continue;
-			}
-			if (!(column == 0) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID - GridLenght)) instanceof String _str12 ? _str12 : "").equals("powerup")) {
-				continue;
-			}
-			if (!(column == GridHeight - 1) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID + GridLenght)) instanceof String _str13 ? _str13 : "").equals("powerup")) {
-				continue;
-			}
-			if (!(row == 0) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID - 1)) instanceof String _str14 ? _str14 : "").equals("powerup")) {
-				continue;
-			}
-			if (!(row == GridLenght - 1) && (MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) (currentID + 1)) instanceof String _str15 ? _str15 : "").equals("powerup")) {
+			if (hasAdjacentType(minigamesModVariables.TNTRouletteGrid, (int) row, (int) column, (int) GridHeight, (int) GridLenght, (int) currentID, "powerup")) {
 				continue;
 			}
 			placed = placed + 1;
-			MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.set((int) currentID, "powerup");
-			MinigamesModVariables.MapVariables.get(world).markSyncDirty();
+			minigamesModVariables.TNTRouletteGrid.set((int) currentID, "powerup");
 		}
-		for (int index = 0; index < (int) ((MinigamesModVariables.MapVariables.get(world).TNTRouletteGridHeight * MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength)); index++) {
-			world.setBlock(BlockPos.containing(Math.floor(index / MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength), 80, index % MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength),
+		minigamesModVariables.markSyncDirty();
+
+		for (int i = 0; i < Mth.floor((GridHeight * GridLenght)); i++) {
+
+
+			world.setBlock(BlockPos.containing(Mth.floor(i / GridLenght) + offset.x, 80, i % GridLenght + offset.z),
 					MinigamesModBlocks.ROULETTE_GRID.get().defaultBlockState(), 3);
-			if ((MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) index) instanceof String _str21 ? _str21 : "").equals("tnt")) {
+
+			BlockPos pos = BlockPos.containing(Mth.floor(i / GridLenght) + offset.x, 80, i % GridLenght + offset.z);
+			BlockState blockState = world.getBlockState(pos);
+
+			if ((minigamesModVariables.TNTRouletteGrid.get(i) instanceof String string ? string : "").equals("tnt")) {
 				{
-					String _value = "tnt";
-					BlockPos _pos = BlockPos.containing(Math.floor(index / MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength), 80, index % MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength);
-					BlockState _bs = world.getBlockState(_pos);
-					if (_bs.getBlock().getStateDefinition().getProperty("gridstate") instanceof EnumProperty _enumProp && _enumProp.getValue(_value).isPresent())
-						world.setBlock(_pos, _bs.setValue(_enumProp, (Enum) _enumProp.getValue(_value).get()), 3);
+					if (blockState.getBlock().getStateDefinition().getProperty("gridstate") instanceof EnumProperty _enumProp && _enumProp.getValue("tnt").isPresent())
+						world.setBlock(pos, blockState.setValue(_enumProp, (Enum) _enumProp.getValue("tnt").get()), 3);
 				}
-			} else if ((MinigamesModVariables.MapVariables.get(world).TNTRouletteGrid.get((int) index) instanceof String _str26 ? _str26 : "").equals("powerup")) {
+			} else if ((minigamesModVariables.TNTRouletteGrid.get(i) instanceof String string ? string : "").equals("powerup")) {
 				{
-					String _value = "powerup";
-					BlockPos _pos = BlockPos.containing(Math.floor(index / MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength), 80, index % MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength);
-					BlockState _bs = world.getBlockState(_pos);
-					if (_bs.getBlock().getStateDefinition().getProperty("gridstate") instanceof EnumProperty _enumProp && _enumProp.getValue(_value).isPresent())
-						world.setBlock(_pos, _bs.setValue(_enumProp, (Enum) _enumProp.getValue(_value).get()), 3);
+					if (blockState.getBlock().getStateDefinition().getProperty("gridstate") instanceof EnumProperty _enumProp && _enumProp.getValue("powerup").isPresent())
+						world.setBlock(pos, blockState.setValue(_enumProp, (Enum) _enumProp.getValue("powerup").get()), 3);
 				}
 			}
 		}
 	}
+
+	private static String getCell(List<?> grid, int index) {
+		return (index >= 0 && index < grid.size() && grid.get(index) instanceof String s) ? s : "";
+	}
+
+	private static boolean hasAdjacentType(List<?> grid, int row, int col, int rows, int cols, int id, String target) {
+		if (!"none".equals(getCell(grid, id))) {
+			return true;
+		}
+		if (col > 0 && target.equals(getCell(grid, id - cols))) {
+			return true;
+		}
+		if (col < rows - 1 && target.equals(getCell(grid, id + cols))) {
+			return true;
+		}
+		if (row > 0 && target.equals(getCell(grid, id - 1))) {
+			return true;
+		}
+        return row < cols - 1 && target.equals(getCell(grid, id + 1));
+    }
+
 }

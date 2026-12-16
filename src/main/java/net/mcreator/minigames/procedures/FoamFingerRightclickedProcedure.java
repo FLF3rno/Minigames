@@ -29,7 +29,6 @@ public class FoamFingerRightclickedProcedure {
 					MinigamesModVariables.MapVariables.get(world).TNTRouletteTurn = MinigamesModVariables.MapVariables.get(world).TNTRouletteTurnOrder.indexOf((ReturnHoveredTeammateProcedure.execute(world, entity).getStringUUID()));
 					MinigamesModVariables.MapVariables.get(world).extraTurn = 1;
 					MinigamesModVariables.MapVariables.get(world).markSyncDirty();
-					itemstack.shrink(1);
 					if (world instanceof Level _level) {
 						if (!_level.isClientSide()) {
 							_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse("minigames:party_explode")), SoundSource.PLAYERS, 1, 1);
@@ -55,6 +54,7 @@ public class FoamFingerRightclickedProcedure {
 							}
 						}
 					}
+					UsePowerupTNTRouletteProcedure.execute(entity, itemstack);
 				}
 			} else {
 				if (entity instanceof ServerPlayer _player)

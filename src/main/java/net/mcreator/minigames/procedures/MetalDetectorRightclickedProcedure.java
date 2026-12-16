@@ -19,7 +19,7 @@ public class MetalDetectorRightclickedProcedure {
 				PacketDistributor.sendToPlayer(serverPlayer, new OpenBlockPickerMessage("metal_detector"));
 				PacketDistributor.sendToPlayer(serverPlayer, new RtsCameraMessage(true));
 			}
-			itemstack.shrink(1);
+			UsePowerupTNTRouletteProcedure.execute(entity, itemstack);
 		}
 	}
 }

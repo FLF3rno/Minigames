@@ -119,13 +119,14 @@ public abstract class EnemyInfoRendererMixin<AvatarlikeEntity extends Avatar & C
 			return;
 		}
 		Player viewer = Minecraft.getInstance().player;
-		if (viewer == null || target == viewer || target.isSpectator() || target.getData(MinigamesModVariables.PLAYER_VARIABLES).spectative) {
+		if (viewer == null || target == viewer || Minecraft.getInstance().gui.hud.isHidden() || target.isSpectator() || target.getData(MinigamesModVariables.PLAYER_VARIABLES).spectative) {
 			return;
 		}
 
 		MinigamesModVariables.PlayerVariables viewerVars = viewer.getData(MinigamesModVariables.PLAYER_VARIABLES);
 		boolean showHp = minigames$containsPlayer(viewerVars.seeEnemyHP, target);
 		boolean showHotbar = minigames$containsPlayer(viewerVars.seeEnemyHotbar, target);
+
 		if (!showHp && !showHotbar) {
 			return;
 		}
@@ -210,14 +211,18 @@ public abstract class EnemyInfoRendererMixin<AvatarlikeEntity extends Avatar & C
 			float startX = -hotbarWidth / 2.0F;
 			float hotbarTopY = currentBottomY - slotSize;
 
+			//background
 			submitNodeCollector.submitTextBackground(poseStack, startX, hotbarTopY, startX + hotbarWidth, currentBottomY, 0x66000000, Font.DisplayMode.NORMAL, light);
 
+
+			poseStack.pushPose();
+			poseStack.translate(0.0F, 0.0F, 0.05F);
 			ItemStackRenderState[] itemStates = infoState.minigames_enemyHotbarItems();
 			int[] counts = infoState.minigames_enemyHotbarCounts();
 			for (int i = 0; i < slotCount; i++) {
 				float sx = startX + i * slotSize;
 				if (i == selectedSlot) {
-					submitNodeCollector.submitTextBackground(poseStack, sx, hotbarTopY, sx + slotSize, currentBottomY, 0x44FFFFFF, Font.DisplayMode.NORMAL, light);
+					submitNodeCollector.submitTextBackground(poseStack, sx + 1.0F, hotbarTopY + 1.0F, sx + slotSize - 1.0F, currentBottomY - 1.0F, 0x44FFFFFF, Font.DisplayMode.NORMAL, light);
 					submitNodeCollector.submitTextBackground(poseStack, sx, hotbarTopY, sx + slotSize, hotbarTopY + 1.0F, 0xFFFFFFFF, Font.DisplayMode.NORMAL, light);
 					submitNodeCollector.submitTextBackground(poseStack, sx, currentBottomY - 1.0F, sx + slotSize, currentBottomY, 0xFFFFFFFF, Font.DisplayMode.NORMAL, light);
 					submitNodeCollector.submitTextBackground(poseStack, sx, hotbarTopY + 1.0F, sx + 1.0F, currentBottomY - 1.0F, 0xFFFFFFFF, Font.DisplayMode.NORMAL, light);
@@ -229,9 +234,10 @@ public abstract class EnemyInfoRendererMixin<AvatarlikeEntity extends Avatar & C
 				if (!itemStates[i].isEmpty()) {
 					poseStack.pushPose();
 					poseStack.translate(sx + 9.0F, hotbarTopY + 9.0F, 1.0F);
-					poseStack.scale(14.0F, -14.0F, 0.5F);
+					poseStack.scale(16.0F, -16.0F, 0.05F);
 					itemStates[i].submit(poseStack, submitNodeCollector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
 					poseStack.popPose();
+
 
 					if (counts[i] > 1) {
 						String countStr = Integer.toString(counts[i]);
@@ -244,7 +250,9 @@ public abstract class EnemyInfoRendererMixin<AvatarlikeEntity extends Avatar & C
 						poseStack.popPose();
 					}
 				}
+
 			}
+			poseStack.popPose();
 
 			currentBottomY = hotbarTopY - 2.0F;
 		}

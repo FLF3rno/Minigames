@@ -16,9 +16,7 @@ public class SaveTNTRouletteSettingsProcedure {
 		if (entity instanceof Player _player && _player.containerMenu instanceof MinigamesModMenus.MenuAccessor _menu)
 			_menu.sendMenuStateUpdate(_player, 2, "itemeveryblock", MinigamesModVariables.MapVariables.get(world).TNTRoulettePowerupRequiredProgress, true);
 		if (entity instanceof Player _player && _player.containerMenu instanceof MinigamesModMenus.MenuAccessor _menu)
-			_menu.sendMenuStateUpdate(_player, 2, "gridlength", MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength, true);
-		if (entity instanceof Player _player && _player.containerMenu instanceof MinigamesModMenus.MenuAccessor _menu)
-			_menu.sendMenuStateUpdate(_player, 2, "gridheight", MinigamesModVariables.MapVariables.get(world).TNTRouletteGridHeight, true);
+			_menu.sendMenuStateUpdate(_player, 2, "gridheight", MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength, true);
 		if (entity instanceof Player _player && _player.containerMenu instanceof MinigamesModMenus.MenuAccessor _menu)
 			_menu.sendMenuStateUpdate(_player, 2, "powerup", MinigamesModVariables.MapVariables.get(world).PowerupAmountTNTRoulette, true);
 		if (entity instanceof Player _player && _player.containerMenu instanceof MinigamesModMenus.MenuAccessor _menu)

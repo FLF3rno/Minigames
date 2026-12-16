@@ -2735,7 +2735,7 @@
       "name": "MinigameGUISpleef",
       "type": "gui",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "minigame_gui_spleef",
       "metadata": {
         "files": [
@@ -18833,7 +18833,7 @@
           "src/main/java/net/mcreator/minigames/procedures/GivePowerupTNTRouletteProcedure.java"
         ]
       },
-      "path": "~/TNT Roulette/Powerup"
+      "path": "~/TNT Roulette/Powerup/General"
     },
     {
       "name": "TNTRebound",
@@ -19430,7 +19430,7 @@
       "name": "MinigameGUITNTRoulette",
       "type": "gui",
       "compiles": true,
-      "locked_code": false,
+      "locked_code": true,
       "registry_name": "minigame_guitnt_roulette",
       "metadata": {
         "files": [
@@ -19557,6 +19557,18 @@
             "type": "itemstack"
           },
           {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
             "name": "world",
             "type": "world"
           }
@@ -19620,6 +19632,133 @@
         ]
       },
       "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "TNTRouletteFell",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "tnt_roulette_fell",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/TNTRouletteFellProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette"
+    },
+    {
+      "name": "AddEveryPlayerToSeeHP",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "add_every_player_to_see_hp",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/AddEveryPlayerToSeeHPProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette"
+    },
+    {
+      "name": "ShieldTNTRoulette",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "shield_tnt_roulette",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/minigames/models/item/shield_tnt_roulette.json",
+          "src/main/java/net/mcreator/minigames/item/ShieldTNTRouletteItem.java",
+          "src/main/resources/assets/minigames/items/shield_tnt_roulette.json"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "ShieldRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "shield_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/ShieldRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup"
+    },
+    {
+      "name": "UsePowerupTNTRoulette",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "use_powerup_tnt_roulette",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mcreator/minigames/procedures/UsePowerupTNTRouletteProcedure.java"
+        ]
+      },
+      "path": "~/TNT Roulette/Powerup/General"
     }
   ],
   "variable_elements": [
@@ -19769,12 +19908,6 @@
     },
     {
       "name": "CrownHuntInGame",
-      "type": "logic",
-      "scope": "map",
-      "value": "false"
-    },
-    {
-      "name": "crownHuntWinDisplay",
       "type": "logic",
       "scope": "map",
       "value": "false"
@@ -22113,7 +22246,7 @@
       "gui.minigames.minigame_guitnt_roulette.powerup_prefix": "",
       "gui.minigames.minigame_guitnt_roulette.playerhp_prefix": "",
       "gui.minigames.minigame_guitnt_roulette.tntblocks_prefix": "",
-      "gui.minigames.minigame_guitnt_roulette.tooltip_grids_height": "Grid\u0027s height",
+      "gui.minigames.minigame_guitnt_roulette.tooltip_grids_height": "Grid\u0027s size",
       "gui.minigames.minigame_guitnt_roulette.gridlength_suffix": "",
       "item.minigames.replay_tnt_roulette": "Play Again",
       "item.minigames.replay_tnt_roulette.description_0": "Replay TNT Roulette with the same settings",
@@ -22126,7 +22259,15 @@
       "item.minigames.magnifying_glass.description_0": "§6§lRIGHT CLICK TO USE",
       "item.minigames.magnifying_glass.description_3": "Reveal every player\u0027s items for a turn",
       "item.minigames.magnifying_glass.description_2": "§6Investigate",
-      "item.minigames.magnifying_glass": "Magnifying Glass"
+      "item.minigames.magnifying_glass": "Magnifying Glass",
+      "item.minigames.shield_tnt_roulette.description_0": "§6§lRIGHT CLICK TO USE",
+      "item.minigames.shield_tnt_roulette": "Shield",
+      "item.minigames.shield_tnt_roulette.description_2": "§6Protect",
+      "item.minigames.shield_tnt_roulette.description_1": "",
+      "item.minigames.shield_tnt_roulette.description_3": "Gain 1 , which acts as a heart",
+      "item.minigames.shield_tnt_roulette.description_6": "After 1 turn, 1  disappears",
+      "item.minigames.shield_tnt_roulette.description_5": "§6Expire",
+      "item.minigames.shield_tnt_roulette.description_4": ""
     }
   },
   "metadata": {
@@ -22895,7 +23036,12 @@
         "children": [
           {
             "name": "Powerup",
-            "children": []
+            "children": [
+              {
+                "name": "General",
+                "children": []
+              }
+            ]
           },
           {
             "name": "GUI",

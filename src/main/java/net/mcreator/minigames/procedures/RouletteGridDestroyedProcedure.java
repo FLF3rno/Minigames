@@ -142,7 +142,7 @@ public class RouletteGridDestroyedProcedure {
 							MinesweeperMinesProcedure.execute(world, x, y, z, blockstate, entity);
 						}
 					}
-					MinigamesMod.queueServerWork(10, () -> {
+					MinigamesMod.queueServerWork(2, () -> {
 						if (MinigamesModVariables.MapVariables.get(world).FoundTNT == MinigamesModVariables.MapVariables.get(world).TNTamountTNTRoulette) {
 							PlaceTNTRouletteGridProcedure.execute(world);
 						}

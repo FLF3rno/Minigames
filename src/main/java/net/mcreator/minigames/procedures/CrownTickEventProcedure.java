@@ -10,8 +10,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.registries.Registries;
 
-import net.mcreator.minigames.network.MinigamesModVariables;
-
 public class CrownTickEventProcedure {
 	public static void execute(LevelAccessor world, Entity entity, ItemStack itemstack) {
 		if (entity == null)
@@ -25,10 +23,6 @@ public class CrownTickEventProcedure {
 		if (itemstack.getEnchantmentLevel(world.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.BINDING_CURSE)) == 0) {
 			itemstack.enchant(world.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.BINDING_CURSE), 1);
 			itemstack.enchant(world.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.VANISHING_CURSE), 1);
-		}
-		if (MinigamesModVariables.MapVariables.get(world).crownHuntWinDisplay == true) {
-			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-				_entity.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 3, 99, false, false));
 		}
 	}
 }

@@ -15,7 +15,7 @@ public class MinigameGUITNTRouletteThisGUIIsClosedProcedure {
 		MinigamesModVariables.MapVariables.get(world).TNTRoulettePowerupRequiredProgress = (entity instanceof Player _entity1 && _entity1.containerMenu instanceof MinigamesModMenus.MenuAccessor _menu1)
 				? _menu1.getMenuState(2, "itemeveryblock", 0.0)
 				: 0.0;
-		MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength = (entity instanceof Player _entity2 && _entity2.containerMenu instanceof MinigamesModMenus.MenuAccessor _menu2) ? _menu2.getMenuState(2, "gridlength", 0.0) : 0.0;
+		MinigamesModVariables.MapVariables.get(world).TNTRouletteGridLength = (entity instanceof Player _entity2 && _entity2.containerMenu instanceof MinigamesModMenus.MenuAccessor _menu2) ? _menu2.getMenuState(2, "gridheight", 0.0) : 0.0;
 		MinigamesModVariables.MapVariables.get(world).TNTRouletteGridHeight = (entity instanceof Player _entity3 && _entity3.containerMenu instanceof MinigamesModMenus.MenuAccessor _menu3) ? _menu3.getMenuState(2, "gridheight", 0.0) : 0.0;
 		MinigamesModVariables.MapVariables.get(world).PowerupAmountTNTRoulette = (entity instanceof Player _entity4 && _entity4.containerMenu instanceof MinigamesModMenus.MenuAccessor _menu4) ? _menu4.getMenuState(2, "powerup", 0.0) : 0.0;
 		MinigamesModVariables.MapVariables.get(world).TNTamountTNTRoulette = (entity instanceof Player _entity5 && _entity5.containerMenu instanceof MinigamesModMenus.MenuAccessor _menu5) ? _menu5.getMenuState(2, "tntblocks", 0.0) : 0.0;

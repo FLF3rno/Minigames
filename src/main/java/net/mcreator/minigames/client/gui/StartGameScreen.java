@@ -73,7 +73,7 @@ public class StartGameScreen extends AbstractContainerScreen<StartGameMenu> impl
 		if (mouseX > leftPos + 278 && mouseX < leftPos + 309 && mouseY > topPos + 53 && mouseY < topPos + 83) {
 			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.minigames.start_game.tooltip_mine_blocks_under_opponents_to_e"), mouseX, mouseY);
 		}
-		if (mouseX > leftPos + 23 && mouseX < leftPos + 62 && mouseY > topPos + 50 && mouseY < topPos + 90) {
+		if (mouseX > leftPos + 21 && mouseX < leftPos + 65 && mouseY > topPos + 46 && mouseY < topPos + 95) {
 			guiGraphics.setTooltipForNextFrame(font, Component.translatable("gui.minigames.start_game.tooltip_deduce_and_avoid_hidden_tnt_bloc"), mouseX, mouseY);
 		}
 		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
@@ -105,13 +105,13 @@ public class StartGameScreen extends AbstractContainerScreen<StartGameMenu> impl
 
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_achievement"), 180, 16, -13027015, false);
-		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_run"), 201, 25, -13027015, false);
-		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_crown"), 113, 16, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_hunt"), 116, 25, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_spleef"), 278, 17, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_tnt"), 34, 17, -12829636, false);
-		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_roulette"), 21, 26, -12829636, false);
+		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_achievement"), 181, 16, -1, true);
+		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_run"), 202, 25, -1, true);
+		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_crown"), 113, 16, -1, true);
+		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_hunt"), 116, 25, -1, true);
+		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_spleef"), 278, 17, -3355444, true);
+		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_tnt"), 35, 17, -1, true);
+		guiGraphics.text(this.font, Component.translatable("gui.minigames.start_game.label_roulette"), 22, 26, -1, true);
 	}
 
 	@Override
@@ -190,8 +190,8 @@ public class StartGameScreen extends AbstractContainerScreen<StartGameMenu> impl
 			}
 		};
 		this.addRenderableWidget(imagebutton_snowball);
-		imagebutton_tntrouletteicon = new ImageButton(this.leftPos + 24, this.topPos + 50, 38, 38,
-				new WidgetSprites(Identifier.parse("minigames:textures/screens/tntrouletteicon.png"), Identifier.parse("minigames:textures/screens/tntrouletteicon_selected.png")), e -> {
+		imagebutton_tntrouletteicon = new ImageButton(this.leftPos + 19, this.topPos + 46, 48, 49,
+				new WidgetSprites(Identifier.parse("minigames:textures/screens/tnt_roulette_tnt.png"), Identifier.parse("minigames:textures/screens/tnt_roulette_tntselected.png")), e -> {
 					int x = StartGameScreen.this.x;
 					int y = StartGameScreen.this.y;
 					if (true) {

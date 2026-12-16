@@ -253,7 +253,6 @@ public class MinigamesModVariables {
 		public boolean minimap = true;
 		public boolean waypoints = true;
 		public boolean CrownHuntInGame = false;
-		public boolean crownHuntWinDisplay = false;
 		public boolean canGrabCrown = false;
 		public boolean returnToCastle = false;
 		public double crownMinutes = 3.0;
@@ -370,7 +369,6 @@ public class MinigamesModVariables {
 			minimap = nbt.getBooleanOr("minimap", false);
 			waypoints = nbt.getBooleanOr("waypoints", false);
 			CrownHuntInGame = nbt.getBooleanOr("CrownHuntInGame", false);
-			crownHuntWinDisplay = nbt.getBooleanOr("crownHuntWinDisplay", false);
 			canGrabCrown = nbt.getBooleanOr("canGrabCrown", false);
 			returnToCastle = nbt.getBooleanOr("returnToCastle", false);
 			crownMinutes = nbt.getDoubleOr("crownMinutes", 0);
@@ -488,7 +486,6 @@ public class MinigamesModVariables {
 			nbt.putBoolean("minimap", minimap);
 			nbt.putBoolean("waypoints", waypoints);
 			nbt.putBoolean("CrownHuntInGame", CrownHuntInGame);
-			nbt.putBoolean("crownHuntWinDisplay", crownHuntWinDisplay);
 			nbt.putBoolean("canGrabCrown", canGrabCrown);
 			nbt.putBoolean("returnToCastle", returnToCastle);
 			nbt.putDouble("crownMinutes", crownMinutes);
